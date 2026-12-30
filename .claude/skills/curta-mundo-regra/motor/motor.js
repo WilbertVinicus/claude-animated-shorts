@@ -41,9 +41,10 @@ export function boneco(c, v, p = {}) {
   const resp = Math.sin(p.t * 2.6) * 4;
   c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(p.s * p.vira, p.s);
   if (p.costas === undefined && v.mochila && !SIL) for (const l of [-1, 1]) caixa(c, l * 92 - 34, -420, 68, 190, 26, v.mochila);
+  const pes = [];
   for (const [lado, a] of [[-1, p.pE], [1, p.pD]]) { // pernas
     const q = [lado * 42, -215], j = ponto(...q, a[0], 100), f = ponto(...j, a[0] + a[1], 95);
-    tubo(c, [q, j, f], 44, v.calca);
+    tubo(c, [q, j, f], 44, v.calca); pes.push([mix(j[0], f[0], .72), mix(j[1], f[1], .72), a[0] + a[1]]);
     forma(c, k => k.ellipse(f[0] + 8, f[1] + 8, 42, 22, (a[0] + a[1]) * -.6, 0, 7), v.sapato);
   }
   c.save(); c.translate(0, -215); c.rotate(p.incl);
@@ -62,6 +63,7 @@ export function boneco(c, v, p = {}) {
   }
   if (v.mochila && !SIL) { if (p.costas) { caixa(c, -84, -218, 168, 200, 40, v.mochila); caixa(c, -56, -110, 112, 74, 20, v.mochila); } else for (const l of [-1, 1]) linha(c, [[l * 50, -222], [l * 56, -60]], 20, v.mochila); }
   c.translate(0, -238 - resp); c.rotate(p.cab); cabeca(c, v, p); c.restore();
+  for (const [k, f] of [[1, p.tornD], [0, p.tornE]]) if (f) { c.save(); c.translate(pes[k][0], pes[k][1]); c.rotate(-pes[k][2]); f(c); c.restore(); }
   for (const [k, f] of [[1, p.mao], [0, p.maoE]]) if (f) { c.save(); c.translate(0, -215); c.rotate(p.incl); const m = maos[k]; c.translate(m[0], m[1]); c.rotate(-m[2]); f(c); c.restore(); }
   c.restore();
 }

@@ -68,3 +68,12 @@ Prefira o som do que se vê na tela (borracha, estouro, passo) a som de transiç
 ## `o-balao/`
 Em andamento: ato 1 pronto com voz-guia. `balao()` (com volume), `corda()`, `amarrado()` (boneco com balões no
 pulso), `cacho()`, `fileira()` (casas em camadas) e `sala()` ficam em `o-balao/pecas.js`.
+
+## Conferência de encaixe (obrigatória antes de entregar)
+Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
+- Corda, coleira ou fio nasce num ponto do corpo, nunca em número digitado: `ancora()` no pulso (`mao`/`maoE`) ou no
+  tornozelo (`tornD`/`tornE`), com `pulseira()` por cima. As duas pontas têm que estar presas ou sair da tela.
+- Mão que segura algo encosta nele: calcule o ângulo do braço até o ponto. E a mão aparece, não some atrás da cabeça.
+- Ninguém flutua fora da cadeira, pisa fora do chão ou fica cortado na borda sem motivo.
+- Efeito escrito (BUM, plop) não tampa rosto nem o objeto da piada, e cabe inteiro na tela.
+- O mesmo objeto fica no mesmo lugar em todas as cenas.

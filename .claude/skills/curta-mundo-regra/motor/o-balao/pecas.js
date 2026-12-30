@@ -4,7 +4,7 @@ import * as P from '../a-sombra/pecas.js';
 const s = Math.sin, co = Math.cos;
 export const CORES = ['#ffcf3f', '#4fb6d8', '#ff8fb0', '#7bc96f', '#a884e0', '#ff9f4a'], VERM = '#e23b3b';
 const claro = (q, k) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(q.slice(i, i + 2), 16) * (k < 0 ? 1 + k : 1 - k) + (k > 0 ? 255 * k : 0)))).toString(16).padStart(2, '0')).join('');
-export const AVO = { pele: '#c08457', cabelo: '#f1ece2', roupa: '#5f8f6a', calca: '#6b5544', sapato: '#4a4f66', olho: '#5a3a22', fase: .8,
+export const AVO = { pele: '#c08457', cabelo: '#f1ece2', roupa: '#5f8f6a', calca: '#6b5544', sapato: '#7d879c', olho: '#5a3a22', fase: .8,
   cabeloTras: (c, y) => P.nuvem(c, [[-136, y - 6, 44], [136, y - 6, 44], [-120, y - 50, 36], [120, y - 50, 36]], '#f1ece2', 8),
   cabeloFrente: (c, y) => { forma(c, k => { k.moveTo(-146, y - 46); k.bezierCurveTo(-140, y - 186, 140, y - 186, 146, y - 46); k.quadraticCurveTo(0, y - 92, -146, y - 46); }, '#8a6a4a', 9); forma(c, k => { k.moveTo(-60, y - 84); k.quadraticCurveTo(90, y - 118, 196, y - 40); k.quadraticCurveTo(70, y - 62, -60, y - 66); k.closePath(); }, '#75583c', 9);
     P.nuvem(c, [[-34, y + 66, 26], [34, y + 66, 26], [-62, y + 74, 17], [62, y + 74, 17]], '#f1ece2', 7); },
@@ -27,15 +27,19 @@ export function balao(c, x, y, r, cor, { a = 0, rot = 0, tr = 9 } = {}) {
   c.restore();
 }
 export function corda(c, a, b, folga = 0, l = 6) { const m = [(a[0] + b[0]) / 2 + folga, (a[1] + b[1]) / 2 + Math.abs(folga) * .5]; for (const [w, f] of [[l + 7, TINTA], [l, '#fff3dc']]) forma(c, k => { k.moveTo(...a); k.quadraticCurveTo(...m, ...b); }, null, w, f); }
-/** Guarda onde a mão ficou, para amarrar a corda. */
-export function ancora(c) { const o = { p: null, cb: k => { const m = k.getTransform(); o.p = [m.e, m.f]; } }; o.pos = () => { const q = c.getTransform().inverse().transformPoint(new DOMPoint(...o.p)); return [q.x, q.y]; }; return o; }
-/** Boneco com balões amarrados num pulso. bs = [[dx, dy, raio, cor], ...] */
-export function amarrado(c, v, p, bs, { t = 0, lado = 'D', atras = true, puxa = 0 } = {}) {
-  const o = ancora(c), q = { ...p }, extra = lado === 'D' ? 'mao' : 'maoE', ant = p[extra]; q[extra] = k => { o.cb(k); ant?.(k); };
-  if (atras) { boneco(c, v, q); }
-  const [hx, hy] = o.pos(), z = p.s || 1;
-  bs.forEach(([dx, dy, r, cor], i) => { const X = hx + dx + s(t * 1.7 + i * 1.3) * r * .16, Y = hy + dy + co(t * 2.1 + i) * r * .07; corda(c, [hx, hy], [X, Y], s(t * 2.4 + i) * 16 * (1 - puxa), 5 * z); balao(c, X, Y, r, cor, { rot: s(t * 1.7 + i * 1.3 + .6) * .1, tr: 8 }); });
-  boneco(c, v, q); circ(c, hx, hy, 0.1, '#fff', 0);
+/** Guarda um ponto do corpo (pulso, tornozelo) em coordenadas da cena, para a corda nascer exatamente nele. */
+export function ancora(c, dx = 0, dy = 0) { const o = { p: null, cb: k => { const q = k.getTransform().transformPoint(new DOMPoint(dx, dy)); o.p = [q.x, q.y]; } }; o.pos = () => { const q = c.getTransform().inverse().transformPoint(new DOMPoint(...o.p)); return [q.x, q.y]; }; return o; }
+/** Pulseira de corda com nó: sempre por cima do pulso (ou do tornozelo). l = meia largura do membro. */
+export function pulseira(c, l = 24) { linha(c, [[-l, 0], [l, 0]], 17, TINTA); linha(c, [[-l, 0], [l, 0]], 9, '#fff3dc'); circ(c, l * .5, 0, 9, '#fff3dc', 5); }
+/** Boneco com balões amarrados num pulso. bs = [[dx, dy, raio, cor], ...]. O braço vai para o lado, para a mão aparecer. Devolve os nós dos balões. */
+export function amarrado(c, v, p, bs, { t = 0, lado = 'D', puxa = 0 } = {}) {
+  const o = ancora(c, 12, -30), D = lado === 'D', q = { alc: 1.28, ...p }, extra = D ? 'mao' : 'maoE', ant = p[extra]; if (!p.livre) q[D ? 'bD' : 'bE'] = D ? [1.98, .66] : [-1.98, -.66];
+  q[extra] = k => { o.cb(k); ant?.(k); k.save(); k.translate(0, -30); if (bs.length) pulseira(k, 21); k.restore(); };
+  boneco(c, v, q); const [hx, hy] = o.pos(), z = p.s || 1, nos = [], frente = bs.length < 4;
+  bs.forEach(([dx, dy, r, cor], i) => nos.push([hx + dx + s(t * 1.7 + i * 1.3) * r * .16, hy + dy + co(t * 2.1 + i) * r * .07, r, cor, i]));
+  const fio = ([X, Y, r, , i]) => corda(c, [hx, hy], [X, Y + r * .05], s(t * 2.4 + i) * 16 * (1 - puxa), 5 * z), bola = ([X, Y, r, cor, i]) => balao(c, X, Y, r, cor, { rot: s(t * 1.7 + i * 1.3 + .6) * .1, tr: 8 });
+  if (frente) { nos.forEach(bola); boneco(c, v, q); nos.forEach(fio); } else { nos.forEach(n => { fio(n); bola(n); }); boneco(c, v, q); }
+  return nos;
 }
 export const cacho = (n, R, r, alt, seed = 0) => [...Array(n)].map((_, i) => { const a = i * 2.39996, q = Math.sqrt((i + .5) / n) * R; return [co(a) * q, -alt + s(a) * q * .8, r * (.82 + (i * 7 + seed) % 5 * .08), CORES[(i + seed) % 6]]; }).sort((a, b) => a[1] - b[1]);
 
@@ -51,5 +55,5 @@ export const sala = (a, b, piso, { janela = [130, 420], quadros = 1 } = {}) => k
   if (janela) { const [x, y] = janela; caixa(k, x, y, 250, 330, 14, '#aee0f2', 11); linha(k, [[x + 125, y + 6], [x + 125, y + 324]], 10, '#fff3dc'); linha(k, [[x + 6, y + 165], [x + 244, y + 165]], 10, '#fff3dc'); caixa(k, x - 24, y + 326, 298, 26, 8, '#fff3dc', 8); for (const l of [0, 1]) forma(k, q => { const X = x + l * 250; q.moveTo(X, y - 16); q.quadraticCurveTo(X + (l ? -90 : 90), y + 100, X + (l ? -10 : 10), y + 320); q.lineTo(X + (l ? 56 : -56), y + 320); q.lineTo(X + (l ? 56 : -56), y - 16); q.closePath(); }, '#e8778a', 8); }
   if (quadros) for (const [x, y, w, h, q] of [[620, 420, 150, 190, '#ffe6b8'], [820, 500, 190, 140, '#c9e8d8']]) { caixa(k, x, y, w, h, 6, '#a06a45', 9); caixa(k, x + 18, y + 18, w - 36, h - 36, 4, q, 5); circ(k, x + w / 2, y + h / 2 + 6, 24, '#c08457', 5); } };
 export const azulejo = k => { k.fillStyle = '#c9f0ea'; k.fillRect(-300, -300, 1700, 2600); for (let x = -300; x < 1400; x += 130) linha(k, [[x, -300], [x, 1390]], 5, 'rgba(70,150,150,.25)'); for (let y = -300; y < 1390; y += 130) linha(k, [[-300, y], [1400, y]], 5, 'rgba(70,150,150,.25)'); caixa(k, -320, -320, 1740, 420, 0, '#f3fffc', 10); k.fillStyle = '#8fcfc8'; k.fillRect(-300, 1390, 1700, 900); linha(k, [[-300, 1390], [1400, 1390]], 10, TINTA);
-  caixa(k, 700, 620, 270, 340, 10, '#fff', 9); texto(k, 'SORRIA!', 835, 670, 46, '#e8574a', null); forma(k, c => { c.moveTo(770, 760); c.bezierCurveTo(770, 700, 830, 716, 835, 730); c.bezierCurveTo(840, 716, 900, 700, 900, 760); c.bezierCurveTo(900, 820, 880, 900, 860, 900); c.quadraticCurveTo(836, 820, 812, 900); c.bezierCurveTo(790, 900, 770, 820, 770, 760); }, '#fffaf0', 8); };
+  k.save(); k.translate(72, -60); caixa(k, 700, 620, 270, 340, 10, '#fff', 9); texto(k, 'SORRIA!', 835, 670, 46, '#e8574a', null); forma(k, c => { c.moveTo(770, 760); c.bezierCurveTo(770, 700, 830, 716, 835, 730); c.bezierCurveTo(840, 716, 900, 700, 900, 760); c.bezierCurveTo(900, 820, 880, 900, 860, 900); c.quadraticCurveTo(836, 820, 812, 900); c.bezierCurveTo(790, 900, 770, 820, 770, 760); }, '#fffaf0', 8); k.restore(); };
 vivo('ceuB ceuC', (c, t) => { nuvens(c, t); for (let i = 0; i < 5; i++) { const x = (t * 150 + i * 90) % 1700 - 300, y = 520 + i * 34 + s(t + i) * 20, b = s(t * 12 + i) * 13; linha(c, [[x - 20, y - b], [x, y], [x + 20, y - b]], 6, TINTA); } });

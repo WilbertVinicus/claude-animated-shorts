@@ -21,6 +21,13 @@ Esta skill é independente da skill 3D da raiz do repositório: não compartilha
 | `roteiros/` | 3 roteiros originais completos e um banco de ideias |
 | `motor/` | Voz, animação, som e render, com exemplo funcionando |
 
+## Ordem de trabalho com o dono do canal
+Combinado, sempre nesta ordem:
+1. Claude escreve o roteiro e manda **logo**, uma frase por linha, pronto para copiar. Nada fica na frente disso.
+2. A pessoa grava e manda a voz.
+3. Claude acelera a voz em **22%** (`alinhar.py --acelera 1.22`), sem mudar o tom.
+4. Claude monta o episódio inteiro em cima dessa voz e entrega em qualidade máxima, com título e descrição.
+
 ## Passo a passo
 1. **Ideia.** Pegue uma do `roteiros/banco-de-ideias.md` ou invente. Apresente regra + virada em
    2 linhas. Se a pessoa disse "pode fazer", escolha e siga.
