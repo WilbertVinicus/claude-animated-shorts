@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Mistura voz + efeitos sintetizados + música própria. Uso: som.py PASTA  (voz.wav, tempos.json, eventos.json)"""
-import json, subprocess, sys, wave
+import json, os, subprocess, sys, wave
 import numpy as np
 P, SR = sys.argv[1], 48000
 rng = np.random.default_rng(7)
@@ -30,8 +30,75 @@ SONS = {
     "plim": lambda: tom(1320, 1320, .7, 7) * .3 + tom(1980, 1980, .7, 9) * .2,
     "clic": lambda: ruido(.03, 2) * np.exp(-150 * tt(.03)) * 1.2,
     "gota": lambda: tom(900, 420, .1, 4) * .5,
+    "tzzt": lambda: ruido(.45, 3) * (np.sin(2 * np.pi * 27 * tt(.45)) > .2) * np.exp(-3 * tt(.45)) * .7,
+    "some": lambda: tom(700, 180, .3, 3) * .4,
+    "baque": lambda: tom(90, 38, 1.1, 5) * 1.1 + ruido(1.1, 60) * np.exp(-6 * tt(1.1)) * .4,
+    "tic": lambda: tom(1800, 1500, .05, 5) * .35 + ruido(.05, 3) * np.exp(-90 * tt(.05)) * .3,
+    "aplauso": lambda: aplauso(3.4),
+    "tambor": lambda: sum_batidas(1.2),
+    "tuba": lambda: np.sign(tom(98, 92, .35, 2)) * .22 * np.exp(-3 * tt(.35)),
+    "queda": lambda: tom(1100, 260, .55, 1.2) * .3,
+    "estrela": lambda: tom(1568, 1568, .9, 6) * .2 + tom(2093, 2093, .9, 8) * .2 + tom(2637, 2637, .9, 10) * .12,
+    "toc": lambda: tom(260, 150, .1, 5) * .9 + ruido(.1, 8) * np.exp(-60 * tt(.1)) * .6,
+    "rasga": lambda: ruido(.35, 2) * np.linspace(.2, 1, int(.35 * SR)) * .6,
+    "coracao": lambda: np.concatenate([tom(70, 45, .18, 4), np.zeros(int(.1 * SR)), tom(62, 40, .2, 4)]) * 1.1,
     "passo": lambda: tom(120, 70, .09, 5) * .4,
 }
+
+
+def aplauso(d):
+    y = np.zeros(int(d * SR) + SR // 4)
+    for _ in range(int(d * 170)):
+        k = int(rng.random() * d * SR); m = int(.018 * SR); q = rng.standard_normal(m) * np.exp(-np.arange(m) / (.004 * SR)); y[k:k + m] += q * rng.uniform(.1, .45)
+    e = np.minimum(1, np.arange(len(y)) / (.5 * SR)) * np.minimum(1, np.arange(len(y))[::-1] / (1.2 * SR)); return y * e * .8
+
+
+def sum_batidas(d):
+    y = np.zeros(int(d * SR) + SR // 2)
+    for i in range(int(d * 18)):
+        s = tom(190, 150, .07, 5) * (.15 + .5 * i / (d * 18)) + ruido(.07, 4) * np.exp(-70 * tt(.07)) * .4; k = int(i / 18 * SR); y[k:k + len(s)] += s
+    return y
+
+
+def _nota(y, t0, m, v, dur=.6, tipo="marimba"):
+    f = 440 * 2 ** ((m - 69) / 12); t = tt(dur)
+    if tipo == "marimba": s = (np.sin(2 * np.pi * f * t) + .25 * np.sin(8 * np.pi * f * t) * np.exp(-30 * t)) * np.exp(-7 * t) * np.minimum(1, t * 500)
+    else: s = (np.sin(2 * np.pi * f * t) + .4 * np.sin(4 * np.pi * f * t) + .2 * np.sin(2.01 * np.pi * f * t)) * np.sin(np.pi * t / dur) ** .7
+    k = int(t0 * SR); s = s[:max(0, len(y) - k)]; y[k:k + len(s)] += s * v
+
+
+def musica_trechos(n, trilha):
+    """Cada trecho tem um clima: leve, circo, tensa, conta, calma, vitoria, nada."""
+    y = np.zeros(n + SR * 4); fim = n / SR
+    for i, q in enumerate(trilha):
+        a, b = q["ini"], trilha[i + 1]["ini"] if i + 1 < len(trilha) else fim
+        z = np.zeros(n + SR * 4); m = q["modo"]; seg = {"leve": .268, "circo": .2, "tensa": .3, "conta": .25, "calma": .42, "vitoria": .2}.get(m)
+        if not seg: continue
+        k, t = 0, a
+        while t < b:
+            if m == "leve":
+                ac = [(57, 60, 64), (53, 57, 60), (48, 55, 64), (55, 59, 62)][(k // 8) % 4]
+                if k % 4 == 0: _nota(z, t, ac[0] - 12, .3)
+                if k % 8 in (0, 3, 5, 6): _nota(z, t, ac[(k * 2) % 3] + 12, .3)
+            elif m in ("circo", "vitoria"):  # valsa de picadeiro
+                ac = [(60, 64, 67), (55, 59, 65), (57, 60, 64), (53, 57, 60)][(k // 12) % 4]
+                if k % 6 == 0: _nota(z, t, ac[0] - 24, .5, .35)
+                if k % 6 in (2, 4): [_nota(z, t, x, .16, .25) for x in ac]
+                if k % 12 in (0, 3, 5, 6, 9, 11): _nota(z, t, ac[(k * 5 // 3) % 3] + 12 + (12 if m == "vitoria" and k % 4 == 0 else 0), .26, .4)
+            elif m == "tensa":
+                if k % 4 == 0: _nota(z, t, (33, 33, 34, 32)[(k // 8) % 4], .4, 1.5, "corda"); _nota(z, t, (45, 48, 46, 44)[(k // 8) % 4], .16, 1.4, "corda")
+                if k % 4 in (0, 2): _nota(z, t, 69 + (0, 3, 1, -1)[(k // 2) % 4], .1, .4)
+            elif m == "conta":
+                g = (t - a) / max(.1, b - a); _nota(z, t, 33 + (k // 16) % 3, .3 + .2 * g, .22)
+                if k % 2: _nota(z, t, 57 + (0, 1, 3, 1)[(k // 2) % 4] + (k // 16) % 3, .16 + .16 * g, .2)
+            elif m == "calma":
+                ac = [(60, 64, 67, 71), (57, 60, 64, 67), (53, 57, 60, 64), (55, 59, 62, 67)][(k // 6) % 4]
+                if k % 6 == 0: [_nota(z, t, x - 12, .1, 2.8, "corda") for x in ac[:3]]
+                if k % 6 in (0, 2, 3, 5): _nota(z, t, ac[(k * 3) % 4] + 12, .2, 1.2)
+            k += 1; t += seg
+        ts = np.arange(len(z)) / SR; r = np.interp(ts, [a - .01, a + .05, b - .05, b + .25], [0, 1, 1, 0])
+        w = z * r; e = np.sqrt(np.mean(w[int(a * SR):int(b * SR)] ** 2)) + 1e-9; y += w / e * .1 * q.get("vol", 1)
+    return y[:n]
 
 
 def musica(n):
@@ -55,7 +122,8 @@ for e in json.load(open(f"{P}/eventos.json")):
     s = SONS[e["som"]]() * e.get("vol", 1); k = max(0, int(e["t"] * SR)); fx[k:k + len(s)] += s[:len(fx) - k]
 env = np.convolve(np.abs(voz), np.ones(4800) / 4800, "same"); duck = 1 - .55 * np.minimum(1, env / .06)
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x) > 1e-4] ** 2))
-mus = musica(n); mus *= rms(voz) * 10 ** (-12 / 20) / rms(mus)
+tri = json.load(open(f"{P}/trilha.json")) if os.path.exists(f"{P}/trilha.json") else [{"ini": 0, "modo": "leve"}]
+mus = musica(n) if len(tri) == 1 else musica_trechos(n, tri); mus *= rms(voz) * 10 ** (-12 / 20) / rms(mus)
 y = voz + fx[:n] * .45 + mus * duck
 y = np.tanh(y / np.abs(y).max() * 1.6)
 with wave.open(f"{P}/mix_bruto.wav", "wb") as w:

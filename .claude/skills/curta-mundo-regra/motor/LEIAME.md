@@ -35,4 +35,17 @@ node render.mjs exemplo                        # vídeo completo, em exemplo/sai
 - Para o loop, a última cena termina desenhando a primeira com `t = 0`.
 
 ## Gravação própria
-Coloque `voz.wav` (mono, 16 bits) na pasta e faça um `tempos.json` com a mesma forma do exemplo.
+```bash
+python3 alinhar.py ../roteiros/01-a-sombra.md GRAVACAO.wav a-sombra --modelo /caminho/faster-whisper-small --acelera 1.15 --pausa 0.24
+```
+Acelera sem mudar o tom, encurta os silêncios e grava `voz.wav` e `tempos.json` com o tempo real de cada
+palavra (faster-whisper). `--respiro "38:1.0,57:0.7"` mantém pausa maior depois das frases que pedem
+silêncio. Confira a duração: o YouTube só aceita Shorts de até 180 s. Opções em `alinhar.py`.
+
+## Vídeo completo de referência: `a-sombra/`
+80 frases, cerca de 70 planos. Copie a organização: `pecas.js` (elenco, cenários, objetos), `ato1-3.js`
+(uma função por plano) e `episodio.js` (junta tudo). `voz.wav` não vai para o repositório; gere com `alinhar.py`.
+- Transições (`entra`): `chicote`, `vertical`, `mergulho` (com `ponto: [x, y]`), `flash`, `ponte`.
+- `sobre(c, t)`: camada por cima de todas as cenas (ali, o relógio da contagem).
+- `trilha()`: música por trecho: `leve, circo, tensa, conta, calma, vitoria, nada`.
+- `escuro(c, alfa, furo)`: apaga a tela e deixa um buraco de luz.

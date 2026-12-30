@@ -12,6 +12,7 @@ export function chave(t, ks) {
     return mix(ks[i - 1][1], ks[i][1], (ks[i][2] || suave)((t - ks[i - 1][0]) / (ks[i][0] - ks[i - 1][0])));
   return ks[ks.length - 1][1];
 }
+export const emSombra = () => !!SIL;
 let SIL = null; // quando definido, tudo é pintado com esta cor (sombra)
 const cor = c => SIL || c;
 export function forma(c, fazer, preench, traco = 9, corTraco = TINTA) {
@@ -20,6 +21,7 @@ export function forma(c, fazer, preench, traco = 9, corTraco = TINTA) {
 }
 export const circ = (c, x, y, r, f, tr) => forma(c, k => k.arc(x, y, r, 0, 7), f, tr);
 export const caixa = (c, x, y, w, h, r, f, tr) => forma(c, k => k.roundRect(x, y, w, h, r), f, tr);
+export const cresce = x => (x = lim(x)) * x * x;
 export const linha = (c, pts, l, f) => forma(c, k => pts.forEach((p, i) => i ? k.lineTo(...p) : k.moveTo(...p)), null, l, f);
 const ponto = (x, y, ang, r) => [x + Math.sin(ang) * r, y + Math.cos(ang) * r]; // 0 = para baixo
 function tubo(c, pts, l, f) { linha(c, pts, l + 17, TINTA); linha(c, pts, l, f); }
@@ -27,9 +29,10 @@ function tubo(c, pts, l, f) { linha(c, pts, l + 17, TINTA); linha(c, pts, l, f);
 /** Boneco. A origem é o chão, entre os pés. Ângulos em radianos, 0 = membro para baixo, positivo = direita. */
 export function boneco(c, v, p = {}) {
   p = { x: 0, y: 0, s: 1, rot: 0, incl: 0, cab: 0, olhar: [0, 0], boca: 'reta', olhos: 'abertos', sobr: 0,
-    bE: [-.35, -.1], bD: [.35, .1], pE: [-.06, 0], pD: [.06, 0], mao: null, t: 0, vira: 1, ...p };
+    bE: [-.35, -.1], bD: [.35, .1], pE: [-.06, 0], pD: [.06, 0], mao: null, maoE: null, alc: 1, t: 0, vira: 1, ...p };
   const resp = Math.sin(p.t * 2.6) * 4;
   c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(p.s * p.vira, p.s);
+  if (p.costas === undefined && v.mochila && !SIL) for (const l of [-1, 1]) caixa(c, l * 92 - 34, -420, 68, 190, 26, v.mochila);
   for (const [lado, a] of [[-1, p.pE], [1, p.pD]]) { // pernas
     const q = [lado * 42, -215], j = ponto(...q, a[0], 100), f = ponto(...j, a[0] + a[1], 95);
     tubo(c, [q, j, f], 44, v.calca);
@@ -44,13 +47,14 @@ export function boneco(c, v, p = {}) {
   }
   const maos = [];
   for (const [lado, a] of [[-1, p.bE], [1, p.bD]]) { // braços
-    const o = [lado * 74, -190 - resp], j = ponto(...o, a[0], 88), m = ponto(...j, a[0] + a[1], 80);
-    tubo(c, [j, m], 34, v.pele); tubo(c, [o, j], 48, v.roupa);
-    if (!SIL) linha(c, [[mix(o[0], j[0], .3) - 8, mix(o[1], j[1], .3)], [mix(o[0], j[0], .75) - 8, mix(o[1], j[1], .75)]], 9, 'rgba(255,255,255,.3)');
+    const o = [lado * 74, -190 - resp], j = ponto(...o, a[0], 88 * p.alc), m = ponto(...j, a[0] + a[1], 80 * p.alc);
+    if (p.alc > 1.5) { tubo(c, [o, j, m], 34, v.roupa); } else { tubo(c, [j, m], 34, v.pele); tubo(c, [o, j], 48, v.roupa); }
+    if (!SIL && p.alc < 1.5) linha(c, [[mix(o[0], j[0], .3) - 8, mix(o[1], j[1], .3)], [mix(o[0], j[0], .75) - 8, mix(o[1], j[1], .75)]], 9, 'rgba(255,255,255,.3)');
     circ(c, m[0], m[1], 25, v.pele); maos.push([...m, a[0] + a[1]]);
   }
+  if (v.mochila && !SIL) { if (p.costas) { caixa(c, -84, -218, 168, 200, 40, v.mochila); caixa(c, -56, -110, 112, 74, 20, v.mochila); } else for (const l of [-1, 1]) linha(c, [[l * 50, -222], [l * 56, -60]], 20, v.mochila); }
   c.translate(0, -238 - resp); c.rotate(p.cab); cabeca(c, v, p); c.restore();
-  if (p.mao) { c.save(); c.translate(0, -215); c.rotate(p.incl); const m = maos[1]; c.translate(m[0], m[1]); c.rotate(-m[2]); p.mao(c); c.restore(); }
+  for (const [k, f] of [[1, p.mao], [0, p.maoE]]) if (f) { c.save(); c.translate(0, -215); c.rotate(p.incl); const m = maos[k]; c.translate(m[0], m[1]); c.rotate(-m[2]); f(c); c.restore(); }
   c.restore();
 }
 /** Cabeça sozinha (closes). Origem no pescoço. */
@@ -59,7 +63,8 @@ export function cabeca(c, v, p) {
   const y = -128; if (v.cabeloTras) v.cabeloTras(c, y, cor);
   for (const l of [-1, 1]) circ(c, l * 138, y + 14, 27, v.pele);
   forma(c, k => { k.moveTo(-138, y - 10); k.bezierCurveTo(-138, y - 170, 138, y - 170, 138, y - 10);
-    k.bezierCurveTo(138, y + 105, 66, y + 140, 0, y + 140); k.bezierCurveTo(-66, y + 140, -138, y + 105, -138, y - 10); }, v.pele);
+    k.bezierCurveTo(138, y + 105, 66, y + 140, 0, y + 140); k.bezierCurveTo(-66, y + 140, -138, y + 105, -138, y - 10); }, p.costas ? v.cabelo : v.pele);
+  if (p.costas) { if (v.nuca) v.nuca(c, y); if (v.cabeloTras && !v.nuca) v.cabeloTras(c, y, cor); return; }
   if (!SIL) {
     c.fillStyle = 'rgba(240,90,80,.22)'; for (const l of [-1, 1]) { c.beginPath(); c.ellipse(l * 88, y + 62, 30, 19, 0, 0, 7); c.fill(); }
     if (v.sardas) { c.fillStyle = 'rgba(120,60,40,.55)'; for (const l of [-1, 1]) for (const [a, b] of [[66, 50], [84, 42], [98, 54]]) { c.beginPath(); c.arc(l * a, y + b, 4, 0, 7); c.fill(); } }
@@ -85,6 +90,7 @@ export function cabeca(c, v, p) {
     if (p.boca === 'o') forma(c, k => k.ellipse(0, b + 2, 17, 23, 0, 0, 7), '#8c1f33', 7);
     if (p.boca === 'aberta') { forma(c, k => { k.moveTo(-42, b - 14); k.quadraticCurveTo(0, b - 4, 42, b - 14); k.quadraticCurveTo(32, b + 42, 0, b + 42); k.quadraticCurveTo(-32, b + 42, -42, b - 14); }, '#8c1f33', 7);
       c.save(); c.clip(); c.fillStyle = '#fff'; c.fillRect(-32, b - 14, 64, 14); c.fillStyle = '#ee6a70'; c.beginPath(); c.arc(0, b + 44, 22, 0, 7); c.fill(); c.restore(); }
+    if (p.lagrima) for (const l of [-1, 1]) { const q = ((p.t * .7 + (l > 0 ? .4 : 0)) % 1); c.globalAlpha *= 1; forma(c, k => { const Y = y + 40 + q * 70, X = l * 72; k.moveTo(X, Y - 20); k.quadraticCurveTo(X + 16, Y + 8, X, Y + 12); k.quadraticCurveTo(X - 16, Y + 8, X, Y - 20); }, '#9fdcf5', 5); }
     if (p.boca === 'dentes') { caixa(c, -34, b - 14, 68, 28, 10, '#fff', 7); for (const x of [-12, 12]) linha(c, [[x, b - 12], [x, b + 12]], 4, TINTA); }
   }
   if (v.cabeloFrente) v.cabeloFrente(c, y, cor);
@@ -111,6 +117,14 @@ export function onomatopeia(c, txt, x, y, t, tam = 110, rot = -.1) {
   if (t < 0 || t > .75) return; c.save(); c.translate(x, y - t * 30); c.rotate(rot); const s = mola(t / .16); c.scale(s, s); c.globalAlpha *= 1 - suave((t - .5) / .25);
   c.font = `${tam}px Legenda`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = tam * .24; c.strokeStyle = TINTA; c.strokeText(txt, 0, 0); c.fillStyle = '#fff3c4'; c.fillText(txt, 0, 0); c.restore();
 }
+/** Escurece tudo menos o que furo(c) pintar. A luz ganha um tom quente. */
+export function escuro(c, alfa, furo, { cor: q = '#090719', luz = 'rgba(255,214,110,.30)', borda = 26 } = {}) {
+  const k = tela('escuro'), s = k.getContext('2d'); s.setTransform(1, 0, 0, 1, 0, 0); s.globalCompositeOperation = 'source-over'; s.filter = 'none'; s.fillStyle = q; s.fillRect(0, 0, W, H);
+  if (furo) { s.globalCompositeOperation = 'destination-out'; s.filter = `blur(${borda}px)`; s.fillStyle = '#000'; s.setTransform(c.getTransform()); furo(s); }
+  c.save(); if (furo && luz) { c.fillStyle = luz; furo(c); } c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = alfa; c.drawImage(k, 0, 0); c.restore();
+}
+export function tinge(c, q, modo = 'multiply') { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = modo; c.fillStyle = q; c.fillRect(0, 0, W, H); c.restore(); }
+export function texto(c, s, x, y, tam, f = '#fff3c4', tr = TINTA, al = 'center') { c.font = `${tam}px Legenda`; c.textAlign = al; c.textBaseline = 'middle'; c.lineJoin = 'round'; if (tr) { c.lineWidth = tam * .22; c.strokeStyle = tr; c.strokeText(s, x, y); } c.fillStyle = f; c.fillText(s, x, y); }
 function grupos(fs) { // legenda: até 3 palavras ou 20 letras, quebrando na pontuação
   const g = []; for (const f of fs) { let a = []; const fecha = () => { if (a.length) g.push(a); a = []; };
     for (const p of f.palavras) { if (a.length && (a.length === 3 || [...a, p].map(x => x.p).join(' ').length > 20)) fecha(); a.push(p); if (/[,.:!?]["”]?$/.test(p.p)) fecha(); } fecha(); }
@@ -130,6 +144,7 @@ function papel() { // granulado + vinheta
   c.putImageData(d, 0, 0); const g = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .66); g.addColorStop(0, 'rgba(30,20,60,0)'); g.addColorStop(1, 'rgba(30,20,60,.34)'); c.fillStyle = g; c.fillRect(0, 0, W, H); return k;
 }
 /** T(1,'casca') = instante em que a palavra começa na frase 1 (contando do zero). */
+export const Tf = f => TEMPOS.frases[f].fim;
 export const T = (f, palavra) => { const F = TEMPOS.frases[f]; if (!F) throw new Error(`frase ${f} não existe`); if (!palavra) return F.ini;
   const n = s => s.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, ''), p = F.palavras.find(p => n(p.p) === n(palavra)); if (!p) throw new Error(`"${palavra}" não está em "${F.texto}"`); return p.ini; };
 export function preparar(cv, ep, tempos) {
@@ -140,18 +155,24 @@ export function preparar(cv, ep, tempos) {
   function mundo(c, t) {
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
     let i = cenas.findLastIndex(s => t >= s.ini); if (i < 0) i = 0;
-    for (const j of [i, i + 1]) { const s = cenas[j]; if (j > 0 && s?.entra === 'chicote' && Math.abs(t - s.ini) < MT) {
-      const k = suave((t - s.ini + MT) / (2 * MT)), d = s.sentido || 1;
-      c.save(); c.translate(-k * W * d, 0); c.beginPath(); c.rect(0, 0, W, H); c.clip(); pinta(c, cenas[j - 1], t); c.restore();
-      c.save(); c.translate((1 - k) * W * d, 0); c.beginPath(); c.rect(0, 0, W, H); c.clip(); pinta(c, s, t); c.restore(); return; } }
+    for (const j of [i, i + 1]) { const s = cenas[j]; if (!(j > 0) || !s?.entra || Math.abs(t - s.ini) >= MT) continue;
+      const u = (t - s.ini + MT) / (2 * MT), k = suave(u), d = s.sentido || 1, vert = s.entra === 'vertical';
+      if (s.entra === 'chicote' || vert) {
+        for (const [q, desl] of [[cenas[j - 1], -k], [s, 1 - k]]) { c.save(); vert ? c.translate(0, desl * H * d) : c.translate(desl * W * d, 0); c.beginPath(); c.rect(0, 0, W, H); c.clip(); pinta(c, q, t); c.restore(); }
+      } else if (s.entra === 'mergulho') { // entra dentro de um ponto da cena anterior
+        const [px, py] = s.ponto || [W / 2, H / 2], z = u < .5 ? 1 + cresce(u * 2) * 5 : mix(1.7, 1, sai(u * 2 - 1));
+        c.save(); c.translate(u < .5 ? px : W / 2, u < .5 ? py : H / 2); c.scale(z, z); c.translate(-(u < .5 ? px : W / 2), -(u < .5 ? py : H / 2)); pinta(c, u < .5 ? cenas[j - 1] : s, t); c.restore();
+      } else if (s.entra === 'flash') { pinta(c, u < .5 ? cenas[j - 1] : s, t); c.fillStyle = s.corFlash || '#fffbe8'; c.globalAlpha = 1 - Math.abs(2 * u - 1); c.fillRect(0, 0, W, H); c.globalAlpha = 1;
+      } else if (s.entra === 'ponte') { pinta(c, u < .5 ? cenas[j - 1] : s, t); c.save(); s.ponte(c, u); c.restore(); } // um objeto cobre a tela no meio
+      return; }
     pinta(c, cenas[i], t);
   }
-  const rapido = t => cenas.some((s, i) => i && s.entra === 'chicote' && Math.abs(t - s.ini) < MT + .02) || (ep.borrao || (() => []))().some(([x, y]) => t >= x && t <= y);
+  const rapido = t => cenas.some((s, i) => i && ['chicote', 'vertical', 'mergulho', 'ponte'].includes(s.entra) && Math.abs(t - s.ini) < MT + .02) || (ep.borrao || (() => []))().some(([x, y]) => t >= x && t <= y);
   function quadro(f, sub) {
     const t = f / FPS, n = sub || (rapido(t) ? 12 : 1), ac = a.getContext('2d'), k = tela('mundo'), kc = k.getContext('2d');
     for (let i = 0; i < n; i++) { mundo(kc, Math.min(t + i / n * .6 / FPS, dur)); ac.globalAlpha = 1 / (i + 1); ac.drawImage(k, 0, 0); }
-    fim.setTransform(1, 0, 0, 1, 0, 0); fim.globalAlpha = 1; fim.drawImage(a, 0, 0); fim.drawImage(tx, 0, 0); legenda(fim, gs, t);
+    fim.setTransform(1, 0, 0, 1, 0, 0); fim.globalAlpha = 1; fim.drawImage(a, 0, 0); if (ep.sobre) { fim.save(); ep.sobre(fim, t); fim.restore(); } fim.drawImage(tx, 0, 0); legenda(fim, gs, t);
   }
-  const ev = [...cenas.filter((s, i) => i && s.entra === 'chicote').map(s => ({ t: s.ini - MT, som: 'chicote' })), ...(ep.eventos?.() || [])].sort((x, y) => x.t - y.t);
-  return { quadro, info: { quadros: N, eventos: ev } };
+  const ev = [...cenas.filter((s, i) => i && ['chicote', 'vertical', 'mergulho', 'ponte'].includes(s.entra)).map(s => ({ t: s.ini - MT, som: 'chicote' })), ...(ep.eventos?.() || [])].sort((x, y) => x.t - y.t);
+  return { quadro, info: { quadros: N, eventos: ev, trilha: ep.trilha?.() || [{ ini: 0, modo: 'leve' }] } };
 }

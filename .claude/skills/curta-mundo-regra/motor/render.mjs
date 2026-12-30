@@ -36,6 +36,7 @@ await nav.close(); srv.close();
 console.log(`${lista.length} quadros em ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 if (!op('quadros')) {
   fs.writeFileSync(path.join(pasta, 'eventos.json'), JSON.stringify(info.eventos, null, 1));
+  fs.writeFileSync(path.join(pasta, 'trilha.json'), JSON.stringify(info.trilha));
   const rodar = (c, a) => { const r = spawnSync(c, a, { stdio: 'inherit' }); if (r.status !== 0) process.exit(r.status || 1); };
   rodar(process.env.PYTHON || 'python3', [path.join(AQUI, 'som.py'), pasta]);
   const v = op('saida', path.join(sai, 'video.mp4'));

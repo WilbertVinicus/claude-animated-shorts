@@ -2,3 +2,5 @@ saida/
 __pycache__/
 mix*.wav
 *.onnx*
+.ouvido.json
+a-sombra/voz.wav
