@@ -73,6 +73,15 @@ imaginação). Em `ato3.js`, `ceuTorre(n)` controla a descida inteira com um nú
 - Se a gravação vier cortada, peça só o pedaço que falta, junte com `ffmpeg concat` num silêncio e alinhe de novo.
 - Todo cenário guardado por `fundo(nome)` precisa ter sempre o mesmo desenho: o render usa várias páginas.
 
+## `o-contador/`
+Vídeo completo, 89 frases, voz acelerada em 22 %. Em `pecas.js`: `braco()` (braço com relógio digital grande), `com()`
+(o mesmo relógio, pequeno, no boneco inteiro), `ate()` e `bracoSolto()` (a mão chega exatamente num ponto: guidão, colo,
+botão), `caminhao()`, `bike()` com `pedal()`, `radio()`, `sofa()` e `rua()` (0 dia, 1 fim de tarde). Em `ato3.js`,
+`ciclista()` mostra como prender mãos e pés nos objetos.
+- Busto com zoom perto de 1: confira se a barra da roupa não aparece no pé da tela.
+- Nunca some um `braco()` grande a um boneco inteiro na mesma cena: ele fica com três braços. Use `busto()`.
+- O relógio não pode ficar na altura da legenda (y entre 1480 e 1620).
+
 ## Conferência de encaixe (obrigatória antes de entregar)
 Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
 - Corda, coleira ou fio nasce num ponto do corpo, nunca em número digitado: `ancora()` no pulso (`mao`/`maoE`) ou no

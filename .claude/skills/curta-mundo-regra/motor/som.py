@@ -60,6 +60,16 @@ SONS = {
     "toc": lambda: tom(260, 150, .1, 5) * .9 + ruido(.1, 8) * np.exp(-60 * tt(.1)) * .6,
     "rasga": lambda: ruido(.35, 2) * np.linspace(.2, 1, int(.35 * SR)) * .6,
     "coracao": lambda: np.concatenate([tom(70, 45, .18, 4), np.zeros(int(.1 * SR)), tom(62, 40, .2, 4)]) * 1.1,
+    "trim": lambda: np.concatenate([tom(2100, 2100, .22, 4) * .22, tom(2100, 2100, .45, 5) * .22]) * (1 + .5 * np.sin(2 * np.pi * 24 * tt(.67)))[:int(.22 * SR) + int(.45 * SR)],
+    "bip": lambda: tom(1240, 1240, .1, 3) * .28,
+    "zero": lambda: np.concatenate([tom(1240, 1240, .1, 1.5), np.zeros(int(.05 * SR)), tom(930, 930, .26, 2)]) * .32,
+    "grilo": lambda: np.concatenate([np.concatenate([tom(4100, 4300, .035, 1) * .12, np.zeros(int(.025 * SR))] * 3 + [np.zeros(int(.12 * SR))])] * 2),
+    "sino": lambda: tom(392, 392, 1.6, 2.4) * .45 + tom(784, 784, 1.6, 4) * .2 + tom(1045, 1045, 1.6, 5) * .12,
+    "risca": lambda: ruido(.16, 6) * np.sin(np.pi * np.linspace(0, 1, int(.16 * SR))) * .4,
+    "bola": lambda: tom(210, 85, .14, 4) * .9 + ruido(.14, 14) * np.exp(-60 * tt(.14)) * .4,
+    "crec": lambda: np.concatenate([ruido(.05, 3) * np.exp(-60 * tt(.05)) * v for v in (.9, .6, 1.1, .5, .8)]) * .9,
+    "buzina": lambda: (np.sign(tom(311, 311, .38, .6)) + np.sign(tom(392, 392, .38, .6))) * .1,
+    "motor": lambda: np.sign(tom(46, 58, 1.5, .8)) * .1 * np.sin(np.pi * np.linspace(0, 1, int(1.5 * SR))) + ruido(1.5, 40) * .12 * np.sin(np.pi * np.linspace(0, 1, int(1.5 * SR))),
     "passo": lambda: tom(120, 70, .09, 5) * .4,
 }
 
