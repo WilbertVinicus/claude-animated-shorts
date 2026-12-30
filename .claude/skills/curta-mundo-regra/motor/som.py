@@ -21,9 +21,27 @@ def ruido(d, lp):
     return np.convolve(x, k, "same") * np.sqrt(lp) * .3
 
 
+def sopro(d, f0, f1, corpo=.35, seed=0):
+    """Ar macio: ruido so em volta de uma frequencia grave que desliza. Sem agudo, sem chiado."""
+    n = int(d * SR); x = np.random.default_rng(seed).standard_normal(n + 2048); y = np.zeros(n + 2048); w = np.hanning(2048)
+    f = np.fft.rfftfreq(2048, 1 / SR)
+    for k in range(0, n, 512):
+        c = f0 * (f1 / f0) ** (k / n); g = np.exp(-.5 * (np.log2(np.maximum(f, 20) / c) / corpo) ** 2)
+        y[k:k + 2048] += np.fft.irfft(np.fft.rfft(x[k:k + 2048] * w) * g) * w
+    y = y[:n]; e = np.sin(np.pi * np.linspace(0, 1, n) ** .8) ** 2; y = y * e
+    return y / (np.abs(y).max() + 1e-9)
+
+
 SONS = {
+    "ar1": lambda: sopro(.55, 260, 520, .45, 1) * .3,
+    "ar2": lambda: sopro(.6, 480, 230, .45, 2) * .3,
+    "ar3": lambda: sopro(.5, 330, 330, .6, 3) * .26,
+    "vento": lambda: sopro(3.2, 240, 420, .5, 4) * .5,
+    "borracha": lambda: tom(210, 430, .3, 1.2) * (1 + .5 * np.sin(2 * np.pi * 34 * tt(.3))) * .22,
+    "murcha": lambda: tom(520, 170, .6, 1.5) * (1 + .4 * np.sin(2 * np.pi * 26 * tt(.6))) * .2,
+    "estouro": lambda: tom(240, 70, .16, 6) * .9 + ruido(.16, 12) * np.exp(-40 * tt(.16)) * .7,
     "pop": lambda: tom(320, 900, .12, 4) * .6,
-    "chicote": lambda: ruido(.34, 9) * np.sin(np.pi * tt(.34) / .34) ** 2 * .7,
+    "chicote": lambda: sopro(.42, 380, 620, .5, 5) * .3,
     "escorrega": lambda: tom(500, 1500, .32, 1.5) * .35,
     "tombo": lambda: tom(150, 45, .35, 5) + ruido(.35, 40) * np.exp(-18 * tt(.35)) * .6,
     "atchim": lambda: ruido(.4, 5) * np.exp(-9 * tt(.4)) * .8,

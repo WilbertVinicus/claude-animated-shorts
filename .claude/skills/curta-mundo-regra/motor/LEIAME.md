@@ -58,3 +58,13 @@ As referências têm de 6% a 23% da tela em movimento a cada quadro. Antes de en
 - Boneco respira e pisca sozinho (`quieto: 1` desliga). A câmera flutua (`mao: 0` desliga).
 - Expressões fortes: `susto`, `suor`, `boca: 'grito' | 'aflita'`.
 - O quadro 1 já começa no meio da ação. Parado só de propósito, no silêncio que antecede a virada.
+
+## Som das transições
+Um chiado em todo corte cansa. O motor deixa a maioria das trocas em silêncio e solta um sopro grave e macio
+no máximo a cada 7 s, nunca junto de outro efeito. Na cena, `som: null` cala e `som: 'ar2'` força.
+Prefira o som do que se vê na tela (borracha, estouro, passo) a som de transição.
+- `node render.mjs PASTA --so-som`: refaz só o áudio. `--ate 25`: vídeo só dos primeiros 25 s.
+
+## `o-balao/`
+Em andamento: ato 1 pronto com voz-guia. `balao()` (com volume), `corda()`, `amarrado()` (boneco com balões no
+pulso), `cacho()`, `fileira()` (casas em camadas) e `sala()` ficam em `o-balao/pecas.js`.

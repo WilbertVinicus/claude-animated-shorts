@@ -1,4 +1,4 @@
-// Uso: node render.mjs PASTA_DO_EPISODIO [--quadros 0,45,90] [--abas 4] [--saida video.mp4]
+// Uso: node render.mjs PASTA_DO_EPISODIO [--quadros 0,45,90] [--abas 4] [--so-som] [--ate SEGUNDOS] [--saida video.mp4]
 // Sem --quadros: escreve eventos.json, chama som.py e gera o MP4 completo.
 import { createRequire } from 'module';
 import { spawnSync } from 'child_process';
@@ -26,7 +26,8 @@ const abrir = async () => {
   await p.waitForFunction('window.PRONTO||window.ERRO'); const e = await p.evaluate('window.ERRO'); if (e) throw new Error(e); return p;
 };
 const p0 = await abrir(), info = await p0.evaluate('INFO');
-const lista = op('quadros') ? op('quadros').split(',').map(Number) : [...Array(info.quadros).keys()];
+const soSom = args.includes('--so-som');
+const lista = soSom ? [0] : op('quadros') ? op('quadros').split(',').map(Number) : [...Array(op('ate') ? Math.min(info.quadros, Math.round(op('ate') * 30)) : info.quadros).keys()];
 const abas = [p0]; while (abas.length < Math.min(+op('abas', 4), lista.length)) abas.push(await abrir());
 let i = 0; const t0 = Date.now();
 await Promise.all(abas.map(async p => { while (i < lista.length) {
@@ -39,6 +40,7 @@ if (!op('quadros')) {
   fs.writeFileSync(path.join(pasta, 'trilha.json'), JSON.stringify(info.trilha));
   const rodar = (c, a) => { const r = spawnSync(c, a, { stdio: 'inherit' }); if (r.status !== 0) process.exit(r.status || 1); };
   rodar(process.env.PYTHON || 'python3', [path.join(AQUI, 'som.py'), pasta]);
+  if (soSom) process.exit(0);
   const v = op('saida', path.join(sai, 'video.mp4'));
   rodar('ffmpeg', ['-v', 'error', '-y', '-framerate', '30', '-i', path.join(sai, 'q', '%05d.jpg'), '-i', path.join(pasta, 'mix.wav'),
     '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', v]);

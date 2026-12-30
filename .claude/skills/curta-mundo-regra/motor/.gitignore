@@ -4,3 +4,4 @@ mix*.wav
 *.onnx*
 .ouvido.json
 a-sombra/voz.wav
+o-balao/voz.wav

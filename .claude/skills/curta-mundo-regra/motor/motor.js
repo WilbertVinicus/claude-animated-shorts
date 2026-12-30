@@ -190,6 +190,10 @@ export function preparar(cv, ep, tempos) {
     for (let i = 0; i < n; i++) { mundo(kc, Math.min(t + i / n * .6 / FPS, dur)); ac.globalAlpha = 1 / (i + 1); ac.drawImage(k, 0, 0); }
     fim.setTransform(1, 0, 0, 1, 0, 0); fim.globalAlpha = 1; fim.drawImage(a, 0, 0); if (ep.sobre) { fim.save(); ep.sobre(fim, t); fim.restore(); } fim.drawImage(tx, 0, 0); legenda(fim, gs, t);
   }
-  const ev = [...cenas.filter((s, i) => i && ['chicote', 'vertical', 'mergulho', 'ponte'].includes(s.entra)).map(s => ({ t: s.ini - MT, som: 'chicote' })), ...(ep.eventos?.() || [])].sort((x, y) => x.t - y.t);
+  const meus = ep.eventos?.() || []; let ult = -99, nAr = 0; // transição quase sempre muda: um sopro macio de vez em quando, nunca junto de outro efeito
+  const ares = cenas.filter((s, i) => { if (!i || s.som === null || !['chicote', 'vertical', 'mergulho', 'ponte'].includes(s.entra)) return false;
+    if (s.som) return true; if (s.leva || s.ini - ult < 7 || meus.some(e => e.som !== 'tic' && Math.abs(e.t - s.ini) < .35)) return false; ult = s.ini; return true; })
+    .map(s => ({ t: s.ini - .3, som: s.som || 'ar' + (nAr++ % 3 + 1) }));
+  const ev = [...ares, ...meus].sort((x, y) => x.t - y.t);
   return { quadro, info: { quadros: N, eventos: ev, trilha: ep.trilha?.() || [{ ini: 0, modo: 'leve' }] } };
 }
