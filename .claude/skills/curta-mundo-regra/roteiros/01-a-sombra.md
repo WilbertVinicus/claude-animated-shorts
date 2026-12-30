@@ -3,12 +3,13 @@
 > Curta avulso. História fechada, não faz parte de série.
 
 - **Modo:** mistério com humor
+- **Narrador:** Caio, menino, voz masculina gravada.
 - **Regra:** toda sombra vive um minuto adiantada.
 - **Segunda leitura:** sombra que some = a pessoa vai sumir, ou = vai faltar luz.
 
 | Pista | Entra como | Volta como |
 |---|---|---|
-| Lanterna e medo do escuro | mania da narradora | o que salva a irmã |
+| Lanterna e medo do escuro | mania do narrador | o que salva a irmã |
 | Lia não olha a sombra | pose de corajosa | ela não vê o aviso |
 | Bolo "receita da família" | orgulho do seu Abílio | confissão, depois piada final |
 | A sombra da Lia não sumiu | "só ela vai escapar" | alguém estaria iluminando ela |
@@ -75,12 +76,12 @@ E hoje cedo, a minha sombra escorregou.
 Já sei. Casca de banana.
 
 ## Imagem
-- **Quadro 1:** Bia parada, sem entender, e a sombra dela na parede levando um tombo.
-- Exemplos em chicote: casca, lenço, amigo gritando "BU!" para uma Bia entediada, gelo no chá.
+- **Quadro 1:** Caio parado, sem entender, e a sombra dela na parede levando um tombo.
+- Exemplos em chicote: casca, lenço, amigo gritando "BU!" para um Caio entediado, gelo no chá.
 - Seu Abílio vira uma caixa e esconde a etiqueta do mercado. A fala não comenta.
 - Sombras somem da plateia em onda, uma fileira por vez. Pipoca para no ar.
 - "Cadeira não morre": plano parado, só a cadeira e o chão limpo. Música corta.
 - Contagem em segundos no alto da tela, sem locução, entre as falas.
-- Escuro total: só os olhos da Bia. Clic, e o feixe vira a única cor da tela.
+- Escuro total: só os olhos do Caio. Clic, e o feixe vira a única cor da tela.
 - Aplauso: a plateia real imóvel, as sombras pulando atrás dela.
 - **Último quadro:** a sombra escorrega de novo na mesma parede do quadro 1.

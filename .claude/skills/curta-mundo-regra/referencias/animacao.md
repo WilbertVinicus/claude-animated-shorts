@@ -18,6 +18,15 @@
 - Chicote em lista de exemplos; mergulho em objeto quando muda o lugar; corte seco no golpe.
 - No fundo do poço, segure o plano por 3 a 5 s.
 
+## Cena junto com o roteiro
+Escreva um arquivo `NN-nome-cenas.md` antes de animar (modelo: `roteiros/01-a-sombra-cenas.md`).
+- Uma ideia visual por oração. Frase longa vira duas ou três cenas.
+- Toda cena tem uma **ligação**: objeto que voa, cai ou é seguido até a próxima. A primeira demonstração
+  usava quase só chicote e boneco de corpo inteiro: isso deixa o vídeo com cara de slide.
+- Misture: detalhe de objeto, visão do personagem (mãos, tênis), tela dividida, esquema a giz, visto de cima.
+- Repita de propósito uma imagem do começo quando a pista voltar.
+- O personagem age na cena. Ficar parado olhando só vale como piada ou golpe.
+
 ## Legenda
 - 2 a 4 palavras, branca, palavra atual amarela, contorno escuro, perto de 81% da altura.
 - Some entre frases. Não cubra o objeto da piada.

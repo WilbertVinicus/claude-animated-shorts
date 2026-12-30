@@ -39,7 +39,7 @@ Esta skill é independente da skill 3D da raiz do repositório: não compartilha
 ## Regras que não mudam
 - Copie a **estrutura**, nunca a história, o elenco, as falas ou os planos dos vídeos de referência.
   Fora de uso: clone no espaço, dente com letra, cachorro-cometa e habilidade trocada ao dormir.
-- Elenco é livre por vídeo. Bia e Nico, dos roteiros prontos, são só atores: um vídeo nunca
+- Elenco é livre por vídeo. Caio e Nico, dos roteiros prontos, são só atores: um vídeo nunca
   depende de o público ter visto outro.
 - Uma regra por mundo. Precisou de uma segunda para resolver o final? Reescreva o final.
 - Toda virada tem pista mostrada antes. Quem revê o vídeo precisa conseguir achar.
