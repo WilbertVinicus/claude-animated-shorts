@@ -4,9 +4,9 @@ import * as P from '../a-sombra/pecas.js';
 import { praca } from '../a-sombra/cenario.js';
 import * as B from './pecas.js';
 const { CAIO, MAE, NICO, mao, busto, noChao, anda, gente } = P, { pulseira, AVO, DENTISTA, PREFEITO, VERM, CORES, balao, corda, amarrado, cacho, ancora } = B;
-const s = Math.sin, co = Math.cos, treme = (t, t0, f = 24, d = 8) => t > t0 ? [s(t * 95) * f * Math.exp(-(t - t0) * d), co(t * 83) * f * Math.exp(-(t - t0) * d)] : [0, 0];
+const s = Math.sin, co = Math.cos; export const treme = (t, t0, f = 24, d = 8) => t > t0 ? [s(t * 95) * f * Math.exp(-(t - t0) * d), co(t * 83) * f * Math.exp(-(t - t0) * d)] : [0, 0];
 const choco = c => { for (const [x, y, r] of [[-66, -52, 17], [-50, -22, 13], [64, -30, 18], [46, -8, 12], [2, 8, 13], [-24, 2, 9]]) circ(c, x, y, r, '#5b3322', 0); };
-const cidade = (c, sub, t) => { fundo(c, 'ceuB', B.ceu()); for (const [n, z, y, v, q, veu] of [['f1', .5, 1250, .25, 3, 'rgba(170,215,235,.55)'], ['f2', .8, 1560, .55, 1, 'rgba(190,220,230,.25)'], ['f3', 1.25, 2130, 1, 5, 'rgba(0,0,0,0)']]) { c.save(); c.translate(s(t * .7) * 18 * v, sub * v); fundo(c, n, B.fileira(y, z, q, veu)); c.restore(); } };
+export const cidade = (c, sub, t) => { fundo(c, 'ceuB', B.ceu()); for (const [n, z, y, v, q, veu] of [['f1', .5, 1250, .25, 3, 'rgba(170,215,235,.55)'], ['f2', .8, 1560, .55, 1, 'rgba(190,220,230,.25)'], ['f3', 1.25, 2130, 1, 5, 'rgba(0,0,0,0)']]) { c.save(); c.translate(s(t * .7) * 18 * v, sub * v); fundo(c, n, B.fileira(y, z, q, veu)); c.restore(); } };
 
 // 0a. Quadro 1: boca suja de chocolate, "não fui eu", e o balão enche do pulso
 export function mentira(c, t, g, d) { const k = mix(.62, 1.25, mola(t / .55)), leva = cresce((t - (d - .28)) / .28), nao = s(t * 21) * .13 * Math.min(1, t * 6);
@@ -44,13 +44,16 @@ export function naoDoi(c, t, g, d) { const m = T(3, 'doer') - T(3), b = mola((t 
     if (b) { corda(c, [930, 2300], [880, 1016], s(g * 6) * 20, 10); balao(c, 880, 1010, 190 * b, CORES[4], { a: s((t - m) * 24) * .7 * Math.exp(-(t - m) * 5), tr: 11 }); }
     c.save(); c.translate(250 + s(g * 70) * 5, 1420); c.rotate(-.35); linha(c, [[0, 300], [0, -90]], 74, TINTA); linha(c, [[0, 300], [0, -90]], 54, '#dfe8f2'); linha(c, [[0, -90], [0, -170]], 26, TINTA); linha(c, [[0, -90], [0, -160]], 11, '#8fa3b8'); P.riscos(c, 0, -180, 9, 34, 70 + s(g * 50) * 16, '#fff3c4', 9); c.restore(); mao(c, 330, 1650, -.5, { pele: DENTISTA.pele, manga: DENTISTA.roupa, aberta: .1, s: 1.25 }); });
   onomatopeia(c, 'BZZZZ', 215, 1010, t - .05, 130, -.2); }
-// 4. O prefeito na antena
-export function prefeito(c, t, g, d) { const tm = T(4, 'telhado') - T(4); camera(c, { z: chave(t, [[0, 1.5], [tm - .1, 1.42], [tm + .3, 1.0, suave], [d, 1.0]]), y: chave(t, [[0, 800], [tm - .1, 800], [tm + .3, 960, suave]]), x: chave(t, [[0, 640], [tm - .1, 640], [tm + .3, 540, suave]]) }, c => { cidade(c, 160, g);
-    forma(c, k => { k.moveTo(-300, 1560); k.lineTo(420, 1210); k.lineTo(1400, 1700); k.lineTo(1400, 2400); k.lineTo(-300, 2400); k.closePath(); }, '#d9694f', 11); for (let i = 0; i < 9; i++) forma(c, k => { for (let j = 0; j < 9; j++) k.arc(-250 + j * 190 + i % 2 * 95, 1660 + i * 95 - 20, 48, 0, Math.PI); }, null, 6, 'rgba(110,30,40,.45)');
+export function antena(c, g) {
     linha(c, [[420, 1260], [420, 430]], 30, TINTA); linha(c, [[420, 1260], [420, 430]], 15, '#8fa3b8'); for (const [y, w] of [[450, 120], [515, 84]]) { linha(c, [[420 - w, y], [420 + w, y]], 22, TINTA); linha(c, [[420 - w, y], [420 + w, y]], 9, '#8fa3b8'); }
     const f = s(g * 7) * .035, o = ancora(c, 0, 0), pf = { s: .75, t: g, vida: .2, alc: 2.0, bE: [-2.28, 0], bD: [2.28, 0], pE: [-.12 + s(g * 11) * .12, .1], pD: [.1 + s(g * 11 + 1) * .12, -.05], olhar: [.1, 0], boca: s(g * 24) > 0 ? 'aberta' : 'dentes', sobr: 1.5, suor: 1, tornD: k => { o.cb(k); pulseira(k, 30); } };
     const px = 420 + 612 * .75 * co(.2 + f), py = 790 - 612 * .75 * s(.2 + f), rt = -1.5708 - .2 - f, braco = l => { const e = .75, X = l * 74 * e, Y = -409 * e, ox = px + X * co(rt) - Y * s(rt), oy = py + X * s(rt) + Y * co(rt), D = 168 * 2 * e, dx = 420 - ox, dy = l * Math.sqrt(Math.max(0, D * D - dx * dx)), sg = l < 0 ? 1 : -1, vx = dx, vy = sg * Math.abs(dy), u = vx * co(rt) + vy * s(rt), v = -vx * s(rt) + vy * co(rt); return [Math.atan2(u, v), 0]; }, pinta = () => boneco(c, PREFEITO, { ...pf, x: px, y: py, rot: rt, vida: 0, bE: braco(-1), bD: braco(1) }); pinta(); const [ox, oy] = o.pos();
     cacho(17, 190, 96, 300, 2).forEach(([dx, dy, r, q], i) => { const X = ox + dx * .9 - 40 + s(g * 2 + i) * 14, Y = oy + dy; corda(c, [ox, oy], [X, Y + 4], s(g * 3 + i) * 8, 5); balao(c, X, Y, r, q, { rot: s(g * 2 + i) * .1, tr: 8 }); }); pinta();
+}
+// 4. O prefeito na antena
+export function prefeito(c, t, g, d) { const tm = T(4, 'telhado') - T(4); camera(c, { z: chave(t, [[0, 1.5], [tm - .1, 1.42], [tm + .3, 1.0, suave], [d, 1.0]]), y: chave(t, [[0, 800], [tm - .1, 800], [tm + .3, 960, suave]]), x: chave(t, [[0, 640], [tm - .1, 640], [tm + .3, 540, suave]]) }, c => { cidade(c, 160, g);
+    forma(c, k => { k.moveTo(-300, 1560); k.lineTo(420, 1210); k.lineTo(1400, 1700); k.lineTo(1400, 2400); k.lineTo(-300, 2400); k.closePath(); }, '#d9694f', 11); for (let i = 0; i < 9; i++) forma(c, k => { for (let j = 0; j < 9; j++) k.arc(-250 + j * 190 + i % 2 * 95, 1660 + i * 95 - 20, 48, 0, Math.PI); }, null, 6, 'rgba(110,30,40,.45)');
+    antena(c, g);
     for (const [x, v, i] of [[120, gente(6), 0], [330, gente(11), 1], [900, gente(17), 2]]) { const y = 1640 + i * 10; boneco(c, v, { x, y: y + 160 - Math.abs(s(g * 8 + i)) * 26, s: .86, t: g + i, olhar: [.5 - i * .5, -1], boca: 'aberta', alc: 1.25, bE: [-.4, .1], bD: [1.98, .9], mao: k => { linha(k, [[0, -30], [0, 380]], 18, TINTA); linha(k, [[0, -30], [0, 380]], 8, '#c98a52'); circ(k, 0, 400, 34, '#4a4f66', 9); caixa(k, -30, 350, 60, 30, 6, CORES[i], 6); } }); } }); }
 // 5. A verdade: ajoelhado, contando, e o balão balança
 export function verdade(c, t, g, d) { const tv = T(5, 'verdade') - T(5); camera(c, { z: chave(t, [[0, 1.0], [tv - .1, 1.06], [tv + .2, 1.3, mola], [d, 1.36]]), x: chave(t, [[tv - .1, 540], [tv + .2, 420, sai]]), y: chave(t, [[tv - .1, 960], [tv + .2, 1010, sai]]) }, c => { fundo(c, 'copa', B.sala('#ffd9b0', '#f7b28e', '#c98a5e'));

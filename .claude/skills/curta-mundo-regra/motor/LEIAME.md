@@ -66,8 +66,12 @@ Prefira o som do que se vê na tela (borracha, estouro, passo) a som de transiç
 - `node render.mjs PASTA --so-som`: refaz só o áudio. `--ate 25`: vídeo só dos primeiros 25 s.
 
 ## `o-balao/`
-Em andamento: ato 1 pronto com voz-guia. `balao()` (com volume), `corda()`, `amarrado()` (boneco com balões no
-pulso), `cacho()`, `fileira()` (casas em camadas) e `sala()` ficam em `o-balao/pecas.js`.
+Vídeo completo, 86 frases, voz gravada em dois pedaços. Em `pecas.js`: `balao()` (com volume), `corda()`, `amarrado()`
+(boneco com balões no pulso), `cacho()`, `fileira()` (casas em camadas), `sala()`, `escrita()` (letra de mão, `torta: 1`
+treme), `envelope()`, `papel()`, `torreAtras()`, `porta()` e `nuvemEmVolta()` (moldura de tudo que é lembrança ou
+imaginação). Em `ato3.js`, `ceuTorre(n)` controla a descida inteira com um número só, de 0 a 7.
+- Se a gravação vier cortada, peça só o pedaço que falta, junte com `ffmpeg concat` num silêncio e alinhe de novo.
+- Todo cenário guardado por `fundo(nome)` precisa ter sempre o mesmo desenho: o render usa várias páginas.
 
 ## Conferência de encaixe (obrigatória antes de entregar)
 Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
