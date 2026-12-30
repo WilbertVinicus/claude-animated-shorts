@@ -3,8 +3,9 @@ import { W, H, TINTA, lim, suave, sai, mola, cresce, mix, chave, forma, circ, ca
 import * as P from './pecas.js';
 import { olhos } from './ato1.js';
 const { CAIO, LIA, MAE, NICO, ABILIO, PIPO, PALHACO, PARCEIRO, mao, busto, noChao, gente } = P;
+import * as V from './v2.js';
 const roxo = (c, a = .55) => tinge(c, `rgba(150,130,215,${a})`);
-const arq = k => { P.lona(k); k.fillStyle = '#7d3355'; k.fillRect(-300, 1150, 1700, 1200); linha(k, [[-300, 1150], [1400, 1150]], 10, TINTA); linha(k, [[-300, 1200], [1400, 1200]], 7, 'rgba(255,220,170,.4)'); };
+const arq = P.fundoArq; const arqAntigo = k => { P.lona(k); k.fillStyle = '#7d3355'; k.fillRect(-300, 1150, 1700, 1200); linha(k, [[-300, 1150], [1400, 1150]], 10, TINTA); linha(k, [[-300, 1200], [1400, 1200]], 7, 'rgba(255,220,170,.4)'); };
 
 /** Relógio da contagem: fica no alto até o apagão. */
 export function contagem(c, g) {
@@ -29,11 +30,11 @@ function confissao(c, t, g) {
   camera(c, { z: chave(g, [[T(27), 1], [T(27, 'gritou'), 1.06], [T(27, 'bolo'), 1.22, mola], [tm + 1, 1.3]]), y: chave(g, [[T(27, 'gritou'), 960], [T(27, 'bolo'), 800, sai]]), rot: grita ? Math.sin(g * 40) * .004 : 0 }, c => {
     fundo(c, 'lona', k => P.lona(k)); const sb = suave(t / .5);
     P.plateia(c, { t: g, y: 900, filas: 1, esc: .62, f: () => ({ olhar: [0, -.6], boca: 'o' }) });
-    P.cadeira(c, 540, 1560, 1.35); boneco(c, ABILIO, { x: 540, y: mix(1560, 1250, sb), s: 1.12, t: g, bE: grita ? [-2.7, -.2] : [-1.4, .4], bD: grita ? [2.7, .2] : [1.4, -.4], boca: grita ? (bo ? 'aberta' : 'o') : 'dentes', olhos: grita ? 'forca' : 'abertos', sobr: 1.6, cab: grita ? Math.sin(g * 30) * .04 : 0 });
-    if (grita) { c.save(); c.translate(540, 460); c.scale(.62, .62); P.bolo(c, 0, 60); c.restore(); }
+    P.cadeira(c, 540, 1560, 1.35); boneco(c, ABILIO, { x: 540, y: mix(1560, 1250, sb), s: 1.12, t: g, susto: grita, bE: grita ? [-2.7, Math.sin(g * 20) * .4 - .2] : [-1.4, .4], bD: grita ? [2.7, Math.sin(g * 20) * .4 + .2] : [1.4, -.4], boca: grita ? (bo ? 'aberta' : 'o') : 'dentes', olhos: grita ? 'forca' : 'abertos', sobr: 1.6, cab: grita ? Math.sin(g * 30) * .04 : 0 });
+    if (grita) { c.save(); c.translate(540, 1080 - Math.abs(Math.sin(g * 9)) * 40); c.rotate(Math.sin(g * 18) * .06); c.scale(1.15, 1.15); P.bolo(c, 0, 60, c => { c.save(); c.translate(120, 10); c.rotate(.15 + Math.sin(g * 11) * .15); caixa(c, -78, -52, 164, 100, 8, '#ffe14d', 7); texto(c, 'MERCADO', 4, -20, 28, '#c1272d', null); texto(c, 'R$ 9,90', 4, 17, 28, '#c1272d', null); c.restore(); }); c.restore(); }
     P.plateia(c, { t: g, y: 1400, filas: 1, esc: .7, ini: 30, f: i => ({ costas: 1 }) });
   }); roxo(c, .4);
-  const e = lim((g - tm + .05) / .2); if (e > 0) { c.save(); c.translate(540, 1110); c.rotate(-.08); c.scale(mola(e), mola(e)); caixa(c, -430, -95, 860, 190, 24, '#ffe14d', 13); texto(c, 'DE MERCADO!', 0, 4, 118, '#c1272d', null); c.restore(); }
+  const e = lim((g - tm + .05) / .2); if (e > 0) { c.save(); c.translate(540, 560); c.rotate(-.08); c.scale(mola(e), mola(e)); caixa(c, -430, -95, 860, 190, 24, '#ffe14d', 13); texto(c, 'DE MERCADO!', 0, 4, 118, '#c1272d', null); c.restore(); }
 }
 function silencioConstrangido(c, t, g) { camera(c, { z: 1.05 + t * .05 }, c => { fundo(c, 'lona', k => P.lona(k)); P.plateia(c, { t: g, y: 520, filas: 4, passo: 290, esc: .74, f: i => ({ olhar: [0, 0], palpebra: .4, boca: 'reta', sobr: i % 2 ? 1 : 0 }) }); }); roxo(c, .4); }
 // 28-29. Só a sombra da Lia
@@ -60,7 +61,7 @@ export const pisca = g => { const q = (Math.sin(g * 47) + Math.sin(g * 71 + 1)) 
 function eraLuz(c, t, g, d) { const l = g < T(40, 'luz') - .1 ? 1 : pisca(g); camera(c, { z: chave(t, [[0, 1.5], [.3, 1.1, mola], [d, 1.25]]) }, c => { fundo(c, 'lonaB', k => P.lona(k), 7); tinge(c, `rgba(60,40,110,${.75 - l * .5})`); P.refletor(c, 540, 820, 1.55, l, Math.sin(g * 60) * .012 * (l < 1)); if (l < 1) for (let i = 0; i < 9; i++) { const a = i * .7 + Math.floor(g * 12), r = 300 + (i * 47) % 160; linha(c, [[540 + Math.cos(a) * r, 820 + Math.sin(a) * r], [540 + Math.cos(a) * (r + 50), 820 + Math.sin(a) * (r + 50) + 16]], 11, '#ffe39a'); } }); if (l < 1) onomatopeia(c, 'TZZT!', 760, 430, g - T(40, 'luz') + .1, 150, .1); }
 // 41. A previsão: mãos que não se acham
 function previsao(c, t, g, d) { c.fillStyle = '#0f1440'; c.fillRect(0, 0, W, H); const s = g > T(41, 'soltar'), q = lim((g - T(41, 'soltar')) / .5), e = T(41, 'escuro') - .1, tr = x => { c.setLineDash([26, 18]); c.lineDashOffset = -g * 50; x(); c.setLineDash([]); };
-  camera(c, { z: 1.02 + t * .04 }, c => { for (let i = -3; i < 12; i++) { linha(c, [[i * 110, -100], [i * 110, 2000]], 3, 'rgba(140,170,255,.16)'); linha(c, [[-100, i * 170], [1200, i * 170]], 3, 'rgba(140,170,255,.16)'); }
+  camera(c, { z: 1.22 + t * .04, y: 740 }, c => { for (let i = -3; i < 12; i++) { linha(c, [[i * 110, -100], [i * 110, 2000]], 3, 'rgba(140,170,255,.16)'); linha(c, [[-100, i * 170], [1200, i * 170]], 3, 'rgba(140,170,255,.16)'); }
     const fig = (v, x, y, rot, ps) => { sombra(c, k => { k.translate(x, y); k.rotate(rot); boneco(k, v, { s: 1.0, t: 0, ...ps }); }, { alfa: .95, cor: '#8fb0ff' }); };
     tr(() => { linha(c, [[230, -100], [230, 330]], 10, '#bcd0ff'); linha(c, [[850, -100], [850, 330]], 10, '#bcd0ff'); linha(c, [[120, 330], [340, 330]], 16, '#bcd0ff'); linha(c, [[740, 330], [960, 330]], 16, '#bcd0ff'); });
     fig(PARCEIRO, 850, 330, Math.PI, { s: .8, alc: 1.6, bE: [-2.6, -.3], bD: [2.6, .3], pE: [-.1, 0], pD: [.1, 0] });
@@ -112,39 +113,42 @@ function solta(c, t, g, d) { const ts = T(56, 'soltou'), k = suave((g - ts) / .4
 function apagou(c, t, g, d) { const e = T(57, 'apagou') + .05; if (g < e - .35) return solta(c, t + 1.4, g, d); const k = lim((e - g) / .35); camera(c, { z: 1.1 }, c => { fundo(c, 'lona', q => P.lona(q)); P.plateia(c, { t: g, y: 700, filas: 3, passo: 290, esc: .74, f: () => ({ olhar: [0, -.9], boca: 'o', sobr: 1.6 }) }); }); const n = g > e ? 1 : k < .25 ? .85 : k < .5 ? .2 : k < .75 ? .7 : 0; escuro(c, n, null); }
 
 export const cenas = () => [
-  { ini: T(24) - .08, entra: 'flash', corFlash: '#ff7a6b', desenha: numero },
-  { ini: T(25) - .06, desenha: dividida },
+  { ini: T(24) - .08, entra: 'flash', corFlash: '#ff7a6b', desenha: V.panico(0) },
+  { ini: T(25) - .06, entra: 'chicote', desenha: V.abraco },
+  { ini: T(26) - .06, entra: 'chicote', sentido: -1, desenha: V.perdao },
   { ini: T(27) - .08, entra: 'vertical', desenha: confissao },
   { ini: Tf(27) - .12, desenha: silencioConstrangido },
-  { ini: T(28) + .12, entra: 'vertical', sentido: -1, desenha: soUma },
-  { ini: T(30) - .1, entra: 'vertical', desenha: escapar },
-  { ini: T(32) - .1, entra: 'flash', corFlash: '#ff7a6b', desenha: numero },
+  { ini: T(28) + .12, entra: 'vertical', sentido: -1, desenha: V.soUma },
+  { ini: T(30) - .1, entra: 'vertical', desenha: V.escapar },
+  { ini: T(32) - .1, entra: 'flash', corFlash: '#ff7a6b', desenha: V.panico(1) },
   { ini: T(33) - .1, desenha: abaixa },
-  { ini: T(34) + .1, entra: 'vertical', desenha: viCadeira },
-  { ini: T(35) - .04, desenha: semSombra },
-  { ini: T(36) - .04, entra: 'chicote', desenha: obj(0) },
-  { ini: T(37) - .04, entra: 'chicote', desenha: obj(1) },
+  { ini: T(34) + .1, entra: 'vertical', desenha: V.viCadeira, levaT: [.3, .3], leva: V.gota },
+  { ini: T(35) - .04, desenha: V.semSombra },
+  { ini: T(36) - .04, entra: 'chicote', desenha: V.objeto(0) },
+  { ini: T(37) - .04, entra: 'chicote', desenha: V.objeto(1) },
   { ini: T(38) - .06, desenha: naoMorre },
   { ini: T(39) - .1, desenha: entende },
   { ini: T(40) - .1, entra: 'mergulho', ponto: [540, 700], desenha: eraLuz },
   { ini: T(41) - .12, entra: 'mergulho', ponto: [540, 820], desenha: previsao },
   { ini: T(42) - .02, entra: 'flash', desenha: grita },
   { ini: T(43) - .08, entra: 'chicote', desenha: banda },
-  { ini: T(44) - .1, entra: 'flash', corFlash: '#ff4a4a', desenha: numero },
+  { ini: T(44) - .1, entra: 'flash', corFlash: '#ff4a4a', desenha: V.panico(2) },
   { ini: T(45) - .1, entra: 'vertical', sentido: -1, desenha: porque },
   { ini: T(46) - .1, desenha: alguem },
   { ini: T(47) - .1, entra: 'mergulho', desenha: mochila },
-  { ini: T(48) - .08, desenha: eraEu },
+  { ini: T(48) - .08, desenha: V.eraEu },
   { ini: T(49) - .06, entra: 'vertical', desenha: pega },
   { ini: T(50) - .06, desenha: aperta },
-  { ini: T(52) - .12, desenha: bate },
+  { ini: T(51) - .06, desenha: V.naoLiga },
+  { ini: T(52) - .12, entra: 'chicote', desenha: V.bateForte },
+  { ini: T(53) - .06, desenha: bate },
   { ini: T(54) - .08, entra: 'vertical', sentido: -1, desenha: tresDois },
   { ini: T(56) - .06, entra: 'mergulho', ponto: [330, 400], desenha: solta },
   { ini: T(57) - .04, desenha: apagou },
 ];
 export const eventos = () => [
   ...[24, 32, 44].map(i => ({ t: T(i) - .05, som: 'baque', vol: .7 })), ...[...Array(Math.max(0, Math.floor(T(54) - T(24))))].map((_, i) => ({ t: T(24) + i + .5, som: 'tic', vol: .9 })).filter(e => e.t < T(38) - .2 || e.t > T(39) - .2),
-  { t: T(25), som: 'chicote', vol: .6 }, { t: T(26), som: 'chicote', vol: .6 }, { t: T(26, 'perdão') + .1, som: 'pop' }, { t: T(27, 'mercado') - .05, som: 'tombo' }, { t: T(28) + .3, som: 'estrela', vol: .6 },
+  { t: T(25), som: 'chicote', vol: .6 }, { t: T(26), som: 'chicote', vol: .6 }, { t: T(25) + .22, som: 'tombo', vol: .6 }, { t: T(26, 'perdão') - .1, som: 'pop', vol: 1.3 }, { t: T(27, 'mercado') - .05, som: 'tombo' }, { t: T(28) + .3, som: 'estrela', vol: .6 },
   { t: T(35, 'não') - .05, som: 'pop' }, { t: T(36) + .5, som: 'pop' }, { t: T(37) + .5, som: 'pop' }, { t: T(39, 'gente'), som: 'coracao' }, { t: T(40, 'luz') - .1, som: 'tzzt', vol: 1.3 }, { t: T(41, 'no') - .1, som: 'tombo', vol: .6 }, { t: T(41, 'soltar'), som: 'queda', vol: .6 },
   ...[0, .3, .6, .9, 1.2].map(x => ({ t: T(43) + x, som: 'tuba', vol: 1.3 })), { t: T(45, 'luz') - .1, som: 'tzzt', vol: .7 }, { t: T(45, 'continuava'), som: 'plim' }, { t: T(46) + .2, som: 'estrela' }, { t: T(47, 'mochila'), som: 'rasga', vol: .6 }, { t: T(48, 'eu') - .1, som: 'coracao', vol: 1.2 },
   { t: T(49) + .1, som: 'pop' }, { t: T(50) + .1, som: 'clic', vol: 1.3 }, { t: T(51), som: 'some', vol: .7 }, { t: T(52) + .05, som: 'toc' }, { t: T(52, 'nela'), som: 'toc' }, { t: T(52, 'nela') + .28, som: 'toc', vol: 1.3 }, { t: T(53), som: 'some', vol: .7 },

@@ -36,7 +36,7 @@ node render.mjs exemplo                        # vídeo completo, em exemplo/sai
 
 ## Gravação própria
 ```bash
-python3 alinhar.py ../roteiros/01-a-sombra.md GRAVACAO.wav a-sombra --modelo /caminho/faster-whisper-small --acelera 1.15 --pausa 0.24
+python3 alinhar.py ../roteiros/01-a-sombra.md GRAVACAO.wav a-sombra --modelo /caminho/faster-whisper-small --acelera 1.22 --pausa 0.16
 ```
 Acelera sem mudar o tom, encurta os silêncios e grava `voz.wav` e `tempos.json` com o tempo real de cada
 palavra (faster-whisper). `--respiro "38:1.0,57:0.7"` mantém pausa maior depois das frases que pedem
@@ -44,8 +44,17 @@ silêncio. Confira a duração: o YouTube só aceita Shorts de até 180 s. Opç�
 
 ## Vídeo completo de referência: `a-sombra/`
 80 frases, cerca de 70 planos. Copie a organização: `pecas.js` (elenco, cenários, objetos), `ato1-3.js`
-(uma função por plano) e `episodio.js` (junta tudo). `voz.wav` não vai para o repositório; gere com `alinhar.py`.
+(uma função por plano), `v2.js` (planos de ação contínua), `cenario.js` (praça, fachadas e vida dos fundos)
+e `episodio.js` (junta tudo). `voz.wav` não vai para o repositório; gere com `alinhar.py`.
 - Transições (`entra`): `chicote`, `vertical`, `mergulho` (com `ponto: [x, y]`), `flash`, `ponte`.
 - `sobre(c, t)`: camada por cima de todas as cenas (ali, o relógio da contagem).
 - `trilha()`: música por trecho: `leve, circo, tensa, conta, calma, vitoria, nada`.
 - `escuro(c, alfa, furo)`: apaga a tela e deixa um buraco de luz.
+
+## Nada fica parado
+As referências têm de 6% a 23% da tela em movimento a cada quadro. Antes de entregar, meça e procure 15% ou mais.
+- `leva(c, u, t)` + `levaT: [antes, depois]` na cena: um objeto passa por cima do corte e leva o olho para o plano seguinte.
+- `vivo('fundo1 fundo2', (c, t) => ...)`: bandeiras, nuvens, gente e poeira que se mexem sozinhas naquele fundo.
+- Boneco respira e pisca sozinho (`quieto: 1` desliga). A câmera flutua (`mao: 0` desliga).
+- Expressões fortes: `susto`, `suor`, `boca: 'grito' | 'aflita'`.
+- O quadro 1 já começa no meio da ação. Parado só de propósito, no silêncio que antecede a virada.

@@ -15,6 +15,10 @@ export function chave(t, ks) {
 export const emSombra = () => !!SIL;
 let SIL = null; // quando definido, tudo é pintado com esta cor (sombra)
 const cor = c => SIL || c;
+let AGORA = 0, DURA = 1e9; // relógio do filme, para o que se mexe sozinho
+export const agora = () => AGORA;
+/** Força do balanço automático: zero nas pontas, para o último quadro casar com o primeiro. */
+const solta = () => lim(Math.min(AGORA / .4, (DURA - AGORA) / .4));
 export function forma(c, fazer, preench, traco = 9, corTraco = TINTA) {
   c.beginPath(); fazer(c); if (preench) { c.fillStyle = cor(preench); c.fill(); }
   if (traco) { c.lineWidth = traco; c.lineJoin = c.lineCap = 'round'; c.strokeStyle = cor(corTraco); c.stroke(); }
@@ -30,6 +34,10 @@ function tubo(c, pts, l, f) { linha(c, pts, l + 17, TINTA); linha(c, pts, l, f);
 export function boneco(c, v, p = {}) {
   p = { x: 0, y: 0, s: 1, rot: 0, incl: 0, cab: 0, olhar: [0, 0], boca: 'reta', olhos: 'abertos', sobr: 0,
     bE: [-.35, -.1], bD: [.35, .1], pE: [-.06, 0], pD: [.06, 0], mao: null, maoE: null, alc: 1, t: 0, vira: 1, ...p };
+  if (p.t && !p.quieto) { // vida: peso, cabeça e braços nunca param de todo
+    const f = (v.fase || 0) * 2.3, k = p.vida ?? 1, q = p.t; p.incl += Math.sin(q * 2.3 + f) * .03 * k; p.cab += Math.sin(q * 1.9 + f + 1) * .05 * k;
+    if (p.alc < 1.5) { p.bE = [p.bE[0] + Math.sin(q * 2.6 + f) * .07 * k, p.bE[1] + Math.sin(q * 3.1 + f) * .1 * k]; p.bD = [p.bD[0] - Math.sin(q * 2.4 + f) * .07 * k, p.bD[1] + Math.cos(q * 2.9 + f) * .1 * k]; }
+    if (p.olhar && !p.olhar[0] && !p.olhar[1]) p.olhar = [Math.round(Math.sin(q * 1.3 + f)) * .45, 0]; }
   const resp = Math.sin(p.t * 2.6) * 4;
   c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(p.s * p.vira, p.s);
   if (p.costas === undefined && v.mochila && !SIL) for (const l of [-1, 1]) caixa(c, l * 92 - 34, -420, 68, 190, 26, v.mochila);
@@ -59,6 +67,7 @@ export function boneco(c, v, p = {}) {
 }
 /** Cabeça sozinha (closes). Origem no pescoço. */
 export function cabeca(c, v, p) {
+  if (p.t && p.bE === undefined && !p.quieto) { const q = p.t + (v.fase || 0) * 2; c.rotate(Math.sin(q * 1.9) * .035); c.translate(0, Math.sin(q * 2.6) * 4); if (!p.olhar || (!p.olhar[0] && !p.olhar[1])) p = { ...p, olhar: [Math.round(Math.sin(q * 1.3)) * .4, 0] }; }
   p = { olhar: [0, 0], boca: 'reta', olhos: 'abertos', sobr: 0, t: 0, ...p };
   const y = -128; if (v.cabeloTras) v.cabeloTras(c, y, cor);
   for (const l of [-1, 1]) circ(c, l * 138, y + 14, 27, v.pele);
@@ -72,12 +81,12 @@ export function cabeca(c, v, p) {
     for (const l of [-1, 1]) {
       const ex = l * 56, ey = y + 6;
       if (p.olhos === 'abertos' && !pisca) {
-        forma(c, k => k.ellipse(ex, ey, 36, 45, 0, 0, 7), '#fffaf0', 7);
-        const ix = ex + p.olhar[0] * 13, iy = ey + p.olhar[1] * 17;
-        c.fillStyle = v.olho || '#7a4a24'; c.beginPath(); c.arc(ix, iy, 21, 0, 7); c.fill();
-        c.fillStyle = TINTA; c.beginPath(); c.arc(ix, iy, 12, 0, 7); c.fill();
-        c.fillStyle = '#fff'; c.beginPath(); c.arc(ix + 7, iy - 8, 6, 0, 7); c.fill();
-        if (p.palpebra) { c.save(); c.beginPath(); c.ellipse(ex, ey, 36, 45, 0, 0, 7); c.clip(); c.fillStyle = v.pele; c.fillRect(ex - 40, ey - 50, 80, 95 * p.palpebra); linha(c, [[ex - 40, ey - 50 + 95 * p.palpebra], [ex + 40, ey - 50 + 95 * p.palpebra]], 7, TINTA); c.restore(); }
+        forma(c, k => k.ellipse(ex, ey, 42, 49, 0, 0, 7), '#fffaf0', 7);
+        const ix = ex + p.olhar[0] * 17, iy = ey + p.olhar[1] * 20, pq = p.susto ? .62 : 1;
+        c.fillStyle = v.olho || '#7a4a24'; c.beginPath(); c.arc(ix, iy, 23 * pq, 0, 7); c.fill();
+        c.fillStyle = TINTA; c.beginPath(); c.arc(ix, iy, 13 * pq, 0, 7); c.fill();
+        c.fillStyle = '#fff'; c.beginPath(); c.arc(ix + 8 * pq, iy - 9 * pq, 7 * pq, 0, 7); c.fill();
+        if (p.palpebra) { c.save(); c.beginPath(); c.ellipse(ex, ey, 42, 49, 0, 0, 7); c.clip(); c.fillStyle = v.pele; c.fillRect(ex - 46, ey - 54, 92, 103 * p.palpebra); linha(c, [[ex - 46, ey - 54 + 103 * p.palpebra], [ex + 46, ey - 54 + 103 * p.palpebra]], 7, TINTA); c.restore(); }
       } else forma(c, k => p.olhos === 'feliz' ? k.arc(ex, ey + 12, 28, Math.PI * 1.1, Math.PI * 1.9)
         : p.olhos === 'forca' ? (k.moveTo(ex + l * 24, ey - 20), k.lineTo(ex - l * 16, ey), k.lineTo(ex + l * 24, ey + 20)) : k.arc(ex, ey - 8, 30, .5, Math.PI - .5), null, 8);
       linha(c, [[ex - l * 26, y - 62 - p.sobr * 14 + l * 0], [ex + l * 26, y - 66 - p.sobr * 2]], 12, v.cabelo);
@@ -87,6 +96,9 @@ export function cabeca(c, v, p) {
     if (p.boca === 'reta') linha(c, [[-24, b], [24, b]], 8, TINTA);
     if (p.boca === 'triste') forma(c, k => k.arc(0, b + 20, 26, Math.PI * 1.15, Math.PI * 1.85), null, 8);
     if (p.boca === 'sorriso') forma(c, k => k.arc(0, b - 18, 34, .35, Math.PI - .35), null, 8);
+    if (p.boca === 'aflita') forma(c, k => { k.moveTo(-40, b); for (let i = 1; i < 9; i++) k.lineTo(-40 + i * 10, b + (i % 2 ? -8 : 8) + Math.sin(p.t * 22 + i) * 3); }, null, 8);
+    if (p.boca === 'grito') { forma(c, k => { k.moveTo(-52, b - 22); k.quadraticCurveTo(0, b - 36, 52, b - 22); k.bezierCurveTo(60, b + 66, -60, b + 66, -52, b - 22); }, '#8c1f33', 8); c.save(); c.clip(); c.fillStyle = '#fff'; c.fillRect(-44, b - 34, 88, 20); c.fillStyle = '#ee6a70'; c.beginPath(); c.ellipse(0, b + 46, 34, 22, 0, 0, 7); c.fill(); c.restore(); }
+    if (p.suor) { const q = p.t * .9 % 1; forma(c, k => { const X = 122, Y = y - 70 + q * 60; k.moveTo(X, Y - 26); k.quadraticCurveTo(X + 19, Y + 8, X, Y + 13); k.quadraticCurveTo(X - 19, Y + 8, X, Y - 26); }, '#9fdcf5', 6); }
     if (p.boca === 'o') forma(c, k => k.ellipse(0, b + 2, 17, 23, 0, 0, 7), '#8c1f33', 7);
     if (p.boca === 'aberta') { forma(c, k => { k.moveTo(-42, b - 14); k.quadraticCurveTo(0, b - 4, 42, b - 14); k.quadraticCurveTo(32, b + 42, 0, b + 42); k.quadraticCurveTo(-32, b + 42, -42, b - 14); }, '#8c1f33', 7);
       c.save(); c.clip(); c.fillStyle = '#fff'; c.fillRect(-32, b - 14, 64, 14); c.fillStyle = '#ee6a70'; c.beginPath(); c.arc(0, b + 44, 22, 0, 7); c.fill(); c.restore(); }
@@ -105,14 +117,17 @@ export function sombra(c, desenhar, { cor: q = '#2a2150', alfa = .42, desfoque =
 }
 /** Cenário parado: desenha uma vez, com margem para a câmera, e guarda. */
 const cache = {}, M = 300;
+const VIVOS = {};
+/** O que se mexe em cada cenário: vivo('rua', (c, t) => ...). Desenhado logo depois do fundo parado. */
+export const vivo = (nomes, f) => nomes.split(' ').forEach(n => VIVOS[n] = f);
 export function fundo(c, nome, desenhar, desfoque = 0) {
   let k = cache[nome];
   if (!k) { k = cache[nome] = Object.assign(document.createElement('canvas'), { width: W + 2 * M, height: H + 2 * M });
     const b = document.createElement('canvas'); b.width = k.width; b.height = k.height; const g = b.getContext('2d'); g.translate(M, M); desenhar(g);
     const s = k.getContext('2d'); if (desfoque) s.filter = `blur(${desfoque}px)`; s.drawImage(b, 0, 0); }
-  c.drawImage(k, -M, -M);
+  c.drawImage(k, -M, -M); if (VIVOS[nome]) { c.save(); VIVOS[nome](c, AGORA, desfoque); c.restore(); }
 }
-export function camera(c, { x = W / 2, y = H / 2, z = 1, rot = 0 }, d) { c.save(); c.translate(W / 2, H / 2); c.rotate(rot); c.scale(z, z); c.translate(-x, -y); d(c); c.restore(); }
+export function camera(c, { x = W / 2, y = H / 2, z = 1, rot = 0, mao = 1 }, d) { c.save(); const k = solta() * mao, g = AGORA; x += (Math.sin(g * 1.1) * 13 + Math.sin(g * 2.7) * 4) * k; y += (Math.cos(g * .9) * 11 + Math.sin(g * 2.3) * 4) * k; rot += Math.sin(g * .8) * .007 * k; z *= 1 + (.012 + Math.sin(g * 1.3) * .008) * k; c.translate(W / 2, H / 2); c.rotate(rot); c.scale(z, z); c.translate(-x, -y); d(c); c.restore(); }
 export function onomatopeia(c, txt, x, y, t, tam = 110, rot = -.1) {
   if (t < 0 || t > .75) return; c.save(); c.translate(x, y - t * 30); c.rotate(rot); const s = mola(t / .16); c.scale(s, s); c.globalAlpha *= 1 - suave((t - .5) / .25);
   c.font = `${tam}px Legenda`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = tam * .24; c.strokeStyle = TINTA; c.strokeText(txt, 0, 0); c.fillStyle = '#fff3c4'; c.fillText(txt, 0, 0); c.restore();
@@ -152,7 +167,9 @@ export function preparar(cv, ep, tempos) {
   cenas.forEach((s, i) => { s.fim = cenas[i + 1]?.ini ?? dur; if (s.fim <= s.ini) throw new Error(`cena ${i} fora de ordem`); });
   const a = tela('soma'), fim = cv.getContext('2d');
   const pinta = (c, s, t) => { c.save(); s.desenha(c, t - s.ini, t, s.fim - s.ini); c.restore(); };
-  function mundo(c, t) {
+  DURA = dur;
+  function mundo(c, t) { AGORA = t; cena(c, t); for (const s of cenas) if (s.leva) { const [a, b] = s.levaT || [.35, .35]; if (t > s.ini - a && t < s.ini + b) { c.setTransform(1, 0, 0, 1, 0, 0); c.save(); s.leva(c, (t - s.ini + a) / (a + b), t); c.restore(); } } }
+  function cena(c, t) {
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
     let i = cenas.findLastIndex(s => t >= s.ini); if (i < 0) i = 0;
     for (const j of [i, i + 1]) { const s = cenas[j]; if (!(j > 0) || !s?.entra || Math.abs(t - s.ini) >= MT) continue;

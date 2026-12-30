@@ -2,20 +2,11 @@
 import { W, H, TINTA, lim, suave, sai, mola, cresce, mix, chave, forma, circ, caixa, linha, boneco, cabeca, sombra, fundo, camera, onomatopeia, escuro, tinge, texto, T, Tf } from '../motor.js';
 import * as P from './pecas.js';
 const { CAIO, CAIO_P, LIA, LIA_P, MAE, NICO, ABILIO, PIPO, PARCEIRO, CHAO, banana, mao, busto, noChao, naParede, anda, gente } = P;
+import * as V from './v2.js';
+import { abertura, confere, adiantada } from './v2.js';
+import { praca } from './cenario.js';
 
-// 0. A sombra cai, o dono não. O quadro 0 é também o último do vídeo.
-export function abertura(c, t) {
-  camera(c, { z: 1.02 + t * .035, y: 960 + t * 8 }, c => {
-    fundo(c, 'tarde', g => { P.rua(g, P.TARDE); P.vaso(g, 90, CHAO + 40); });
-    const q = t - .4, cai = chave(q, [[0, 0], [.22, .2], [.62, 1.5, cresce], [.76, 1.38, sai], [.9, 1.5]]), pulo = chave(q, [[0, 0], [.3, 120, sai], [.62, 0, cresce]]), ag = q > 0 && q < .65 ? Math.sin(t * 40) * .4 : 0;
-    naParede(c, CAIO, { x: 420 - cai * 310, y: 1500 - pulo, s: 1.42, rot: cai, bE: [-.4 - cai * 1.2 + ag, -.4], bD: [.4 + cai * 1.2 - ag, .4], pE: [-.1 - cai * .9, -.2], pD: [.1 - cai * .6, .3 * cai], t }, 230, 1.2 - cai * .17);
-    if (q > .1) sombra(c, k => banana(k, chave(q, [[.1, 600], [.9, 900, sai]]), chave(q, [[.1, 1370], [.45, 760, sai], [.95, 1330, cresce]]), q * 9), { alfa: .44 });
-    const viu = suave((t - 1.15) / .2), vira = suave((t - 2.3) / .25);
-    noChao(c, 330, 1580, 170);
-    boneco(c, CAIO, { x: 330, y: 1580, s: 1.42, t, olhar: [viu * (1 - vira), vira * 1], cab: viu * .1 - vira * .12, sobr: viu, boca: t > 2.3 ? 'reta' : t > 1.2 ? 'o' : 'reta', bE: [-.35, -.1 - viu * .5], bD: [.35, .1 + viu * .4 + (t > 2.3 ? .6 : 0)] });
-  });
-  onomatopeia(c, 'PLOFT!', 760, 560, t - 1.03, 120, .1);
-}
+export { abertura } from './v2.js';
 const pBanana = (c, u) => { c.translate(540, 960); c.rotate(u * 5); const s = 34 * Math.sin(Math.PI * u) + .01; c.scale(s, s); banana(c, 0, -8, 0); };
 
 // 1. Visão do Caio: tênis e casca
@@ -26,7 +17,7 @@ function pes(c, t, g) {
     c.save(); const rol = anda0 * 420 % 230; c.translate(0, rol); fundo(c, 'calcada', k => { k.fillStyle = '#e6b98c'; k.fillRect(-300, -300, 1700, 2600); for (let y = -300; y < 2300; y += 230) linha(k, [[-300, y], [1400, y]], 8, 'rgba(90,50,60,.3)'); for (const x of [120, 540, 960]) linha(k, [[x, -300], [x, 2300]], 8, 'rgba(90,50,60,.18)'); }); c.restore();
     const by = mix(-260, 700, suave(anda0 / (td - .15 - T(1)))), esc = lim((g - T(1, 'escorrega')) / .5), chuta = suave((g - tc + .06) / .16);
     sombra(c, k => { k.save(); k.translate(560, 1000); k.rotate(esc > 0 ? mix(0, 1.35, cresce(esc)) : Math.sin(anda0 * 9) * .05); boneco(k, CAIO, { x: 0, y: 0, s: 1.15, ...(esc > 0 ? { bE: [-1.9, -.4], bD: [1.9, .4], pE: [-.8, 0], pD: [.6, 0] } : anda(anda0)) }); k.restore(); }, { alfa: .4 });
-    const voa = lim((g - tc) / .3); banana(c, 560 + voa * 420, by - voa * 900, .2 + voa * 9);
+    const voa = lim((g - tc) / .3); c.save(); c.translate(560 + voa * 420, by - voa * 900); c.scale(2.2, 2.2); banana(c, 0, 0, .2 + voa * 9); c.restore();
     const pa = anda0 * 9; tenis(c, 340, 1420 + (para ? 0 : Math.sin(pa) * 230), 1.1, -.06);
     tenis(c, mix(720, 660, chuta), para ? mix(chave(g, [[td - .15, 1250], [td + .1, 1330, mola]]), 1060, chuta) : 1420 - Math.sin(pa) * 230, 1.1, mix(.06, .3, chuta));
   });
@@ -36,7 +27,7 @@ function pes(c, t, g) {
 function nico(c, t, g) {
   const te = T(2, 'espirra') + .1, tl = T(2, 'pega'), tf = Tf(2) - .12, esp = q => chave(g - q, [[-.3, 0], [-.05, -.22], [.05, .42, sai], [.4, 0]]);
   camera(c, { z: 1.04 + t * .02 }, c => {
-    fundo(c, 'verde', k => { P.rua(k, P.VERDE); caixa(k, 60, 360, 300, 380, 10, '#cfeefc'); linha(k, [[210, 360], [210, 740]], 10, '#fff3dc'); });
+    fundo(c, 'verde', k => P.rua(k, P.VERDE));
     const a = esp(te), b = esp(tf), pega = mola((g - tl) / .25) * (g > tl);
     naParede(c, NICO, { x: 340, y: 1520, s: 1.4, incl: a, cab: a * .6, bD: [.4 + Math.abs(a), .6], t }, 300, 1.15);
     noChao(c, 330, 1590, 170);
@@ -52,8 +43,8 @@ function nico(c, t, g) {
 function bu(c, t) {
   const tb = .3, p = chave(t, [[tb, 0], [tb + .16, 1, mola]]);
   camera(c, { z: 1.08 + t * .03, x: 560 }, c => {
-    fundo(c, 'tarde2', k => P.rua(k, P.ROSA));
-    boneco(c, NICO, { x: 800, y: 1760 - p * 260, s: 1.2, t, boca: t > 1.05 ? 'triste' : 'aberta', sobr: -1, bE: [-2.5, .4], bD: [2.5, -.4], incl: t < 1 ? Math.sin(t * 30) * .03 : 0 });
+    fundo(c, 'praca', k => praca(k));
+    boneco(c, NICO, { x: 800, y: 1760 - p * 260 - (t > tb ? Math.abs(Math.sin((t - tb) * 9)) * 70 * lim(1.3 - t) : 0), s: 1.2, t, boca: t > 1.05 ? 'triste' : 'aberta', sobr: -1, bE: [-2.5, .4 + Math.sin(t * 24) * .3], bD: [2.5, -.4 + Math.sin(t * 24) * .3], incl: Math.sin(t * 22) * .08 * (t < 1), olhos: t < 1 ? 'abertos' : 'feliz' }); if (t > tb) for (let i = 0; i < 16; i++) { const u = lim((t - tb) / .9), a = -2.9 + i * .18; c.save(); c.translate(805 + Math.cos(a) * u * 620, 1290 + Math.sin(a) * sai(u) * 760 + u * u * 700); c.rotate(t * 9 + i); c.fillStyle = ['#ffd84d', '#7fd0e0', '#ff7a6b'][i % 3]; c.fillRect(-18, -11, 36, 22); c.restore(); }
     caixa(c, 620, 1290, 370, 330, 14, '#c98a52'); for (const y of [1390, 1500]) linha(c, [[624, y], [986, y]], 8, TINTA); linha(c, [[640, 1310], [970, 1600]], 26, '#a86b3c');
     noChao(c, 330, 1600, 160);
     boneco(c, CAIO, { x: 330, y: 1600, s: 1.35, t, palpebra: .48, olhar: [t > .75 ? .9 : 0, .4], boca: 'reta', bE: [-.5, .9], bD: [.7, 1.6], mao: k => { k.rotate(.8); caixa(k, -34, -96, 68, 96, 10, '#fff6ea', 7); forma(k, q => { q.moveTo(-30, -96); q.quadraticCurveTo(0, -150, 30, -96); q.closePath(); }, '#ffb3c4', 7); } });
@@ -96,7 +87,7 @@ function embrulha(c, t, g, d) {
 // 6. A etiqueta entrega
 function receita(c, t, g) {
   const tt = T(6, 'ele') - .05, tapa = mola((g - tt) / .2) * (g > tt), v = g > tt - .1;
-  camera(c, { z: 1.03 + t * .05 }, c => {
+  const tf = T(6, 'família'); camera(c, { z: chave(g, [[T(6), 1.03], [tf, 1.1], [tf + .22, 2.3, mola], [tt - .16, 2.4], [tt + .02, 1.1, sai], [tt + 2, 1.2]]), x: chave(g, [[tf, 540], [tf + .22, 690, sai], [tt - .16, 690], [tt + .02, 540, sai]]), y: chave(g, [[tf, 960], [tf + .22, 1200, sai], [tt - .16, 1200], [tt + .02, 960, sai]]) }, c => {
     fundo(c, 'padariaD', P.padaria, 10);
     busto(c, ABILIO, 540, 1090, 1.9, { t, olhos: v ? 'abertos' : 'feliz', olhar: v ? [.8, .8] : [0, 0], boca: v ? 'dentes' : 'aberta', sobr: v ? 1.6 : .4, cab: v ? 0 : Math.sin(t * 9) * .05,
       mais: v ? c => forma(c, k => { const y = -190 + (g - tt) * 90; k.moveTo(116, y - 26); k.quadraticCurveTo(134, y + 6, 116, y + 10); k.quadraticCurveTo(98, y + 6, 116, y - 26); }, '#9fdcf5', 5) : null });
@@ -107,10 +98,10 @@ function receita(c, t, g) {
 // 7a. Voltando pra casa: a sombra já ergue algo
 function mania(c, t, g, d) {
   camera(c, { x: 540 + t * 14, z: 1.05 }, c => {
-    fundo(c, 'poente', k => { P.rua(k, ['#5b4b9a', '#ff9e7a', '#e8937e', '#a85a74', '#b07a8c', '#6d4a72']); P.vaso(k, 960, CHAO + 40); });
+    fundo(c, 'poente', k => { P.rua(k, ['#5b4b9a', '#ff9e7a', '#e8937e', '#a85a74', '#b07a8c', '#6d4a72'], { venez: '#6a5aa8' }); });
     const x = mix(90, 520, t / d), e = suave((t - d * .45) / .4);
     naParede(c, CAIO, { x: x + 60, y: 1480, s: 1.3, ...anda(t), t, ...(e > .02 ? { bD: [mix(.35, 1.9, e), mix(.1, .7, e)] } : {}) }, 260, 1.15, .5);
-    noChao(c, x, 1580, 150); boneco(c, CAIO, { x, y: 1580, s: 1.32, t, ...anda(t), incl: .04, olhar: [chave(t, [[.7, .3], [.9, 1]]), 0], sobr: t > .9 ? .8 : 0, boca: t > .9 ? 'reta' : 'sorriso' });
+    noChao(c, x, 1580, 150); boneco(c, CAIO, { x, y: 1580, s: 1.32, t, ...anda(t), incl: .06, bE: [-.9, 1.5], maoE: k => { k.save(); k.rotate(-.1); k.scale(.62, .62); P.bolo(k, 60, 40); k.restore(); }, olhar: [chave(t, [[.7, .3], [.9, 1]]), 0], sobr: t > .9 ? .8 : 0, boca: t > .9 ? 'reta' : 'sorriso' });
   });
 }
 // 7b. A sombra acende a lanterna
@@ -250,10 +241,10 @@ function pipoqueiro(c, t, g, d) {
 }
 // 19. A da mãe
 function daMae(c, t, g, d) { const ts = T(19, 'mãe') - .1, a = apaga(g, ts, .4), v = g > ts + .2;
-  camera(c, { z: 1.06 + t * .04 }, c => { fundo(c, 'circoB', k => { P.lona(k); k.fillStyle = '#7d3355'; k.fillRect(-300, 1150, 1700, 1200); linha(k, [[-300, 1150], [1400, 1150]], 10, TINTA); linha(k, [[-300, 1200], [1400, 1200]], 7, 'rgba(255,220,170,.4)'); });
+  camera(c, { z: 1.06 + t * .04 }, c => { fundo(c, 'circoB', P.fundoArq);
     if (a > .01) sombra(c, k => { boneco(k, MAE, { x: 700, y: 1500, s: 1.5, t: g, bE: [-.6, 1.2], bD: [.6, -1.2] }); }, { alfa: .55 * a });
     if (true) sombra(c, k => boneco(k, CAIO, { x: 1040, y: 1640, s: 1.1, t: g }), { alfa: .55 });
-    boneco(c, MAE, { x: 400, y: 1590, s: 1.4, t: g, bE: [-.6, 1.2], bD: v ? [1.2, 1.3] : [.6, -1.2], olhar: v ? [1, .1] : [0, -.7], boca: v ? 'o' : 'sorriso', sobr: v ? 1.5 : .3, cab: v ? .1 : -.05 });
+    boneco(c, MAE, { x: 400, y: 1590, s: 1.4, t: g, bE: [-.6, 1.2], bD: v ? [1.2, 1.3] : [.6, -1.2], olhar: v ? [1, .1] : [0, -.7], boca: v ? 'grito' : 'sorriso', susto: v, sobr: v ? 2 : .3, cab: v ? .2 : -.05, incl: v ? .1 : 0 });
     boneco(c, CAIO, { x: 820, y: 1640, s: 1.05, t: g, olhar: v ? [-1, -.2] : [0, -.9], boca: v ? 'o' : 'sorriso', sobr: v ? 1.4 : 0 }); }); }
 // 20. A minha: do chão ao rosto
 function aMinha(c, t, g, d) { const ts = T(20, 'minha') - .05, a = apaga(g, ts, .45), sob = suave((g - ts - .5) / .5);
@@ -263,17 +254,18 @@ function aMinha(c, t, g, d) { const ts = T(20, 'minha') - .05, a = apaga(g, ts, 
 // 21-22. Oitocentas pessoas, onda de sombras apagando
 function oitocentas(c, t, g, d) { const ts = T(22) - .1;
   camera(c, { z: chave(t, [[0, 1.12], [d, .99, suave]]) }, c => { fundo(c, 'lona', k => P.lona(k));
-    P.plateia(c, { t: g, y: 440, filas: 5, passo: 285, esc: .62, f: (i, r) => { const v = g > ts + (4 - r) * .15 + .1; return { olhar: v ? [i % 2 ? 1 : -1, .4] : [0, -.8], boca: v ? 'o' : 'sorriso', sobr: v ? 1.4 : 0, bE: [-.4, 0], bD: [.4, 0] }; }, som: r => apaga(g, ts + (4 - r) * .15, .3) }); });
+    P.plateia(c, { t: g, y: 440, filas: 5, passo: 285, esc: .62, f: (i, r) => { const v = g > ts + (4 - r) * .15 + .1; return { olhar: v ? [i % 2 ? 1 : -1, .4] : [0, -.8], boca: v ? (i % 2 ? 'grito' : 'aflita') : 'sorriso', susto: v, sobr: v ? 2 : 0, incl: v ? Math.sin(g * 14 + i) * .12 : 0, dy: v ? -Math.abs(Math.sin(g * 12 + i)) * 26 : -Math.abs(Math.sin(g * 5 + i)) * 10, bE: v ? [-2.5, Math.sin(g * 17 + i) * .5] : [-.4, 0], bD: v && i % 2 ? [2.5, .3] : [.4, 0] }; }, som: r => apaga(g, ts + (4 - r) * .15, .3) }); });
   tinge(c, `rgba(150,130,210,${.75 * suave((g - ts) / 1)})`); }
 // 23. Lousa: o raciocínio errado
 export function lousa(c, t, g) {
   const tv = T(23, 'você') - .1, tm = T(23, 'minuto') - .35, ts = T(23, 'tinha') - .35, gz = 'rgba(245,245,235,.92)', ap = suave((g - ts) / .55);
   const fig = (c, x, y, s) => { circ(c, x, y - 250 * s, 62 * s, null, 12); };
   camera(c, { z: 1 + t * .02, rot: Math.sin(t) * .006 }, c => { fundo(c, 'lousa', k => { k.fillStyle = '#c98a52'; k.fillRect(-300, -300, 1700, 2600); caixa(k, 40, 220, 1000, 1180, 14, '#2f5a50', 14); k.save(); k.beginPath(); k.rect(48, 228, 984, 1164); k.clip(); for (let i = 0; i < 9; i++) { k.fillStyle = 'rgba(255,255,255,.035)'; k.beginPath(); k.ellipse((i * 311) % 1000, 300 + (i * 197) % 1000, 260, 70, -.4, 0, 7); k.fill(); } k.restore(); });
-    const giz = (pts, k0) => { const n = Math.max(2, Math.ceil(pts.length * lim(k0))); if (k0 > 0) linha(c, pts.slice(0, n), 13, gz); };
+    const fr = Math.floor(g * 8), bo = (p, i) => [p[0] + Math.sin(i * 7 + fr * 3.1) * 5, p[1] + Math.cos(i * 5 + fr * 2.3) * 5]; const giz = (pts, k0) => { pts = pts.map(bo); const n = Math.max(2, Math.ceil(pts.length * lim(k0))); if (k0 > 0) linha(c, pts.slice(0, n), 13, gz); };
     const pes = (x, k0, ch) => { if (k0 <= 0) return; const cx = x, cy = 640; giz([...Array(25)].map((_, i) => [cx + Math.sin(i * .262) * 74, cy - Math.cos(i * .262) * 74]), k0 * 2); giz([[cx, cy + 74], [cx, cy + 200], [cx, cy + 290]], k0 * 2 - .5); giz([[cx - 90, cy + 190], [cx, cy + 130], [cx + 90, cy + 190]], k0 * 2 - .7); giz([[cx - 70, cy + 430], [cx, cy + 290], [cx + 70, cy + 430]], k0 * 2 - .9); if (ch && k0 > .5) { c.save(); c.globalAlpha = .5 * lim(k0 * 2 - 1); for (let i = 0; i < 9; i++) linha(c, [[cx - 60, cy - 50 + i * 50], [cx + 60, cy - 90 + i * 50]], 16, gz); c.restore(); } };
     pes(290, lim((g - tv) / .5)); pes(790, lim(t / .5), 1);
     if (g > tm) { const k = lim((g - tm) / .4); giz([[410, 800], [500, 800], [590, 800], [670, 800]], k); if (k >= 1) giz([[630, 760], [675, 800], [630, 840]], 1); c.globalAlpha = k; texto(c, '1 MIN', 540, 720, 72, gz, null); c.globalAlpha = 1; }
+    const kd = t < .5 ? [790, t / .5] : g > tv && g < tv + .5 ? [290, (g - tv) / .5] : g > tm && g < tm + .45 ? [mix(410, 670, (g - tm) / .45), -1] : null; if (kd) { const [x, q] = kd, X = q < 0 ? x : x + Math.sin(q * 19) * 80, Y = q < 0 ? 800 : 580 + q * 480; mao(c, X + 70, Y + 150, -.3, { manga: CAIO.roupa, aberta: .3, s: 1.0 }); caixa(c, X - 6, Y - 6, 26, 70, 8, '#fffdf6', 6); }
     // apagador: some a sombra, depois a pessoa
     if (ap > 0) { const l2 = suave((g - ts - .5) / .45); for (const [x, k] of [[790, ap], [290, l2]]) if (k > 0) { c.save(); c.globalAlpha = .96; c.beginPath(); c.rect(x - 250, 500, 510, 640 * k); c.clip(); c.fillStyle = '#2f5a50'; c.fillRect(x - 250, 500, 510, 640); c.fillStyle = 'rgba(255,255,255,.09)'; for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(x, 560 + i * 100, 180, 40, -.25, 0, 7); c.fill(); } c.restore(); }
       const x = mix(790, 290, l2), y = 500 + 640 * (l2 > 0 ? l2 : ap), w = Math.sin(g * 40) * 40; if (g < ts + 1.1) { caixa(c, x - 110 + w, y - 40, 220, 96, 12, '#e8c79a'); caixa(c, x - 110 + w, y + 30, 220, 34, 6, '#5a3a4a', 8); mao(c, x + w + 30, y + 90, -.15, { pele: CAIO.pele, manga: CAIO.roupa, aberta: .2, s: 1.0 }); } }
@@ -282,15 +274,18 @@ export function lousa(c, t, g) {
 
 export const cenas = () => [
   { ini: 0, desenha: abertura },
+  { ini: T(0, 'toda') + .12, entra: 'chicote', desenha: confere },
+  { ini: T(0, 'vive') + .3, entra: 'mergulho', ponto: [540, 500], desenha: adiantada },
   { ini: T(1) - .1, entra: 'ponte', ponte: pBanana, desenha: pes },
-  { ini: T(2) - .08, entra: 'vertical', sentido: -1, desenha: nico },
-  { ini: T(3) - .1, entra: 'chicote', desenha: bu },
+  { ini: T(2) - .08, entra: 'vertical', sentido: -1, desenha: nico, levaT: [.3, .12], leva: (c, u, g) => { c.translate(mix(900, 330, u), mix(500, 420, u) - Math.sin(u * 3.14) * 330); c.scale(2.6 - u * 1.2, 2.6 - u * 1.2); banana(c, 0, 0, u * 14); } },
+  { ini: T(3) - .1, entra: 'chicote', desenha: bu, levaT: [.3, .4], leva: (c, u) => { c.translate(mix(300, 1400, u), 820 - Math.sin(u * 7) * 160); c.rotate(u * 7); c.scale(3 - u, 3 - u); forma(c, q => { q.moveTo(-70, -40); q.quadraticCurveTo(0, -70, 70, -36); q.lineTo(56, 60); q.quadraticCurveTo(0, 34, -56, 66); q.closePath(); }, '#fffdf6', 6); } },
   { ini: T(4) - .06, desenha: cha },
-  { ini: T(5) - .08, entra: 'mergulho', ponto: [540, 1270], desenha: abilio },
-  { ini: T(5, 'já') - .05, desenha: embrulha },
+  { ini: T(5) - .08, desenha: abilio, levaT: [.34, .4], leva: (c, u) => { const y = mix(2500, -900, u); P.nuvem(c, [...Array(14)].map((_, i) => [(i * 173) % 1200 - 60, y + (i * 97) % 520 - 260 + Math.sin(u * 9 + i) * 30, 170 + i % 3 * 50]), '#fffaf2', 8); } },
+  { ini: T(5, 'cliente') - .15, entra: 'mergulho', ponto: [820, 860], desenha: V.porta },
+  { ini: T(5, 'já') - .05, entra: 'chicote', desenha: embrulha },
   { ini: T(6) - .06, desenha: receita },
   { ini: T(7) - .08, entra: 'chicote', desenha: mania },
-  { ini: T(7, 'toda') - .05, entra: 'chicote', desenha: acende },
+  { ini: T(7, 'toda') - .05, entra: 'chicote', desenha: acende, levaT: [.4, .45], leva: (c, u) => { const a = u * 3.14, x = mix(1200, -120, u), y = 760 - Math.sin(a) * 420; c.fillStyle = u < .5 ? 'rgba(255,190,110,.35)' : 'rgba(210,220,255,.25)'; c.beginPath(); c.arc(x, y, 210, 0, 7); c.fill(); circ(c, x, y, 120, u < .5 ? '#ffb45a' : '#ffeeb0', 10); if (u >= .5) for (const [i, j, r] of [[-36, -30, 22], [30, 20, 30], [-20, 50, 14]]) circ(c, x + i, y + j, r, '#ead08a', 0); } },
   { ini: T(8) - .04, desenha: medo },
   { ini: T(9) + .02, entra: 'vertical', sentido: -1, desenha: lia1 },
   { ini: T(10) - .1, entra: 'vertical', desenha: trapezista },
@@ -298,20 +293,21 @@ export const cenas = () => [
   { ini: T(11, 'solta') - .1, entra: 'mergulho', ponto: [540, 420], desenha: giros },
   { ini: T(11, 'agarra') - .06, desenha: agarrao },
   { ini: T(12) - .06, entra: 'mergulho', desenha: semRede },
-  { ini: T(13) + .05, entra: 'vertical', sentido: -1, desenha: semOlhar },
+  { ini: T(13) + .05, entra: 'vertical', sentido: -1, desenha: V.distrai },
   { ini: T(15) - .08, entra: 'chicote', desenha: cartaz },
-  { ini: T(16) - .06, entra: 'mergulho', ponto: [540, 1300], desenha: cheia },
+  { ini: T(16) - .06, desenha: cheia, levaT: [.36, .4], leva: (c, u) => { for (let i = 0; i < 42; i++) P.pipoca(c, (i * 197) % 1140 - 30, mix(-700, 2700, u) + (i * 311) % 1100 - 550, 6 + i % 3); } },
   { ini: T(17) - .06, entra: 'vertical', desenha: sobe },
   { ini: T(18) - .08, entra: 'vertical', desenha: pipoqueiro },
   { ini: T(19) + .1, entra: 'chicote', desenha: daMae },
   { ini: T(20) - .05, desenha: aMinha },
   { ini: T(21) - .1, entra: 'vertical', sentido: -1, desenha: oitocentas },
+  { ini: T(22) - .1, entra: 'chicote', desenha: V.nenhuma },
   { ini: T(23) - .1, entra: 'flash', corFlash: '#f5f5eb', desenha: lousa },
 ];
 export const eventos = () => [
-  { t: .43, som: 'escorrega' }, { t: 1.02, som: 'tombo' }, { t: T(1, 'escorrega') + .1, som: 'escorrega', vol: .6 }, { t: T(1, 'desvia') - .1, som: 'pop' }, { t: T(1, 'casca'), som: 'toc' },
+  { t: .04, som: 'escorrega' }, { t: .72, som: 'tombo', vol: 1.5 }, { t: .76, som: 'baque', vol: .6 }, { t: T(0, 'minuto'), som: 'tic', vol: 1.4 }, { t: T(0, 'minuto') + .1, som: 'pop' }, { t: T(1, 'escorrega') + .1, som: 'escorrega', vol: .6 }, { t: T(1, 'desvia') - .1, som: 'pop' }, { t: T(1, 'casca'), som: 'toc' },
   { t: T(2) + .25, som: 'pop', vol: .7 }, { t: T(2, 'espirra') + .1, som: 'atchim', vol: .5 }, { t: Tf(2) - .14, som: 'atchim' }, { t: T(3) + .2, som: 'pop', vol: 1.4 }, ...[.32, .44, .56].map(x => ({ t: T(4) - .06 + x, som: 'gota' })),
-  { t: T(5, 'vê'), som: 'plim' }, { t: T(5, 'embrulha') + .1, som: 'pop' }, { t: T(5, 'bolo') - .1, som: 'plim', vol: .7 }, { t: T(6, 'ele') - .05, som: 'toc' }, { t: T(7, 'acende') + .05, som: 'clic' },
+  { t: T(5, 'vê'), som: 'plim' }, { t: T(5, 'cliente') - .1, som: 'plim', vol: .9 }, { t: T(5, 'cliente') + .15, som: 'pop', vol: .6 }, { t: T(5, 'embrulha') + .1, som: 'pop' }, { t: T(5, 'bolo') - .1, som: 'plim', vol: .7 }, { t: T(6, 'ele') - .05, som: 'toc' }, { t: T(7, 'acende') + .05, som: 'clic' },
   ...[0, 1, 2, 3, 4].map(i => ({ t: T(8, 'medo') + .1 + i * .11, som: 'clic', vol: .8 })), { t: T(9, 'Lia') - .1, som: 'escorrega', vol: .7 }, { t: T(9, 'medo') - .05, som: 'pop', vol: .8 }, { t: T(10) - .05, som: 'queda' }, { t: T(10) + .35, som: 'tombo', vol: .8 }, { t: T(10) + .4, som: 'estrela' },
   ...['gira', 'três', 'vezes'].map(w => ({ t: T(11, w), som: 'chicote', vol: .8 })), { t: T(11, 'mão'), som: 'toc', vol: 1.4 }, { t: T(14, 'distrai'), som: 'chicote', vol: .4 }, { t: T(15) + .05, som: 'pop' }, { t: T(17) - .1, som: 'tambor', vol: .8 },
   { t: T(18, 'sumiu') - .05, som: 'some', vol: 1.3 }, { t: T(19, 'mãe') - .1, som: 'some', vol: 1.3 }, { t: T(20, 'minha') - .05, som: 'some', vol: 1.5 }, ...[0, 1, 2, 3, 4, 5].map(i => ({ t: T(22) - .1 + i * .13, som: 'some', vol: .8 })), { t: T(22) + .75, som: 'baque', vol: .8 },

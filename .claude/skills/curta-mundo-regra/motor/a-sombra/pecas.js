@@ -11,17 +11,9 @@ export const ABILIO = { pele: '#e2a27a', cabelo: '#efe7dc', roupa: '#fff6ea', ca
 
 export const degrade = (c, y0, y1, a, b) => { const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
 export const CHAO = 1420;
-export function rua(c, paleta) {
-  c.fillStyle = degrade(c, 0, 1400, paleta[0], paleta[1]); c.fillRect(-300, -300, 1700, 2500);
-  caixa(c, -260, 130, 1600, CHAO - 130, 0, paleta[2], 0);
-  c.fillStyle = 'rgba(120,60,40,.13)'; for (let i = 0; i < 46; i++) { const l = i % 12, x = (i * 397) % 1500 - 230; c.beginPath(); c.roundRect(x, 190 + l * 100, 92, 34, 8); c.fill(); }
-  linha(c, [[-300, 130], [1400, 130]], 9, TINTA);
-  caixa(c, -260, 84, 1600, 50, 6, paleta[3]);
-  c.fillStyle = degrade(c, CHAO, 2100, paleta[4], paleta[5]); c.fillRect(-300, CHAO, 1700, 900);
-  caixa(c, -260, CHAO - 44, 1600, 44, 0, paleta[3], 8);
-  for (let i = -3; i < 9; i++) linha(c, [[i * 190, CHAO], [W / 2 + (i * 190 - W / 2) * 1.7, 2200]], 5, 'rgba(70,40,60,.22)');
-  linha(c, [[-300, 1600], [1400, 1600]], 5, 'rgba(70,40,60,.22)');
-}
+const hex = (q, f) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(f(parseInt(q.slice(i, i + 2), 16))))).toString(16).padStart(2, '0')).join('');
+export const mescla = q => hex(q, v => v * .8 + 40), escura = q => hex(q, v => v * .55 + 20);
+export { fachada as rua } from './cenario.js';
 export const TARDE = ['#7cc6e8', '#ffe2ae', '#ffc987', '#e98f5c', '#e6b98c', '#b9806b'], ROSA = ['#7cc6e8', '#d7f0ee', '#f7b0a2', '#d9776e', '#e8cfa8', '#b99a86'], VERDE = ['#7cc6e8', '#d7f0ee', '#a9d6b0', '#5f9f86', '#e8cfa8', '#b99a86'];
 export function vaso(c, x, y) { for (const a of [-.7, -.2, .3, .8]) forma(c, k => k.ellipse(x + Math.sin(a) * 60, y - 170 - Math.cos(a) * 40, 28, 74, a, 0, 7), '#4f9a69', 8); forma(c, k => { k.moveTo(x - 70, y - 120); k.lineTo(x + 70, y - 120); k.lineTo(x + 48, y); k.lineTo(x - 48, y); k.closePath(); }, '#c9573f', 9); }
 export function banana(c, x, y, r = 0) { c.save(); c.translate(x, y); c.rotate(r); for (const a of [-1.25, 0, 1.25]) { c.save(); c.rotate(a); forma(c, k => { k.moveTo(-14, -34); k.quadraticCurveTo(-34, 20, 0, 58); k.quadraticCurveTo(34, 20, 14, -34); }, '#ffd84d', 8); c.restore(); } caixa(c, -11, -66, 22, 40, 8, '#c99a2e', 7); c.restore(); }
@@ -57,7 +49,7 @@ export const LIA = { pele: PELE, cabelo: CAB, roupa: '#e0413f', calca: '#fbead2'
   cabeloFrente: (c, y) => { forma(c, k => { k.moveTo(-140, y - 14); k.bezierCurveTo(-146, y - 176, 146, y - 176, 140, y - 14); k.quadraticCurveTo(110, y - 80, 30, y - 98); k.quadraticCurveTo(-60, y - 90, -140, y - 14); }, CAB, 9); caixa(c, 66, y - 158, 60, 34, 14, '#ffd84d', 8); },
   detalhe: c => estrela(c, 0, -130, 44, '#ffd84d', 7) };
 export const LIA_P = { ...LIA, roupa: '#c79be0', calca: '#a97fcb', sapato: '#fff3dc', detalhe: null };
-export const MAE = { pele: PELE, cabelo: CAB, roupa: '#e88a5a', calca: '#7a4a6a', sapato: '#5a3a4a', olho: '#6b3f1d', fase: 1.6,
+export const MAE = { nuca: (c, y) => { forma(c, k => { k.moveTo(-150, y + 40); k.bezierCurveTo(-170, y - 200, 170, y - 200, 150, y + 40); k.quadraticCurveTo(0, y + 130, -150, y + 40); }, '#4fae7c', 9); nuvem(c, [[-30, y + 70, 34], [24, y + 62, 38]], '#4fae7c', 8); }, pele: PELE, cabelo: CAB, roupa: '#e88a5a', calca: '#7a4a6a', sapato: '#5a3a4a', olho: '#6b3f1d', fase: 1.6,
   cabeloFrente: (c, y) => { forma(c, k => { k.moveTo(-146, y + 4); k.bezierCurveTo(-160, y - 190, 160, y - 190, 146, y + 4); k.quadraticCurveTo(100, y - 76, 0, y - 80); k.quadraticCurveTo(-100, y - 76, -146, y + 4); }, '#4fae7c', 9); nuvem(c, [[-30, y - 158, 34], [24, y - 166, 38]], '#4fae7c', 8); for (const l of [-1, 1]) circ(c, l * 142, y + 56, 13, '#ffd84d', 7); },
   detalhe: c => { c.fillStyle = '#fff3dc'; for (let i = -2; i < 3; i++) { c.beginPath(); c.arc(i * 38, -190 + (i % 2) * 14, 10, 0, 7); c.fill(); } } };
 export const PIPO = { pele: '#f0bf98', cabelo: '#5a3a2a', roupa: '#fff6ea', calca: '#c1373a', sapato: '#3a2a3a', olho: '#3c7a4e', fase: 2,
@@ -91,7 +83,7 @@ export function mao(c, x, y, rot, { pele = PELE, manga = null, aberta = 1, s = 1
   const ab = aberta, ded = (dx, a, l) => { c.save(); c.translate(dx, -96); c.rotate(a * ab); linha(c, [[0, 0], [0, -l * mix(.35, 1, ab)]], 52, TINTA); linha(c, [[0, 6], [0, -l * mix(.35, 1, ab)]], 36, pele); c.restore(); };
   c.save(); c.translate(-52, -30); c.rotate(-1.0 * mix(.3, 1, ab)); linha(c, [[0, 0], [0, -82]], 54, TINTA); linha(c, [[8, 4], [0, -82]], 38, pele); c.restore();
   ded(-48, -.3, 84); ded(-17, -.1, 104); ded(16, .1, 100); ded(47, .28, 78);
-  forma(c, k => k.roundRect(-70, -112, 140, 150, 46), pele, 9); c.fillStyle = pele; c.fillRect(-36, 14, 72, 34);
+  forma(c, k => k.roundRect(-70, -112, 140, 150, 46), pele, 9); caixa(c, -36, 14, 72, 34, 0, pele, 0);
   for (const d of [-48, -17, 16, 47]) { c.save(); c.translate(d, -96); c.rotate([-.3, -.1, .1, .28][[-48, -17, 16, 47].indexOf(d)] * ab); linha(c, [[0, 12], [0, -20]], 33, pele); c.restore(); }
   if (ab < .5) for (const d of [-32, 0, 32]) linha(c, [[d, -104], [d, -58]], 6, 'rgba(60,30,40,.5)');
   c.restore();
@@ -123,7 +115,8 @@ export function lona(k, q = ['#c93a3c', '#f6dfb4', '#7a1f33']) { // teto em gomo
   for (let i = -9; i <= 9; i++) linha(k, [[ax, ay], [ax + i * 410, 2420]], 7, TINTA);
   k.fillStyle = degrade(k, -300, 1200, 'rgba(50,15,60,.62)', 'rgba(80,20,60,.12)'); k.fillRect(-300, -300, 1700, 2600);
 }
-export function picadeiro(k) { lona(k); caixa(k, -320, 1120, 1750, 90, 0, '#5b2a5e', 9); for (let i = 0; i < 22; i++) { circ(k, -290 + i * 78, 1165, 15, '#ffe39a', 6); }
+export function fundoGente(k, y, n = 4) { for (let r = 0; r < n; r++) for (let i = 0; i < 26; i++) { const g = gente(i * 3 + r), X = -300 + i * 68 + (r % 2) * 34, Y = y + r * 52; circ(k, X, Y + 46, 36, g.roupa, 6); circ(k, X, Y, 27, g.cabelo, 6); circ(k, X, Y + 7, 21, g.pele, 0); } k.fillStyle = 'rgba(60,25,80,.42)'; k.fillRect(-300, y - 40, 1700, n * 52 + 60); }
+export function picadeiro(k) { lona(k); fundoGente(k, 930); caixa(k, -320, 1120, 1750, 90, 0, '#5b2a5e', 9); for (let i = 0; i < 22; i++) { circ(k, -290 + i * 78, 1165, 15, '#ffe39a', 6); }
   k.fillStyle = degrade(k, 1210, 2150, '#f0c890', '#b97a5c'); k.fillRect(-300, 1210, 1700, 1100); forma(k, q => q.ellipse(540, 1560, 900, 260, 0, 0, 7), 'rgba(255,240,200,.25)', 0); for (let i = 0; i < 40; i++) { k.fillStyle = 'rgba(120,70,60,.2)'; k.beginPath(); k.ellipse((i * 263) % 1600 - 260, 1260 + (i * 149) % 760, 16, 6, 0, 0, 7); k.fill(); } }
 export function chaoCirco(k) { k.fillStyle = degrade(k, -300, 2200, '#e0ac78', '#c68a62'); k.fillRect(-300, -300, 1700, 2600); for (let y = -200; y < 2200; y += 230) linha(k, [[-300, y], [1400, y]], 7, 'rgba(90,45,60,.35)'); for (let y = -200, i = 0; y < 2200; y += 230, i++) for (let x = -200; x < 1500; x += 480) linha(k, [[x + (i % 2) * 240, y], [x + (i % 2) * 240, y + 230]], 7, 'rgba(90,45,60,.35)'); for (let i = 0; i < 30; i++) linha(k, [[(i * 311) % 1500 - 200, (i * 487) % 2200 - 100], [(i * 311) % 1500 - 100, (i * 487) % 2200 - 100]], 5, 'rgba(90,45,60,.18)'); }
 /** Plateia em degraus. f(i, fila) devolve a pose de cada pessoa; som(i, fila) a força da sombra atrás dela. */
@@ -133,3 +126,5 @@ export function plateia(c, { t = 0, y = 720, filas = 4, passo = 215, esc = .62, 
     for (let j = 0; j < n + 1; j++) { const i = ini + r * 7 + j, p = f(i, r, j); boneco(c, gente(i), { x: -60 + j * dx + off, y: Y + 200, s: esc, t, ...p, ...(p.dy ? { y: Y + 200 + p.dy } : {}) }); }
     caixa(c, -300, Y + 78, 1700, r === filas - 1 ? 1600 : passo + 30, 0, ['#8c3a5c', '#7d3355'][r % 2], 9); linha(c, [[-300, Y + 104], [1400, Y + 104]], 6, 'rgba(255,220,170,.35)'); }
 }
+
+export const fundoArq = k => { lona(k); fundoGente(k, 1000, 4); k.fillStyle = '#7d3355'; k.fillRect(-300, 1200, 1700, 1200); linha(k, [[-300, 1200], [1400, 1200]], 10, TINTA); };
