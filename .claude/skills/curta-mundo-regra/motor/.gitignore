@@ -1,0 +1,4 @@
+saida/
+__pycache__/
+mix*.wav
+*.onnx*

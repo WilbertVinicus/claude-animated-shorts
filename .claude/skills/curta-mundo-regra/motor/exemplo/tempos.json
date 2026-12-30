@@ -1,0 +1,418 @@
+{
+ "duracao": 20.844,
+ "frases": [
+  {
+   "texto": "Nesta cidade, toda sombra vive um minuto adiantada.",
+   "ini": 0.0,
+   "fim": 2.541,
+   "palavras": [
+    {
+     "p": "Nesta",
+     "ini": 0.0,
+     "fim": 0.292
+    },
+    {
+     "p": "cidade,",
+     "ini": 0.292,
+     "fim": 0.742
+    },
+    {
+     "p": "toda",
+     "ini": 0.742,
+     "fim": 0.99
+    },
+    {
+     "p": "sombra",
+     "ini": 0.99,
+     "fim": 1.327
+    },
+    {
+     "p": "vive",
+     "ini": 1.327,
+     "fim": 1.574
+    },
+    {
+     "p": "um",
+     "ini": 1.574,
+     "fim": 1.732
+    },
+    {
+     "p": "minuto",
+     "ini": 1.732,
+     "fim": 2.069
+    },
+    {
+     "p": "adiantada.",
+     "ini": 2.069,
+     "fim": 2.541
+    }
+   ]
+  },
+  {
+   "texto": "Ela escorrega, você desvia da casca.",
+   "ini": 2.701,
+   "fim": 4.625,
+   "palavras": [
+    {
+     "p": "Ela",
+     "ini": 2.701,
+     "fim": 2.915
+    },
+    {
+     "p": "escorrega,",
+     "ini": 2.915,
+     "fim": 3.532
+    },
+    {
+     "p": "você",
+     "ini": 3.532,
+     "fim": 3.794
+    },
+    {
+     "p": "desvia",
+     "ini": 3.794,
+     "fim": 4.15
+    },
+    {
+     "p": "da",
+     "ini": 4.15,
+     "fim": 4.316
+    },
+    {
+     "p": "casca.",
+     "ini": 4.316,
+     "fim": 4.625
+    }
+   ]
+  },
+  {
+   "texto": "Ela espirra, você já pega o lenço.",
+   "ini": 4.785,
+   "fim": 6.589,
+   "palavras": [
+    {
+     "p": "Ela",
+     "ini": 4.785,
+     "fim": 4.993
+    },
+    {
+     "p": "espirra,",
+     "ini": 4.993,
+     "fim": 5.502
+    },
+    {
+     "p": "você",
+     "ini": 5.502,
+     "fim": 5.756
+    },
+    {
+     "p": "já",
+     "ini": 5.756,
+     "fim": 5.918
+    },
+    {
+     "p": "pega",
+     "ini": 5.918,
+     "fim": 6.173
+    },
+    {
+     "p": "o",
+     "ini": 6.173,
+     "fim": 6.289
+    },
+    {
+     "p": "lenço.",
+     "ini": 6.289,
+     "fim": 6.589
+    }
+   ]
+  },
+  {
+   "texto": "Aqui ninguém leva susto.",
+   "ini": 6.749,
+   "fim": 7.972,
+   "palavras": [
+    {
+     "p": "Aqui",
+     "ini": 6.749,
+     "fim": 7.008
+    },
+    {
+     "p": "ninguém",
+     "ini": 7.008,
+     "fim": 7.408
+    },
+    {
+     "p": "leva",
+     "ini": 7.408,
+     "fim": 7.666
+    },
+    {
+     "p": "susto.",
+     "ini": 7.666,
+     "fim": 7.972
+    }
+   ]
+  },
+  {
+   "texto": "Ninguém queima a língua.",
+   "ini": 8.132,
+   "fim": 8.992,
+   "palavras": [
+    {
+     "p": "Ninguém",
+     "ini": 8.132,
+     "fim": 8.413
+    },
+    {
+     "p": "queima",
+     "ini": 8.413,
+     "fim": 8.661
+    },
+    {
+     "p": "a",
+     "ini": 8.661,
+     "fim": 8.744
+    },
+    {
+     "p": "língua.",
+     "ini": 8.744,
+     "fim": 8.992
+    }
+   ]
+  },
+  {
+   "texto": "O seu Abílio, da confeitaria, vê a sombra do cliente chegando e já embrulha o bolo.",
+   "ini": 9.152,
+   "fim": 13.161,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 9.152,
+     "fim": 9.259
+    },
+    {
+     "p": "seu",
+     "ini": 9.259,
+     "fim": 9.451
+    },
+    {
+     "p": "Abílio,",
+     "ini": 9.451,
+     "fim": 9.877
+    },
+    {
+     "p": "da",
+     "ini": 9.877,
+     "fim": 10.027
+    },
+    {
+     "p": "confeitaria,",
+     "ini": 10.027,
+     "fim": 10.666
+    },
+    {
+     "p": "vê",
+     "ini": 10.666,
+     "fim": 10.816
+    },
+    {
+     "p": "a",
+     "ini": 10.816,
+     "fim": 10.922
+    },
+    {
+     "p": "sombra",
+     "ini": 10.922,
+     "fim": 11.242
+    },
+    {
+     "p": "do",
+     "ini": 11.242,
+     "fim": 11.391
+    },
+    {
+     "p": "cliente",
+     "ini": 11.391,
+     "fim": 11.754
+    },
+    {
+     "p": "chegando",
+     "ini": 11.754,
+     "fim": 12.159
+    },
+    {
+     "p": "e",
+     "ini": 12.159,
+     "fim": 12.266
+    },
+    {
+     "p": "já",
+     "ini": 12.266,
+     "fim": 12.415
+    },
+    {
+     "p": "embrulha",
+     "ini": 12.415,
+     "fim": 12.82
+    },
+    {
+     "p": "o",
+     "ini": 12.82,
+     "fim": 12.927
+    },
+    {
+     "p": "bolo.",
+     "ini": 12.927,
+     "fim": 13.161
+    }
+   ]
+  },
+  {
+   "texto": "\"Receita da família\", ele jura.",
+   "ini": 13.321,
+   "fim": 14.879,
+   "palavras": [
+    {
+     "p": "\"Receita",
+     "ini": 13.321,
+     "fim": 13.723
+    },
+    {
+     "p": "da",
+     "ini": 13.723,
+     "fim": 13.888
+    },
+    {
+     "p": "família\",",
+     "ini": 13.888,
+     "fim": 14.407
+    },
+    {
+     "p": "ele",
+     "ini": 14.407,
+     "fim": 14.62
+    },
+    {
+     "p": "jura.",
+     "ini": 14.62,
+     "fim": 14.879
+    }
+   ]
+  },
+  {
+   "texto": "A minha sombra só tem uma mania: toda noite, ela acende uma lanterna.",
+   "ini": 15.039,
+   "fim": 18.356,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 15.039,
+     "fim": 15.145
+    },
+    {
+     "p": "minha",
+     "ini": 15.145,
+     "fim": 15.42
+    },
+    {
+     "p": "sombra",
+     "ini": 15.42,
+     "fim": 15.737
+    },
+    {
+     "p": "só",
+     "ini": 15.737,
+     "fim": 15.885
+    },
+    {
+     "p": "tem",
+     "ini": 15.885,
+     "fim": 16.075
+    },
+    {
+     "p": "uma",
+     "ini": 16.075,
+     "fim": 16.265
+    },
+    {
+     "p": "mania:",
+     "ini": 16.265,
+     "fim": 16.645
+    },
+    {
+     "p": "toda",
+     "ini": 16.645,
+     "fim": 16.877
+    },
+    {
+     "p": "noite,",
+     "ini": 16.877,
+     "fim": 17.258
+    },
+    {
+     "p": "ela",
+     "ini": 17.258,
+     "fim": 17.448
+    },
+    {
+     "p": "acende",
+     "ini": 17.448,
+     "fim": 17.765
+    },
+    {
+     "p": "uma",
+     "ini": 17.765,
+     "fim": 17.955
+    },
+    {
+     "p": "lanterna.",
+     "ini": 17.955,
+     "fim": 18.356
+    }
+   ]
+  },
+  {
+   "texto": "É que eu tenho medo do escuro.",
+   "ini": 18.516,
+   "fim": 19.784,
+   "palavras": [
+    {
+     "p": "É",
+     "ini": 18.516,
+     "fim": 18.611
+    },
+    {
+     "p": "que",
+     "ini": 18.611,
+     "fim": 18.781
+    },
+    {
+     "p": "eu",
+     "ini": 18.781,
+     "fim": 18.914
+    },
+    {
+     "p": "tenho",
+     "ini": 18.914,
+     "fim": 19.16
+    },
+    {
+     "p": "medo",
+     "ini": 19.16,
+     "fim": 19.368
+    },
+    {
+     "p": "do",
+     "ini": 19.368,
+     "fim": 19.5
+    },
+    {
+     "p": "escuro.",
+     "ini": 19.5,
+     "fim": 19.784
+    }
+   ]
+  }
+ ]
+}

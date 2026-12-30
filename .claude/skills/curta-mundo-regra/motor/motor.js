@@ -1,0 +1,157 @@
+// Motor 2D: boneco articulado, câmera, transições, borrão por subquadros, legenda e acabamento.
+export const W = 1080, H = 1920, FPS = 30, TINTA = '#2b2f45';
+export const lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+export const suave = x => (x = lim(x)) * x * x * (x * (6 * x - 15) + 10);
+export const sai = x => 1 - Math.pow(1 - lim(x), 4);
+export const mola = x => (x = lim(x), 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2)); // passa do ponto e volta
+export const mix = (a, b, k) => a + (b - a) * k;
+/** Valor animado: chave(t, [[0, 10], [1.2, 50, mola]]) */
+export function chave(t, ks) {
+  if (t <= ks[0][0]) return ks[0][1];
+  for (let i = 1; i < ks.length; i++) if (t < ks[i][0])
+    return mix(ks[i - 1][1], ks[i][1], (ks[i][2] || suave)((t - ks[i - 1][0]) / (ks[i][0] - ks[i - 1][0])));
+  return ks[ks.length - 1][1];
+}
+let SIL = null; // quando definido, tudo é pintado com esta cor (sombra)
+const cor = c => SIL || c;
+export function forma(c, fazer, preench, traco = 9, corTraco = TINTA) {
+  c.beginPath(); fazer(c); if (preench) { c.fillStyle = cor(preench); c.fill(); }
+  if (traco) { c.lineWidth = traco; c.lineJoin = c.lineCap = 'round'; c.strokeStyle = cor(corTraco); c.stroke(); }
+}
+export const circ = (c, x, y, r, f, tr) => forma(c, k => k.arc(x, y, r, 0, 7), f, tr);
+export const caixa = (c, x, y, w, h, r, f, tr) => forma(c, k => k.roundRect(x, y, w, h, r), f, tr);
+export const linha = (c, pts, l, f) => forma(c, k => pts.forEach((p, i) => i ? k.lineTo(...p) : k.moveTo(...p)), null, l, f);
+const ponto = (x, y, ang, r) => [x + Math.sin(ang) * r, y + Math.cos(ang) * r]; // 0 = para baixo
+function tubo(c, pts, l, f) { linha(c, pts, l + 17, TINTA); linha(c, pts, l, f); }
+
+/** Boneco. A origem é o chão, entre os pés. Ângulos em radianos, 0 = membro para baixo, positivo = direita. */
+export function boneco(c, v, p = {}) {
+  p = { x: 0, y: 0, s: 1, rot: 0, incl: 0, cab: 0, olhar: [0, 0], boca: 'reta', olhos: 'abertos', sobr: 0,
+    bE: [-.35, -.1], bD: [.35, .1], pE: [-.06, 0], pD: [.06, 0], mao: null, t: 0, vira: 1, ...p };
+  const resp = Math.sin(p.t * 2.6) * 4;
+  c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.scale(p.s * p.vira, p.s);
+  for (const [lado, a] of [[-1, p.pE], [1, p.pD]]) { // pernas
+    const q = [lado * 42, -215], j = ponto(...q, a[0], 100), f = ponto(...j, a[0] + a[1], 95);
+    tubo(c, [q, j, f], 44, v.calca);
+    forma(c, k => k.ellipse(f[0] + 8, f[1] + 8, 42, 22, (a[0] + a[1]) * -.6, 0, 7), v.sapato);
+  }
+  c.save(); c.translate(0, -215); c.rotate(p.incl);
+  forma(c, k => { k.moveTo(-88, 10); k.bezierCurveTo(-112, -90, -98, -205, -52, -228 - resp);
+    k.lineTo(52, -228 - resp); k.bezierCurveTo(98, -205, 112, -90, 88, 10); k.quadraticCurveTo(0, 42, -88, 10); }, v.roupa);
+  if (!SIL) { // sombra em dois tons
+    c.save(); c.clip(); c.fillStyle = 'rgba(40,35,80,.16)'; c.fillRect(-120, -70, 240, 130);
+    if (v.detalhe) v.detalhe(c); c.restore();
+  }
+  const maos = [];
+  for (const [lado, a] of [[-1, p.bE], [1, p.bD]]) { // braços
+    const o = [lado * 74, -190 - resp], j = ponto(...o, a[0], 88), m = ponto(...j, a[0] + a[1], 80);
+    tubo(c, [j, m], 34, v.pele); tubo(c, [o, j], 48, v.roupa);
+    if (!SIL) linha(c, [[mix(o[0], j[0], .3) - 8, mix(o[1], j[1], .3)], [mix(o[0], j[0], .75) - 8, mix(o[1], j[1], .75)]], 9, 'rgba(255,255,255,.3)');
+    circ(c, m[0], m[1], 25, v.pele); maos.push([...m, a[0] + a[1]]);
+  }
+  c.translate(0, -238 - resp); c.rotate(p.cab); cabeca(c, v, p); c.restore();
+  if (p.mao) { c.save(); c.translate(0, -215); c.rotate(p.incl); const m = maos[1]; c.translate(m[0], m[1]); c.rotate(-m[2]); p.mao(c); c.restore(); }
+  c.restore();
+}
+/** Cabeça sozinha (closes). Origem no pescoço. */
+export function cabeca(c, v, p) {
+  p = { olhar: [0, 0], boca: 'reta', olhos: 'abertos', sobr: 0, t: 0, ...p };
+  const y = -128; if (v.cabeloTras) v.cabeloTras(c, y, cor);
+  for (const l of [-1, 1]) circ(c, l * 138, y + 14, 27, v.pele);
+  forma(c, k => { k.moveTo(-138, y - 10); k.bezierCurveTo(-138, y - 170, 138, y - 170, 138, y - 10);
+    k.bezierCurveTo(138, y + 105, 66, y + 140, 0, y + 140); k.bezierCurveTo(-66, y + 140, -138, y + 105, -138, y - 10); }, v.pele);
+  if (!SIL) {
+    c.fillStyle = 'rgba(240,90,80,.22)'; for (const l of [-1, 1]) { c.beginPath(); c.ellipse(l * 88, y + 62, 30, 19, 0, 0, 7); c.fill(); }
+    if (v.sardas) { c.fillStyle = 'rgba(120,60,40,.55)'; for (const l of [-1, 1]) for (const [a, b] of [[66, 50], [84, 42], [98, 54]]) { c.beginPath(); c.arc(l * a, y + b, 4, 0, 7); c.fill(); } }
+    const pisca = p.olhos === 'abertos' && ((p.t + (v.fase || 0)) % 2.7) > 2.58;
+    for (const l of [-1, 1]) {
+      const ex = l * 56, ey = y + 6;
+      if (p.olhos === 'abertos' && !pisca) {
+        forma(c, k => k.ellipse(ex, ey, 36, 45, 0, 0, 7), '#fffaf0', 7);
+        const ix = ex + p.olhar[0] * 13, iy = ey + p.olhar[1] * 17;
+        c.fillStyle = v.olho || '#7a4a24'; c.beginPath(); c.arc(ix, iy, 21, 0, 7); c.fill();
+        c.fillStyle = TINTA; c.beginPath(); c.arc(ix, iy, 12, 0, 7); c.fill();
+        c.fillStyle = '#fff'; c.beginPath(); c.arc(ix + 7, iy - 8, 6, 0, 7); c.fill();
+        if (p.palpebra) { c.save(); c.beginPath(); c.ellipse(ex, ey, 36, 45, 0, 0, 7); c.clip(); c.fillStyle = v.pele; c.fillRect(ex - 40, ey - 50, 80, 95 * p.palpebra); linha(c, [[ex - 40, ey - 50 + 95 * p.palpebra], [ex + 40, ey - 50 + 95 * p.palpebra]], 7, TINTA); c.restore(); }
+      } else forma(c, k => p.olhos === 'feliz' ? k.arc(ex, ey + 12, 28, Math.PI * 1.1, Math.PI * 1.9)
+        : p.olhos === 'forca' ? (k.moveTo(ex + l * 24, ey - 20), k.lineTo(ex - l * 16, ey), k.lineTo(ex + l * 24, ey + 20)) : k.arc(ex, ey - 8, 30, .5, Math.PI - .5), null, 8);
+      linha(c, [[ex - l * 26, y - 62 - p.sobr * 14 + l * 0], [ex + l * 26, y - 66 - p.sobr * 2]], 12, v.cabelo);
+    }
+    forma(c, k => k.arc(0, y + 48, 9, .3, Math.PI - .3), null, 6, 'rgba(150,70,50,.8)');
+    const b = y + 88;
+    if (p.boca === 'reta') linha(c, [[-24, b], [24, b]], 8, TINTA);
+    if (p.boca === 'triste') forma(c, k => k.arc(0, b + 20, 26, Math.PI * 1.15, Math.PI * 1.85), null, 8);
+    if (p.boca === 'sorriso') forma(c, k => k.arc(0, b - 18, 34, .35, Math.PI - .35), null, 8);
+    if (p.boca === 'o') forma(c, k => k.ellipse(0, b + 2, 17, 23, 0, 0, 7), '#8c1f33', 7);
+    if (p.boca === 'aberta') { forma(c, k => { k.moveTo(-42, b - 14); k.quadraticCurveTo(0, b - 4, 42, b - 14); k.quadraticCurveTo(32, b + 42, 0, b + 42); k.quadraticCurveTo(-32, b + 42, -42, b - 14); }, '#8c1f33', 7);
+      c.save(); c.clip(); c.fillStyle = '#fff'; c.fillRect(-32, b - 14, 64, 14); c.fillStyle = '#ee6a70'; c.beginPath(); c.arc(0, b + 44, 22, 0, 7); c.fill(); c.restore(); }
+    if (p.boca === 'dentes') { caixa(c, -34, b - 14, 68, 28, 10, '#fff', 7); for (const x of [-12, 12]) linha(c, [[x, b - 12], [x, b + 12]], 4, TINTA); }
+  }
+  if (v.cabeloFrente) v.cabeloFrente(c, y, cor);
+}
+const aux = {}; // telas auxiliares
+export function tela(nome) { const k = aux[nome] ||= Object.assign(document.createElement('canvas'), { width: W, height: H }); return k; }
+/** Desenha qualquer coisa como sombra chapada, sem somar transparência nas sobreposições. */
+export function sombra(c, desenhar, { cor: q = '#2a2150', alfa = .42, desfoque = 0 } = {}) {
+  const k = tela('sombra'), s = k.getContext('2d'); s.setTransform(1, 0, 0, 1, 0, 0); s.clearRect(0, 0, W, H);
+  s.setTransform(c.getTransform()); SIL = q; try { desenhar(s); } finally { SIL = null; }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha *= alfa; if (desfoque) c.filter = `blur(${desfoque}px)`; c.drawImage(k, 0, 0); c.restore();
+}
+/** Cenário parado: desenha uma vez, com margem para a câmera, e guarda. */
+const cache = {}, M = 300;
+export function fundo(c, nome, desenhar, desfoque = 0) {
+  let k = cache[nome];
+  if (!k) { k = cache[nome] = Object.assign(document.createElement('canvas'), { width: W + 2 * M, height: H + 2 * M });
+    const b = document.createElement('canvas'); b.width = k.width; b.height = k.height; const g = b.getContext('2d'); g.translate(M, M); desenhar(g);
+    const s = k.getContext('2d'); if (desfoque) s.filter = `blur(${desfoque}px)`; s.drawImage(b, 0, 0); }
+  c.drawImage(k, -M, -M);
+}
+export function camera(c, { x = W / 2, y = H / 2, z = 1, rot = 0 }, d) { c.save(); c.translate(W / 2, H / 2); c.rotate(rot); c.scale(z, z); c.translate(-x, -y); d(c); c.restore(); }
+export function onomatopeia(c, txt, x, y, t, tam = 110, rot = -.1) {
+  if (t < 0 || t > .75) return; c.save(); c.translate(x, y - t * 30); c.rotate(rot); const s = mola(t / .16); c.scale(s, s); c.globalAlpha *= 1 - suave((t - .5) / .25);
+  c.font = `${tam}px Legenda`; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = tam * .24; c.strokeStyle = TINTA; c.strokeText(txt, 0, 0); c.fillStyle = '#fff3c4'; c.fillText(txt, 0, 0); c.restore();
+}
+function grupos(fs) { // legenda: até 3 palavras ou 20 letras, quebrando na pontuação
+  const g = []; for (const f of fs) { let a = []; const fecha = () => { if (a.length) g.push(a); a = []; };
+    for (const p of f.palavras) { if (a.length && (a.length === 3 || [...a, p].map(x => x.p).join(' ').length > 20)) fecha(); a.push(p); if (/[,.:!?]["”]?$/.test(p.p)) fecha(); } fecha(); }
+  return g;
+}
+function legenda(c, gs, t) {
+  const i = gs.findIndex((g, i) => t >= g[0].ini - .03 && t < Math.min(g[g.length - 1].fim + .14, gs[i + 1] ? gs[i + 1][0].ini - .03 : 1e9)); if (i < 0) return;
+  const g = gs[i]; c.save(); c.font = '74px Legenda'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  const e = 20, ls = g.map(p => c.measureText(p.p).width), tot = ls.reduce((a, b) => a + b, 0) + e * (g.length - 1);
+  const z = Math.min(1, 960 / tot) * mix(.88, 1, mola((t - g[0].ini + .03) / .13)); c.translate(W / 2, 1560); c.scale(z, z); let x = -tot / 2;
+  c.lineWidth = 20; c.strokeStyle = TINTA; g.forEach((p, k) => { c.strokeText(p.p, x, 0); x += ls[k] + e; }); x = -tot / 2;
+  const atual = g.findLastIndex(p => t >= p.ini - .03); g.forEach((p, k) => { c.fillStyle = k === atual ? '#ffdc4a' : '#fffdf6'; c.fillText(p.p, x, 0); x += ls[k] + e; }); c.restore();
+}
+function papel() { // granulado + vinheta
+  const k = document.createElement('canvas'); k.width = W; k.height = H; const c = k.getContext('2d'), d = c.createImageData(W, H); let s = 9;
+  for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = (s >> 16) & 1 ? 255 : 0; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = (s >> 18) % 13; }
+  c.putImageData(d, 0, 0); const g = c.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .66); g.addColorStop(0, 'rgba(30,20,60,0)'); g.addColorStop(1, 'rgba(30,20,60,.34)'); c.fillStyle = g; c.fillRect(0, 0, W, H); return k;
+}
+/** T(1,'casca') = instante em que a palavra começa na frase 1 (contando do zero). */
+export const T = (f, palavra) => { const F = TEMPOS.frases[f]; if (!F) throw new Error(`frase ${f} não existe`); if (!palavra) return F.ini;
+  const n = s => s.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, ''), p = F.palavras.find(p => n(p.p) === n(palavra)); if (!p) throw new Error(`"${palavra}" não está em "${F.texto}"`); return p.ini; };
+export function preparar(cv, ep, tempos) {
+  const dur = tempos.duracao, cenas = ep.cenas(dur), N = Math.round(dur * FPS), gs = grupos(tempos.frases), tx = papel(), MT = .16;
+  cenas.forEach((s, i) => { s.fim = cenas[i + 1]?.ini ?? dur; if (s.fim <= s.ini) throw new Error(`cena ${i} fora de ordem`); });
+  const a = tela('soma'), fim = cv.getContext('2d');
+  const pinta = (c, s, t) => { c.save(); s.desenha(c, t - s.ini, t, s.fim - s.ini); c.restore(); };
+  function mundo(c, t) {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+    let i = cenas.findLastIndex(s => t >= s.ini); if (i < 0) i = 0;
+    for (const j of [i, i + 1]) { const s = cenas[j]; if (j > 0 && s?.entra === 'chicote' && Math.abs(t - s.ini) < MT) {
+      const k = suave((t - s.ini + MT) / (2 * MT)), d = s.sentido || 1;
+      c.save(); c.translate(-k * W * d, 0); c.beginPath(); c.rect(0, 0, W, H); c.clip(); pinta(c, cenas[j - 1], t); c.restore();
+      c.save(); c.translate((1 - k) * W * d, 0); c.beginPath(); c.rect(0, 0, W, H); c.clip(); pinta(c, s, t); c.restore(); return; } }
+    pinta(c, cenas[i], t);
+  }
+  const rapido = t => cenas.some((s, i) => i && s.entra === 'chicote' && Math.abs(t - s.ini) < MT + .02) || (ep.borrao || (() => []))().some(([x, y]) => t >= x && t <= y);
+  function quadro(f, sub) {
+    const t = f / FPS, n = sub || (rapido(t) ? 12 : 1), ac = a.getContext('2d'), k = tela('mundo'), kc = k.getContext('2d');
+    for (let i = 0; i < n; i++) { mundo(kc, Math.min(t + i / n * .6 / FPS, dur)); ac.globalAlpha = 1 / (i + 1); ac.drawImage(k, 0, 0); }
+    fim.setTransform(1, 0, 0, 1, 0, 0); fim.globalAlpha = 1; fim.drawImage(a, 0, 0); fim.drawImage(tx, 0, 0); legenda(fim, gs, t);
+  }
+  const ev = [...cenas.filter((s, i) => i && s.entra === 'chicote').map(s => ({ t: s.ini - MT, som: 'chicote' })), ...(ep.eventos?.() || [])].sort((x, y) => x.t - y.t);
+  return { quadro, info: { quadros: N, eventos: ev } };
+}

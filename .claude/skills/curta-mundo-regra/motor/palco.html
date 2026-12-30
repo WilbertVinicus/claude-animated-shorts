@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8">
+<style>@font-face{font-family:Legenda;src:url(Poppins-Bold.ttf)}body{margin:0;background:#111}canvas{height:100vh}</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+const q = new URLSearchParams(location.search), base = `./${q.get('ep') || 'exemplo'}/`;
+try {
+  window.TEMPOS = await (await fetch(base + 'tempos.json')).json();
+  await document.fonts.load('60px Legenda');
+  const { preparar } = await import('./motor.js');
+  const ep = await import(base + 'episodio.js');
+  const palco = preparar(document.getElementById('c'), ep, window.TEMPOS);
+  window.quadro = palco.quadro; window.INFO = palco.info; window.PRONTO = true;
+  if (q.has('ver')) { const t0 = performance.now(); (function l() {
+    palco.quadro(Math.floor((performance.now() - t0) / 1000 * 30) % palco.info.quadros, 1); requestAnimationFrame(l); })(); }
+} catch (e) { window.ERRO = String(e.stack || e); }
+</script>

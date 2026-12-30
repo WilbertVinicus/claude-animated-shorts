@@ -18,6 +18,10 @@ Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broug
 | `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
 | `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
 
+## Skill separada: curtas avulsos em português
+[`.claude/skills/curta-mundo-regra/`](.claude/skills/curta-mundo-regra/SKILL.md) é outra skill, em 2D, para shorts
+"mundo com uma regra". **Não é conteúdo de série:** cada vídeo é uma história fechada. Não usa nada da skill 3D acima.
+
 ## Install
 1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).
 2. You need [Remotion](https://www.remotion.dev/) with `@remotion/three`, plus Node, Python 3 and ffmpeg.
