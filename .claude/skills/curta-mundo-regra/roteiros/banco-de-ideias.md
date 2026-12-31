@@ -18,7 +18,7 @@ Cada linha já traz regra, leitura errada e verdade. Falta plantar as pistas e e
    *Verdade:* ele fica com os meus.
 8. **A placa.** Nesta estrada, as placas dizem o que você precisa, não onde vai. *Errado:* "volte" é
    aviso de perigo. *Verdade:* alguém esqueceu o filho no posto.
-9. **O nome.** Nesta cidade, quem não é chamado pelo nome vai ficando transparente. *Errado:* há um
+9. **O nome.** (já usado em `04-o-nome.md`) Nesta cidade, quem não é chamado pelo nome vai ficando transparente. *Errado:* há um
    fantasma na escola. *Verdade:* é o porteiro, e ninguém sabe como ele se chama.
 10. **A estátua.** Nesta praça, a estátua muda de pose toda noite. *Errado:* ela aponta para o próximo
     culpado. *Verdade:* aponta para o cano que vai estourar, e só o encanador entendeu.
