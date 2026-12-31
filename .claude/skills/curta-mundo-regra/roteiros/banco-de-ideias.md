@@ -24,3 +24,5 @@ Cada linha já traz regra, leitura errada e verdade. Falta plantar as pistas e e
     culpado. *Verdade:* aponta para o cano que vai estourar, e só o encanador entendeu.
 11. **O medo.** (já usado em `06-o-medo.md`) Nesta cidade, todo medo vira bicho e anda atrás do dono. *Errado:* o bicho gigante quer pegar o menino.
    *Verdade:* é o medo da mãe, e ele estava protegendo.
+12. **O botão.** (já usado em `07-o-botao.md`) Nesta cidade, cada um pode voltar dez segundos, uma vez na vida, e só quem aperta lembra. *Errado:* a vizinha odeia o menino.
+   *Verdade:* ela gastou o botão dela nele.
