@@ -105,6 +105,16 @@ Vídeo completo, 112 frases, voz acelerada em 22 %. É o acabamento mais novo: c
 - `som.py`: trovão, louça, piano, onda, ronco, garoa e o clima `caixinha` (caixinha de música: o tema das lembranças).
 - Laço: a meia cobre a tela inteira na sala de aula e recua até a pose exata do quadro 0. O céu usa o relógio `g - duração`.
 
+## `o-medo/`
+
+Sexto curta (2min21, 100 frases). O que ele acrescenta ao motor:
+
+- `bicho()` em `pecas.js`: personagem peludo com boca, braços, asa, capacete e "tesouros" no pelo; as pistas da mãe (nó verde, brincos, pano de prato) já estão nele desde a primeira cena.
+- Bicicleta de lado (`bikeL`, `pedala`, com garupa) e de frente (`frente`), ladeira de lado (`morro`), vindo para a lente (`ladeiraF`) e em primeira pessoa (`ladeiraD`).
+- `ruaL(c, g, v, tom)`: rua lateral que corre; `tom` 1 = fim de tarde.
+- Surpresa protegida: a câmera fecha no Caio antes de a mãe soltar o banco; quem assiste descobre junto com ele.
+- Para trocar poucas cenas sem refazer tudo: mova `saida/q`, use `--quadros`, copie os quadros novos por cima e rode só o `ffmpeg` (o `--quadros` apaga a pasta `q`).
+
 ## Conferência de encaixe (obrigatória antes de entregar)
 Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
 - Corda, coleira ou fio nasce num ponto do corpo, nunca em número digitado: `ancora()` no pulso (`mao`/`maoE`) ou no
