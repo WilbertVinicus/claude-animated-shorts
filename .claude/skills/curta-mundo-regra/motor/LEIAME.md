@@ -94,6 +94,17 @@ Vídeo completo, 112 frases, voz acelerada em 22 %. É o acabamento mais novo: c
 - Sons novos em `som.py`: `telefone`, `microfonia`, `gole`, `latido`, `folego`, `sussurro`, `areia`, `vapor`, `assombra`,
   `chaves`, `magia`.
 
+## `a-chuva/`
+"A chuva" (112 frases, 155 s). Roteiro em `roteiros/05-a-chuva.md`. O que há de novo para reaproveitar em `pecas.js`:
+- `coisa(c, nome, x, y, z, rot, { ouro, a })`: 24 objetos centrados (meia, chave, concha, piano, berço, foto...). `ouro` = brilho dourado, só para o que é da vó.
+- `chuva(c, g, {...})`: objetos caindo em laço. O mesmo `seed` dá sempre a mesma chuva.
+- `quintal(c, g, tom)`: 0 dia, 1 tempestade, 2 manhã de garoa, 3 noite. Dois tons sobrepostos com `globalAlpha` fazem o céu mudar.
+- `planta` + `topo`: casa e pessoas vistas de cima. `PASSOS` guarda o caminho das pegadas.
+- `ruaPortas`: quatro portas que abrem, com gente dentro (escala até .57 para a cabeça caber no vão).
+- `caderno`, `prateleira`, `geladeira`, `bilhete`, `praia`, `pano` (toldo ou lençol esticado entre duas mãos).
+- `som.py`: trovão, louça, piano, onda, ronco, garoa e o clima `caixinha` (caixinha de música: o tema das lembranças).
+- Laço: a meia cobre a tela inteira na sala de aula e recua até a pose exata do quadro 0. O céu usa o relógio `g - duração`.
+
 ## Conferência de encaixe (obrigatória antes de entregar)
 Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
 - Corda, coleira ou fio nasce num ponto do corpo, nunca em número digitado: `ancora()` no pulso (`mao`/`maoE`) ou no

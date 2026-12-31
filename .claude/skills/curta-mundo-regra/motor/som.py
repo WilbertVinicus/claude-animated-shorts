@@ -90,7 +90,26 @@ SONS = {
     "chaves": lambda: escada([(3100, 0), (3700, .06), (2800, .13), (3400, .2), (4000, .26)], .3, 9, .16),
     "magia": lambda: escada([(f, i * .07) for i, f in enumerate((784, 988, 1175, 1568, 1976, 2349))], .8, 5, .15),
     "passo": lambda: tom(120, 70, .09, 5) * .4,
+    "pousa": lambda: tom(170, 80, .16, 5) * .6 + sopro(.16, 500, 260, .6, 21) * .22,
+    "dentes": lambda: np.concatenate([np.r_[tom(1500, 900, .035, 5) * .5, np.zeros(int(.075 * SR))] for _ in range(5)]),
+    "onda": lambda: sopro(2.0, 420, 900, .7, 22) * .4 + sopro(2.0, 1600, 700, .5, 23) * .14,
+    "ronco": lambda: np.concatenate([sopro(.75, 150, 230, .4, 24) * (.6 + .4 * np.sin(2 * np.pi * 24 * tt(.75))) * .6, sopro(.5, 700, 380, .3, 25) * .22]),
+    "folha": lambda: sopro(.5, 1300, 2300, .5, 26) * .3,
+    "trovao": lambda: trovao(3.4, 1), "trovao2": lambda: trovao(2.2, 2) * .8,
+    "panela": lambda: sum(tom(f, f * .995, .9, k) * v for f, k, v in ((310, 7, .3), (742, 9, .22), (1190, 11, .14), (1873, 14, .08))) + tom(140, 70, .9, 22) * .6,
+    "louca": lambda: escada([(2637, 0), (3520, .012), (4186, .03), (3136, .07), (3951, .13), (2960, .21), (4435, .3), (3322, .42)], .45, 9, .2) + np.pad(ruido(.05, 2) * np.exp(-70 * tt(.05)) * .8, (0, int(.87 * SR) + 2 - int(.05 * SR))),
+    "piano": lambda: sum(tom(f, f, 2.0, 5) * .13 + tom(2 * f, 2 * f, 2.0, 8) * .05 for f in (65.4, 98, 131, 155.6, 185, 220, 277)) + tom(100, 45, 2.0, 16) * .7,
+    "pianinho": lambda: escada([(523.3, 0), (659.3, .14), (784, .28), (1046.5, .42)], 1.0, 5, .24) + escada([(261.6, 0), (329.6, .14), (392, .28), (523.3, .42)], 1.0, 5, .12),
+    "tchibum": lambda: np.pad(tom(200, 60, .3, 5) * .8, (0, int(1.0 * SR) - int(.3 * SR))) + sopro(1.0, 900, 420, .8, 27) * .5,
+    "garoa": lambda: escada([(f, i * .17) for i, f in enumerate((2093, 1568, 2637, 1760, 2349, 1976))], .7, 6, .075),
+    "fio1": lambda: tom(1046.5, 1046.5, .6, 6) * .4, "fio2": lambda: tom(1318.5, 1318.5, .6, 6) * .4, "fio3": lambda: tom(1568, 1568, .9, 5) * .4 + tom(3136, 3136, .9, 8) * .12,
 }
+
+
+def trovao(d, semente):
+    """Trovao grave e redondo, sem estalo."""
+    n = int(d * SR); x = np.random.default_rng(semente).standard_normal(n); f = np.fft.rfftfreq(n, 1 / SR); y = np.fft.irfft(np.fft.rfft(x) / (1 + (f / 75) ** 2) * (f > 28), n)
+    t = tt(d); e = np.minimum(1, t * 25) * np.exp(-1.5 * t) * (1 + .5 * np.sin(2 * np.pi * 2.7 * t + semente)); y = y * e; return y / np.abs(y).max() * 1.1
 
 
 def aplauso(d):
@@ -115,11 +134,11 @@ def _nota(y, t0, m, v, dur=.6, tipo="marimba"):
 
 
 def musica_trechos(n, trilha):
-    """Cada trecho tem um clima: leve, circo, tensa, conta, calma, vitoria, nada."""
+    """Cada trecho tem um clima: leve, circo, tensa, conta, calma, vitoria, caixinha, nada."""
     y = np.zeros(n + SR * 4); fim = n / SR
     for i, q in enumerate(trilha):
         a, b = q["ini"], trilha[i + 1]["ini"] if i + 1 < len(trilha) else fim
-        z = np.zeros(n + SR * 4); m = q["modo"]; seg = {"leve": .268, "circo": .2, "tensa": .3, "conta": .25, "calma": .42, "vitoria": .2}.get(m)
+        z = np.zeros(n + SR * 4); m = q["modo"]; seg = {"leve": .268, "circo": .2, "tensa": .3, "conta": .25, "calma": .42, "vitoria": .2, "caixinha": .3}.get(m)
         if not seg: continue
         k, t = 0, a
         while t < b:
@@ -142,6 +161,11 @@ def musica_trechos(n, trilha):
                 ac = [(60, 64, 67, 71), (57, 60, 64, 67), (53, 57, 60, 64), (55, 59, 62, 67)][(k // 6) % 4]
                 if k % 6 == 0: [_nota(z, t, x - 12, .1, 2.8, "corda") for x in ac[:3]]
                 if k % 6 in (0, 2, 3, 5): _nota(z, t, ac[(k * 3) % 4] + 12, .2, 1.2)
+            elif m == "caixinha":  # caixinha de musica: o tema das lembrancas
+                ac = [(60, 64, 67), (57, 60, 64), (53, 57, 60), (55, 59, 62)][(k // 8) % 4]; mel = (79, None, 76, 74, 72, None, 76, None, 76, None, 72, 71, 69, None, 72, None, 77, None, 76, 72, 69, None, 72, None, 74, None, 71, 67, 74, None, 79, None)[k % 32]
+                if k % 8 == 0: [_nota(z, t, x - 12, .07, 2.6, "corda") for x in ac]
+                if k % 2 == 0: _nota(z, t, ac[(k // 2) % 3], .11, 1.0)
+                if mel: _nota(z, t, mel, .24, 1.4); _nota(z, t, mel + 12, .07, .9)
             k += 1; t += seg
         ts = np.arange(len(z)) / SR; r = np.interp(ts, [a - .01, a + .05, b - .05, b + .25], [0, 1, 1, 0])
         w = z * r; e = np.sqrt(np.mean(w[int(a * SR):int(b * SR)] ** 2)) + 1e-9; y += w / e * .1 * q.get("vol", 1)
