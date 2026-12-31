@@ -82,6 +82,18 @@ botão), `caminhao()`, `bike()` com `pedal()`, `radio()`, `sofa()` e `rua()` (0 
 - Nunca some um `braco()` grande a um boneco inteiro na mesma cena: ele fica com três braços. Use `busto()`.
 - O relógio não pode ficar na altura da legenda (y entre 1480 e 1620).
 
+## `o-nome/`
+Vídeo completo, 112 frases, voz acelerada em 22 %. É o acabamento mais novo: comece os próximos por ele.
+- `export const luxo = 1` no `episodio.js` liga a sombra suave de rosto e pescoço; `sobre(c, t)` põe brilho macio e poeira no
+  ar por cima da cena, zerado nas pontas para o laço fechar.
+- Em `pecas.js`: `some()`, `bon()` e `bus()` apagam qualquer desenho dos pés para cima, com contorno tracejado (`baixo: 1`
+  faz aparecer a partir dos pés); `sopro()` é a palavra inteira que voa e se lê; `grita()`, `bal()`, `brilho()`, `vidro()`.
+- Pessoa de costas precisa de versão própria (`BENE_C`): sem bolso, sem botão e com nuca.
+- Letreiro de cenário atrás de rosto meio transparente vaza na cara: pare o corte antes dos olhos.
+- Texto de nome perto da cabeça ou da borda: suba o texto ou espalhe as pessoas.
+- Sons novos em `som.py`: `telefone`, `microfonia`, `gole`, `latido`, `folego`, `sussurro`, `areia`, `vapor`, `assombra`,
+  `chaves`, `magia`.
+
 ## Conferência de encaixe (obrigatória antes de entregar)
 Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
 - Corda, coleira ou fio nasce num ponto do corpo, nunca em número digitado: `ancora()` no pulso (`mao`/`maoE`) ou no

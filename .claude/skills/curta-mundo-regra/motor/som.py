@@ -70,6 +70,17 @@ SONS = {
     "crec": lambda: np.concatenate([ruido(.05, 3) * np.exp(-60 * tt(.05)) * v for v in (.9, .6, 1.1, .5, .8)]) * .9,
     "buzina": lambda: (np.sign(tom(311, 311, .38, .6)) + np.sign(tom(392, 392, .38, .6))) * .1,
     "motor": lambda: np.sign(tom(46, 58, 1.5, .8)) * .1 * np.sin(np.pi * np.linspace(0, 1, int(1.5 * SR))) + ruido(1.5, 40) * .12 * np.sin(np.pi * np.linspace(0, 1, int(1.5 * SR))),
+    "telefone": lambda: np.concatenate([(tom(880, 880, .42, .8) + tom(1108, 1108, .42, .8)) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 22 * tt(.42)))) * .16, np.zeros(int(.12 * SR))] * 2),
+    "microfonia": lambda: tom(1150, 1900, .5, .6) * np.sin(np.pi * np.linspace(0, 1, int(.5 * SR))) * .22,
+    "gole": lambda: np.concatenate([tom(180, 420, .09, 3) * .6, np.zeros(int(.07 * SR)), tom(160, 380, .1, 3) * .6]),
+    "latido": lambda: np.concatenate([(np.sign(tom(420, 210, .11, 3)) * .22 + ruido(.11, 6) * np.exp(-25 * tt(.11)) * .5), np.zeros(int(.09 * SR)), (np.sign(tom(440, 200, .13, 3)) * .22 + ruido(.13, 6) * np.exp(-22 * tt(.13)) * .5)]),
+    "folego": lambda: sopro(1.1, 420, 900, .5, 11) * .5,
+    "sussurro": lambda: sopro(1.0, 1500, 700, .35, 12) * .32,
+    "areia": lambda: sopro(.9, 2400, 700, .5, 13) * .3,
+    "vapor": lambda: sopro(.8, 900, 2200, .5, 14) * .4,
+    "assombra": lambda: tom(330, 330, 1.6, 1) * np.sin(np.pi * np.linspace(0, 1, int(1.6 * SR))) * .2 + np.sin(2 * np.pi * np.cumsum(494 + 14 * np.sin(2 * np.pi * 5 * tt(1.6))) / SR) * np.sin(np.pi * np.linspace(0, 1, int(1.6 * SR))) * .14,
+    "chaves": lambda: sum(np.pad(tom(f, f, .3, 9) * .16, (int(a * SR), int((.3 - a) * SR)))[:int(.6 * SR)] for f, a in ((3100, 0), (3700, .06), (2800, .13), (3400, .2), (4000, .26))),
+    "magia": lambda: sum(np.pad(tom(f, f, .8, 5) * .15, (int(i * .07 * SR), int((.5 - i * .07) * SR))) for i, f in enumerate((784, 988, 1175, 1568, 1976, 2349))),
     "passo": lambda: tom(120, 70, .09, 5) * .4,
 }
 

@@ -15,6 +15,7 @@ export function chave(t, ks) {
 export const emSombra = () => !!SIL;
 let SIL = null; // quando definido, tudo é pintado com esta cor (sombra)
 const cor = c => SIL || c;
+let LUXO = 0; // ep.luxo = 1 liga sombra suave no rosto e no pescoço
 let AGORA = 0, DURA = 1e9; // relógio do filme, para o que se mexe sozinho
 export const agora = () => AGORA;
 /** Força do balanço automático: zero nas pontas, para o último quadro casar com o primeiro. */
@@ -52,7 +53,7 @@ export function boneco(c, v, p = {}) {
     k.lineTo(52, -228 - resp); k.bezierCurveTo(98, -205, 112, -90, 88, 10); k.quadraticCurveTo(0, 42, -88, 10); }, v.roupa);
   if (!SIL) { // sombra em dois tons
     c.save(); c.clip(); c.fillStyle = 'rgba(40,35,80,.16)'; c.fillRect(-120, -70, 240, 130);
-    if (v.detalhe) v.detalhe(c); c.restore();
+    if (v.detalhe) v.detalhe(c); if (LUXO) { c.fillStyle = 'rgba(50,20,70,.2)'; c.beginPath(); c.ellipse(0, -222, 96, 34, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,250,220,.16)'; c.beginPath(); c.ellipse(66, -150, 26, 90, .16, 0, 7); c.fill(); } c.restore();
   }
   const maos = [];
   for (const [lado, a] of [[-1, p.bE], [1, p.bD]]) { // braços
@@ -77,6 +78,7 @@ export function cabeca(c, v, p) {
     k.bezierCurveTo(138, y + 105, 66, y + 140, 0, y + 140); k.bezierCurveTo(-66, y + 140, -138, y + 105, -138, y - 10); }, p.costas ? v.cabelo : v.pele);
   if (p.costas) { if (v.nuca) v.nuca(c, y); if (v.cabeloTras && !v.nuca) v.cabeloTras(c, y, cor); return; }
   if (!SIL) {
+    if (LUXO) { c.save(); c.beginPath(); c.moveTo(-134, y - 10); c.bezierCurveTo(-134, y - 166, 134, y - 166, 134, y - 10); c.bezierCurveTo(134, y + 101, 64, y + 136, 0, y + 136); c.bezierCurveTo(-64, y + 136, -134, y + 101, -134, y - 10); c.clip(); c.fillStyle = 'rgba(70,20,70,.13)'; c.beginPath(); c.rect(-200, y - 200, 400, 400); c.ellipse(24, y - 16, 146, 138, 0, 0, 7); c.fill('evenodd'); if (v.cabeloFrente) { c.beginPath(); c.ellipse(0, y - 74, 150, 36, 0, 0, 7); c.fill(); } c.restore(); }
     c.fillStyle = 'rgba(240,90,80,.22)'; for (const l of [-1, 1]) { c.beginPath(); c.ellipse(l * 88, y + 62, 30, 19, 0, 0, 7); c.fill(); }
     if (v.sardas) { c.fillStyle = 'rgba(120,60,40,.55)'; for (const l of [-1, 1]) for (const [a, b] of [[66, 50], [84, 42], [98, 54]]) { c.beginPath(); c.arc(l * a, y + b, 4, 0, 7); c.fill(); } }
     const pisca = p.olhos === 'abertos' && ((p.t + (v.fase || 0)) % 2.7) > 2.58;
@@ -169,7 +171,7 @@ export function preparar(cv, ep, tempos) {
   cenas.forEach((s, i) => { s.fim = cenas[i + 1]?.ini ?? dur; if (s.fim <= s.ini) throw new Error(`cena ${i} fora de ordem`); });
   const a = tela('soma'), fim = cv.getContext('2d');
   const pinta = (c, s, t) => { c.save(); s.desenha(c, t - s.ini, t, s.fim - s.ini); c.restore(); };
-  DURA = dur;
+  DURA = dur; LUXO = ep.luxo ? 1 : 0;
   function mundo(c, t) { AGORA = t; cena(c, t); for (const s of cenas) if (s.leva) { const [a, b] = s.levaT || [.35, .35]; if (t > s.ini - a && t < s.ini + b) { c.setTransform(1, 0, 0, 1, 0, 0); c.save(); s.leva(c, (t - s.ini + a) / (a + b), t); c.restore(); } } }
   function cena(c, t) {
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.fillStyle = '#000'; c.fillRect(0, 0, W, H);

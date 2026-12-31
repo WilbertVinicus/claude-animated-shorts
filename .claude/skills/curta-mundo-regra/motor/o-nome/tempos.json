@@ -1,0 +1,3234 @@
+{
+ "duracao": 153.56,
+ "frases": [
+  {
+   "texto": "Nesta cidade, quem não é chamado pelo nome vai ficando invisível.",
+   "ini": 0.01,
+   "fim": 2.93,
+   "palavras": [
+    {
+     "p": "Nesta",
+     "ini": 0.01,
+     "fim": 0.18
+    },
+    {
+     "p": "cidade,",
+     "ini": 0.18,
+     "fim": 0.64
+    },
+    {
+     "p": "quem",
+     "ini": 0.86,
+     "fim": 0.95
+    },
+    {
+     "p": "não",
+     "ini": 0.95,
+     "fim": 1.05
+    },
+    {
+     "p": "é",
+     "ini": 1.05,
+     "fim": 1.19
+    },
+    {
+     "p": "chamado",
+     "ini": 1.19,
+     "fim": 1.43
+    },
+    {
+     "p": "pelo",
+     "ini": 1.43,
+     "fim": 1.63
+    },
+    {
+     "p": "nome",
+     "ini": 1.63,
+     "fim": 1.93
+    },
+    {
+     "p": "vai",
+     "ini": 1.93,
+     "fim": 2.09
+    },
+    {
+     "p": "ficando",
+     "ini": 2.09,
+     "fim": 2.39
+    },
+    {
+     "p": "invisível.",
+     "ini": 2.39,
+     "fim": 2.93
+    }
+   ]
+  },
+  {
+   "texto": "Primeiro some o pé.",
+   "ini": 3.1,
+   "fim": 3.9,
+   "palavras": [
+    {
+     "p": "Primeiro",
+     "ini": 3.1,
+     "fim": 3.4
+    },
+    {
+     "p": "some",
+     "ini": 3.48,
+     "fim": 3.62
+    },
+    {
+     "p": "o",
+     "ini": 3.62,
+     "fim": 3.74
+    },
+    {
+     "p": "pé.",
+     "ini": 3.74,
+     "fim": 3.9
+    }
+   ]
+  },
+  {
+   "texto": "Depois, o resto.",
+   "ini": 4.07,
+   "fim": 4.95,
+   "palavras": [
+    {
+     "p": "Depois,",
+     "ini": 4.07,
+     "fim": 4.41
+    },
+    {
+     "p": "o",
+     "ini": 4.41,
+     "fim": 4.69
+    },
+    {
+     "p": "resto.",
+     "ini": 4.69,
+     "fim": 4.95
+    }
+   ]
+  },
+  {
+   "texto": "O seu Valdir mora sozinho.",
+   "ini": 5.27,
+   "fim": 6.35,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 5.27,
+     "fim": 5.35
+    },
+    {
+     "p": "seu",
+     "ini": 5.35,
+     "fim": 5.41
+    },
+    {
+     "p": "Valdir",
+     "ini": 5.41,
+     "fim": 5.73
+    },
+    {
+     "p": "mora",
+     "ini": 5.73,
+     "fim": 5.91
+    },
+    {
+     "p": "sozinho.",
+     "ini": 5.91,
+     "fim": 6.35
+    }
+   ]
+  },
+  {
+   "texto": "Compra cinco cafés por dia, só pra moça gritar \"Valdir!\"",
+   "ini": 6.53,
+   "fim": 9.49,
+   "palavras": [
+    {
+     "p": "Compra",
+     "ini": 6.53,
+     "fim": 6.69
+    },
+    {
+     "p": "cinco",
+     "ini": 6.69,
+     "fim": 7.03
+    },
+    {
+     "p": "cafés",
+     "ini": 7.03,
+     "fim": 7.39
+    },
+    {
+     "p": "por",
+     "ini": 7.39,
+     "fim": 7.55
+    },
+    {
+     "p": "dia,",
+     "ini": 7.55,
+     "fim": 7.79
+    },
+    {
+     "p": "só",
+     "ini": 8.01,
+     "fim": 8.15
+    },
+    {
+     "p": "pra",
+     "ini": 8.15,
+     "fim": 8.27
+    },
+    {
+     "p": "moça",
+     "ini": 8.27,
+     "fim": 8.51
+    },
+    {
+     "p": "gritar",
+     "ini": 8.51,
+     "fim": 8.81
+    },
+    {
+     "p": "\"Valdir!\"",
+     "ini": 9.05,
+     "fim": 9.49
+    }
+   ]
+  },
+  {
+   "texto": "O cachorro da vizinha se chama Thor.",
+   "ini": 9.73,
+   "fim": 11.13,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 9.73,
+     "fim": 9.81
+    },
+    {
+     "p": "cachorro",
+     "ini": 9.82,
+     "fim": 10.07
+    },
+    {
+     "p": "da",
+     "ini": 10.07,
+     "fim": 10.21
+    },
+    {
+     "p": "vizinha",
+     "ini": 10.21,
+     "fim": 10.51
+    },
+    {
+     "p": "se",
+     "ini": 10.51,
+     "fim": 10.67
+    },
+    {
+     "p": "chama",
+     "ini": 10.67,
+     "fim": 10.85
+    },
+    {
+     "p": "Thor.",
+     "ini": 10.85,
+     "fim": 11.13
+    }
+   ]
+  },
+  {
+   "texto": "Nunca sumiu nem um pelo.",
+   "ini": 11.33,
+   "fim": 12.46,
+   "palavras": [
+    {
+     "p": "Nunca",
+     "ini": 11.33,
+     "fim": 11.52
+    },
+    {
+     "p": "sumiu",
+     "ini": 11.52,
+     "fim": 11.86
+    },
+    {
+     "p": "nem",
+     "ini": 11.86,
+     "fim": 11.99
+    },
+    {
+     "p": "um",
+     "ini": 11.99,
+     "fim": 12.12
+    },
+    {
+     "p": "pelo.",
+     "ini": 12.12,
+     "fim": 12.46
+    }
+   ]
+  },
+  {
+   "texto": "E quando a mãe chama pelo nome completo, a gente até brilha.",
+   "ini": 12.67,
+   "fim": 15.17,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 12.67,
+     "fim": 12.73
+    },
+    {
+     "p": "quando",
+     "ini": 12.77,
+     "fim": 12.85
+    },
+    {
+     "p": "a",
+     "ini": 12.85,
+     "fim": 12.99
+    },
+    {
+     "p": "mãe",
+     "ini": 12.99,
+     "fim": 13.09
+    },
+    {
+     "p": "chama",
+     "ini": 13.09,
+     "fim": 13.31
+    },
+    {
+     "p": "pelo",
+     "ini": 13.31,
+     "fim": 13.51
+    },
+    {
+     "p": "nome",
+     "ini": 13.51,
+     "fim": 13.73
+    },
+    {
+     "p": "completo,",
+     "ini": 13.73,
+     "fim": 14.11
+    },
+    {
+     "p": "a",
+     "ini": 14.39,
+     "fim": 14.45
+    },
+    {
+     "p": "gente",
+     "ini": 14.45,
+     "fim": 14.59
+    },
+    {
+     "p": "até",
+     "ini": 14.59,
+     "fim": 14.79
+    },
+    {
+     "p": "brilha.",
+     "ini": 14.79,
+     "fim": 15.17
+    }
+   ]
+  },
+  {
+   "texto": "\"Caio Augusto Pereira!\"",
+   "ini": 15.34,
+   "fim": 16.56,
+   "palavras": [
+    {
+     "p": "\"Caio",
+     "ini": 15.34,
+     "fim": 15.6
+    },
+    {
+     "p": "Augusto",
+     "ini": 15.6,
+     "fim": 16.12
+    },
+    {
+     "p": "Pereira!\"",
+     "ini": 16.12,
+     "fim": 16.56
+    }
+   ]
+  },
+  {
+   "texto": "Viu?",
+   "ini": 16.92,
+   "fim": 17.07,
+   "palavras": [
+    {
+     "p": "Viu?",
+     "ini": 16.92,
+     "fim": 17.07
+    }
+   ]
+  },
+  {
+   "texto": "Na minha escola, ninguém some.",
+   "ini": 17.52,
+   "fim": 18.91,
+   "palavras": [
+    {
+     "p": "Na",
+     "ini": 17.52,
+     "fim": 17.61
+    },
+    {
+     "p": "minha",
+     "ini": 17.61,
+     "fim": 17.75
+    },
+    {
+     "p": "escola,",
+     "ini": 17.75,
+     "fim": 18.07
+    },
+    {
+     "p": "ninguém",
+     "ini": 18.31,
+     "fim": 18.51
+    },
+    {
+     "p": "some.",
+     "ini": 18.51,
+     "fim": 18.91
+    }
+   ]
+  },
+  {
+   "texto": "Nunca.",
+   "ini": 19.15,
+   "fim": 19.41,
+   "palavras": [
+    {
+     "p": "Nunca.",
+     "ini": 19.15,
+     "fim": 19.41
+    }
+   ]
+  },
+  {
+   "texto": "Dizem que é a água.",
+   "ini": 19.65,
+   "fim": 20.44,
+   "palavras": [
+    {
+     "p": "Dizem",
+     "ini": 19.65,
+     "fim": 19.96
+    },
+    {
+     "p": "que",
+     "ini": 19.96,
+     "fim": 20.04
+    },
+    {
+     "p": "é",
+     "ini": 20.04,
+     "fim": 20.16
+    },
+    {
+     "p": "a",
+     "ini": 20.16,
+     "fim": 20.16
+    },
+    {
+     "p": "água.",
+     "ini": 20.16,
+     "fim": 20.44
+    }
+   ]
+  },
+  {
+   "texto": "A professora faz chamada por número.",
+   "ini": 20.71,
+   "fim": 22.1,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 20.71,
+     "fim": 20.78
+    },
+    {
+     "p": "professora",
+     "ini": 20.8,
+     "fim": 21.16
+    },
+    {
+     "p": "faz",
+     "ini": 21.16,
+     "fim": 21.34
+    },
+    {
+     "p": "chamada",
+     "ini": 21.34,
+     "fim": 21.66
+    },
+    {
+     "p": "por",
+     "ini": 21.66,
+     "fim": 21.84
+    },
+    {
+     "p": "número.",
+     "ini": 21.84,
+     "fim": 22.1
+    }
+   ]
+  },
+  {
+   "texto": "Eu sou o sete.",
+   "ini": 22.34,
+   "fim": 22.99,
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 22.34,
+     "fim": 22.43
+    },
+    {
+     "p": "sou",
+     "ini": 22.43,
+     "fim": 22.59
+    },
+    {
+     "p": "o",
+     "ini": 22.59,
+     "fim": 22.79
+    },
+    {
+     "p": "sete.",
+     "ini": 22.79,
+     "fim": 22.99
+    }
+   ]
+  },
+  {
+   "texto": "O Nico só me chama de \"mano\".",
+   "ini": 23.2,
+   "fim": 24.41,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 23.2,
+     "fim": 23.29
+    },
+    {
+     "p": "Nico",
+     "ini": 23.29,
+     "fim": 23.45
+    },
+    {
+     "p": "só",
+     "ini": 23.46,
+     "fim": 23.65
+    },
+    {
+     "p": "me",
+     "ini": 23.65,
+     "fim": 23.71
+    },
+    {
+     "p": "chama",
+     "ini": 23.71,
+     "fim": 23.91
+    },
+    {
+     "p": "de",
+     "ini": 23.91,
+     "fim": 24.05
+    },
+    {
+     "p": "\"mano\".",
+     "ini": 24.05,
+     "fim": 24.41
+    }
+   ]
+  },
+  {
+   "texto": "Mas a minha escola tem outra coisa.",
+   "ini": 24.56,
+   "fim": 25.92,
+   "palavras": [
+    {
+     "p": "Mas",
+     "ini": 24.56,
+     "fim": 24.68
+    },
+    {
+     "p": "a",
+     "ini": 24.68,
+     "fim": 24.76
+    },
+    {
+     "p": "minha",
+     "ini": 24.76,
+     "fim": 24.84
+    },
+    {
+     "p": "escola",
+     "ini": 24.84,
+     "fim": 25.12
+    },
+    {
+     "p": "tem",
+     "ini": 25.12,
+     "fim": 25.3
+    },
+    {
+     "p": "outra",
+     "ini": 25.3,
+     "fim": 25.56
+    },
+    {
+     "p": "coisa.",
+     "ini": 25.56,
+     "fim": 25.92
+    }
+   ]
+  },
+  {
+   "texto": "Um fantasma.",
+   "ini": 25.92,
+   "fim": 26.84,
+   "palavras": [
+    {
+     "p": "Um",
+     "ini": 25.92,
+     "fim": 26.22
+    },
+    {
+     "p": "fantasma.",
+     "ini": 26.22,
+     "fim": 26.84
+    }
+   ]
+  },
+  {
+   "texto": "Todo dia, no portão, uma voz sopra no seu ouvido.",
+   "ini": 27.3,
+   "fim": 29.98,
+   "palavras": [
+    {
+     "p": "Todo",
+     "ini": 27.3,
+     "fim": 27.42
+    },
+    {
+     "p": "dia,",
+     "ini": 27.42,
+     "fim": 27.82
+    },
+    {
+     "p": "no",
+     "ini": 27.92,
+     "fim": 27.96
+    },
+    {
+     "p": "portão,",
+     "ini": 27.96,
+     "fim": 28.32
+    },
+    {
+     "p": "uma",
+     "ini": 28.54,
+     "fim": 28.68
+    },
+    {
+     "p": "voz",
+     "ini": 28.68,
+     "fim": 28.92
+    },
+    {
+     "p": "sopra",
+     "ini": 28.92,
+     "fim": 29.34
+    },
+    {
+     "p": "no",
+     "ini": 29.34,
+     "fim": 29.46
+    },
+    {
+     "p": "seu",
+     "ini": 29.46,
+     "fim": 29.6
+    },
+    {
+     "p": "ouvido.",
+     "ini": 29.6,
+     "fim": 29.98
+    }
+   ]
+  },
+  {
+   "texto": "\"Caio...\"",
+   "ini": 30.17,
+   "fim": 30.58,
+   "palavras": [
+    {
+     "p": "\"Caio...\"",
+     "ini": 30.17,
+     "fim": 30.58
+    }
+   ]
+  },
+  {
+   "texto": "\"Nico...\"",
+   "ini": 30.89,
+   "fim": 31.29,
+   "palavras": [
+    {
+     "p": "\"Nico...\"",
+     "ini": 30.89,
+     "fim": 31.29
+    }
+   ]
+  },
+  {
+   "texto": "Ele sabe o nome de todo mundo.",
+   "ini": 31.71,
+   "fim": 33.06,
+   "palavras": [
+    {
+     "p": "Ele",
+     "ini": 31.71,
+     "fim": 31.82
+    },
+    {
+     "p": "sabe",
+     "ini": 31.82,
+     "fim": 32.08
+    },
+    {
+     "p": "o",
+     "ini": 32.08,
+     "fim": 32.18
+    },
+    {
+     "p": "nome",
+     "ini": 32.18,
+     "fim": 32.34
+    },
+    {
+     "p": "de",
+     "ini": 32.34,
+     "fim": 32.46
+    },
+    {
+     "p": "todo",
+     "ini": 32.6,
+     "fim": 32.7
+    },
+    {
+     "p": "mundo.",
+     "ini": 32.7,
+     "fim": 33.06
+    }
+   ]
+  },
+  {
+   "texto": "A bola cai na rua, e volta sozinha.",
+   "ini": 33.29,
+   "fim": 35.18,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 33.29,
+     "fim": 33.36
+    },
+    {
+     "p": "bola",
+     "ini": 33.36,
+     "fim": 33.52
+    },
+    {
+     "p": "cai",
+     "ini": 33.52,
+     "fim": 33.72
+    },
+    {
+     "p": "na",
+     "ini": 33.72,
+     "fim": 33.82
+    },
+    {
+     "p": "rua,",
+     "ini": 33.82,
+     "fim": 34.06
+    },
+    {
+     "p": "e",
+     "ini": 34.06,
+     "fim": 34.38
+    },
+    {
+     "p": "volta",
+     "ini": 34.38,
+     "fim": 34.58
+    },
+    {
+     "p": "sozinha.",
+     "ini": 34.59,
+     "fim": 35.18
+    }
+   ]
+  },
+  {
+   "texto": "Você esquece o casaco, e ele aparece na sua cadeira.",
+   "ini": 35.37,
+   "fim": 37.86,
+   "palavras": [
+    {
+     "p": "Você",
+     "ini": 35.37,
+     "fim": 35.54
+    },
+    {
+     "p": "esquece",
+     "ini": 35.54,
+     "fim": 35.9
+    },
+    {
+     "p": "o",
+     "ini": 35.9,
+     "fim": 36.0
+    },
+    {
+     "p": "casaco,",
+     "ini": 36.0,
+     "fim": 36.38
+    },
+    {
+     "p": "e",
+     "ini": 36.38,
+     "fim": 36.66
+    },
+    {
+     "p": "ele",
+     "ini": 36.66,
+     "fim": 36.76
+    },
+    {
+     "p": "aparece",
+     "ini": 36.76,
+     "fim": 37.06
+    },
+    {
+     "p": "na",
+     "ini": 37.06,
+     "fim": 37.22
+    },
+    {
+     "p": "sua",
+     "ini": 37.22,
+     "fim": 37.42
+    },
+    {
+     "p": "cadeira.",
+     "ini": 37.42,
+     "fim": 37.86
+    }
+   ]
+  },
+  {
+   "texto": "Dobrado.",
+   "ini": 38.01,
+   "fim": 38.52,
+   "palavras": [
+    {
+     "p": "Dobrado.",
+     "ini": 38.01,
+     "fim": 38.52
+    }
+   ]
+  },
+  {
+   "texto": "O Nico passa correndo, com um alho no pescoço.",
+   "ini": 38.84,
+   "fim": 41.06,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 38.84,
+     "fim": 38.93
+    },
+    {
+     "p": "Nico",
+     "ini": 38.93,
+     "fim": 39.11
+    },
+    {
+     "p": "passa",
+     "ini": 39.11,
+     "fim": 39.35
+    },
+    {
+     "p": "correndo,",
+     "ini": 39.35,
+     "fim": 39.79
+    },
+    {
+     "p": "com",
+     "ini": 40.0,
+     "fim": 40.08
+    },
+    {
+     "p": "um",
+     "ini": 40.08,
+     "fim": 40.24
+    },
+    {
+     "p": "alho",
+     "ini": 40.24,
+     "fim": 40.44
+    },
+    {
+     "p": "no",
+     "ini": 40.44,
+     "fim": 40.54
+    },
+    {
+     "p": "pescoço.",
+     "ini": 40.54,
+     "fim": 41.06
+    }
+   ]
+  },
+  {
+   "texto": "E todo dia, meio-dia, liga uma velhinha: \"O Bené já almoçou?\"",
+   "ini": 41.26,
+   "fim": 44.48,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 41.26,
+     "fim": 41.34
+    },
+    {
+     "p": "todo",
+     "ini": 41.42,
+     "fim": 41.52
+    },
+    {
+     "p": "dia,",
+     "ini": 41.52,
+     "fim": 41.9
+    },
+    {
+     "p": "meio-dia,",
+     "ini": 42.1,
+     "fim": 42.58
+    },
+    {
+     "p": "liga",
+     "ini": 42.87,
+     "fim": 42.99
+    },
+    {
+     "p": "uma",
+     "ini": 42.99,
+     "fim": 43.11
+    },
+    {
+     "p": "velhinha:",
+     "ini": 43.11,
+     "fim": 43.51
+    },
+    {
+     "p": "\"O",
+     "ini": 43.66,
+     "fim": 43.72
+    },
+    {
+     "p": "Bené",
+     "ini": 43.72,
+     "fim": 43.98
+    },
+    {
+     "p": "já",
+     "ini": 43.98,
+     "fim": 44.1
+    },
+    {
+     "p": "almoçou?\"",
+     "ini": 44.1,
+     "fim": 44.48
+    }
+   ]
+  },
+  {
+   "texto": "Não tem nenhum Bené na escola.",
+   "ini": 44.71,
+   "fim": 45.87,
+   "palavras": [
+    {
+     "p": "Não",
+     "ini": 44.71,
+     "fim": 44.79
+    },
+    {
+     "p": "tem",
+     "ini": 44.79,
+     "fim": 44.93
+    },
+    {
+     "p": "nenhum",
+     "ini": 44.93,
+     "fim": 45.25
+    },
+    {
+     "p": "Bené",
+     "ini": 45.25,
+     "fim": 45.55
+    },
+    {
+     "p": "na",
+     "ini": 45.55,
+     "fim": 45.63
+    },
+    {
+     "p": "escola.",
+     "ini": 45.63,
+     "fim": 45.87
+    }
+   ]
+  },
+  {
+   "texto": "\"É engano, senhora\", fala a secretária.",
+   "ini": 46.19,
+   "fim": 47.83,
+   "palavras": [
+    {
+     "p": "\"É",
+     "ini": 46.19,
+     "fim": 46.28
+    },
+    {
+     "p": "engano,",
+     "ini": 46.28,
+     "fim": 46.56
+    },
+    {
+     "p": "senhora\",",
+     "ini": 46.66,
+     "fim": 46.98
+    },
+    {
+     "p": "fala",
+     "ini": 47.18,
+     "fim": 47.31
+    },
+    {
+     "p": "a",
+     "ini": 47.31,
+     "fim": 47.31
+    },
+    {
+     "p": "secretária.",
+     "ini": 47.31,
+     "fim": 47.83
+    }
+   ]
+  },
+  {
+   "texto": "Até que ela cansou.",
+   "ini": 48.03,
+   "fim": 48.87,
+   "palavras": [
+    {
+     "p": "Até",
+     "ini": 48.03,
+     "fim": 48.19
+    },
+    {
+     "p": "que",
+     "ini": 48.19,
+     "fim": 48.33
+    },
+    {
+     "p": "ela",
+     "ini": 48.33,
+     "fim": 48.43
+    },
+    {
+     "p": "cansou.",
+     "ini": 48.43,
+     "fim": 48.87
+    }
+   ]
+  },
+  {
+   "texto": "E bloqueou o número.",
+   "ini": 49.01,
+   "fim": 49.85,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 49.01,
+     "fim": 49.07
+    },
+    {
+     "p": "bloqueou",
+     "ini": 49.07,
+     "fim": 49.53
+    },
+    {
+     "p": "o",
+     "ini": 49.53,
+     "fim": 49.61
+    },
+    {
+     "p": "número.",
+     "ini": 49.61,
+     "fim": 49.85
+    }
+   ]
+  },
+  {
+   "texto": "No outro dia, passei pelo portão.",
+   "ini": 50.25,
+   "fim": 51.78,
+   "palavras": [
+    {
+     "p": "No",
+     "ini": 50.25,
+     "fim": 50.34
+    },
+    {
+     "p": "outro",
+     "ini": 50.34,
+     "fim": 50.52
+    },
+    {
+     "p": "dia,",
+     "ini": 50.52,
+     "fim": 50.82
+    },
+    {
+     "p": "passei",
+     "ini": 51.01,
+     "fim": 51.3
+    },
+    {
+     "p": "pelo",
+     "ini": 51.31,
+     "fim": 51.4
+    },
+    {
+     "p": "portão.",
+     "ini": 51.4,
+     "fim": 51.78
+    }
+   ]
+  },
+  {
+   "texto": "Nenhuma voz.",
+   "ini": 51.78,
+   "fim": 53.25,
+   "palavras": [
+    {
+     "p": "Nenhuma",
+     "ini": 51.78,
+     "fim": 52.42
+    },
+    {
+     "p": "voz.",
+     "ini": 52.42,
+     "fim": 53.25
+    }
+   ]
+  },
+  {
+   "texto": "O fantasma foi embora!",
+   "ini": 53.54,
+   "fim": 54.54,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 53.54,
+     "fim": 53.6
+    },
+    {
+     "p": "fantasma",
+     "ini": 53.6,
+     "fim": 53.98
+    },
+    {
+     "p": "foi",
+     "ini": 53.98,
+     "fim": 54.18
+    },
+    {
+     "p": "embora!",
+     "ini": 54.18,
+     "fim": 54.54
+    }
+   ]
+  },
+  {
+   "texto": "A gente até fez festa.",
+   "ini": 54.79,
+   "fim": 55.78,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 54.79,
+     "fim": 54.88
+    },
+    {
+     "p": "gente",
+     "ini": 54.88,
+     "fim": 55.0
+    },
+    {
+     "p": "até",
+     "ini": 55.0,
+     "fim": 55.22
+    },
+    {
+     "p": "fez",
+     "ini": 55.22,
+     "fim": 55.44
+    },
+    {
+     "p": "festa.",
+     "ini": 55.44,
+     "fim": 55.78
+    }
+   ]
+  },
+  {
+   "texto": "No recreio, o Nico chutou a bola.",
+   "ini": 56.23,
+   "fim": 57.78,
+   "palavras": [
+    {
+     "p": "No",
+     "ini": 56.23,
+     "fim": 56.3
+    },
+    {
+     "p": "recreio,",
+     "ini": 56.3,
+     "fim": 56.74
+    },
+    {
+     "p": "o",
+     "ini": 56.87,
+     "fim": 56.96
+    },
+    {
+     "p": "Nico",
+     "ini": 56.96,
+     "fim": 57.12
+    },
+    {
+     "p": "chutou",
+     "ini": 57.12,
+     "fim": 57.44
+    },
+    {
+     "p": "a",
+     "ini": 57.44,
+     "fim": 57.56
+    },
+    {
+     "p": "bola.",
+     "ini": 57.56,
+     "fim": 57.78
+    }
+   ]
+  },
+  {
+   "texto": "Só que sem pé.",
+   "ini": 57.95,
+   "fim": 58.6,
+   "palavras": [
+    {
+     "p": "Só",
+     "ini": 57.95,
+     "fim": 58.06
+    },
+    {
+     "p": "que",
+     "ini": 58.06,
+     "fim": 58.16
+    },
+    {
+     "p": "sem",
+     "ini": 58.16,
+     "fim": 58.32
+    },
+    {
+     "p": "pé.",
+     "ini": 58.32,
+     "fim": 58.6
+    }
+   ]
+  },
+  {
+   "texto": "A Júlia era um par de óculos.",
+   "ini": 58.96,
+   "fim": 60.19,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 58.96,
+     "fim": 59.05
+    },
+    {
+     "p": "Júlia",
+     "ini": 59.05,
+     "fim": 59.33
+    },
+    {
+     "p": "era",
+     "ini": 59.33,
+     "fim": 59.51
+    },
+    {
+     "p": "um",
+     "ini": 59.51,
+     "fim": 59.61
+    },
+    {
+     "p": "par",
+     "ini": 59.66,
+     "fim": 59.75
+    },
+    {
+     "p": "de",
+     "ini": 59.75,
+     "fim": 59.89
+    },
+    {
+     "p": "óculos.",
+     "ini": 59.89,
+     "fim": 60.19
+    }
+   ]
+  },
+  {
+   "texto": "Os gêmeos eram um só.",
+   "ini": 60.66,
+   "fim": 61.72,
+   "palavras": [
+    {
+     "p": "Os",
+     "ini": 60.66,
+     "fim": 60.82
+    },
+    {
+     "p": "gêmeos",
+     "ini": 60.82,
+     "fim": 61.12
+    },
+    {
+     "p": "eram",
+     "ini": 61.12,
+     "fim": 61.34
+    },
+    {
+     "p": "um",
+     "ini": 61.34,
+     "fim": 61.5
+    },
+    {
+     "p": "só.",
+     "ini": 61.5,
+     "fim": 61.72
+    }
+   ]
+  },
+  {
+   "texto": "E pela metade.",
+   "ini": 61.94,
+   "fim": 62.7,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 61.94,
+     "fim": 62.06
+    },
+    {
+     "p": "pela",
+     "ini": 62.12,
+     "fim": 62.24
+    },
+    {
+     "p": "metade.",
+     "ini": 62.24,
+     "fim": 62.7
+    }
+   ]
+  },
+  {
+   "texto": "Olhei pra minha mão.",
+   "ini": 63.05,
+   "fim": 63.76,
+   "palavras": [
+    {
+     "p": "Olhei",
+     "ini": 63.05,
+     "fim": 63.24
+    },
+    {
+     "p": "pra",
+     "ini": 63.24,
+     "fim": 63.38
+    },
+    {
+     "p": "minha",
+     "ini": 63.38,
+     "fim": 63.52
+    },
+    {
+     "p": "mão.",
+     "ini": 63.52,
+     "fim": 63.76
+    }
+   ]
+  },
+  {
+   "texto": "E vi o chão.",
+   "ini": 63.76,
+   "fim": 64.51,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 63.76,
+     "fim": 64.03
+    },
+    {
+     "p": "vi",
+     "ini": 64.03,
+     "fim": 64.15
+    },
+    {
+     "p": "o",
+     "ini": 64.15,
+     "fim": 64.25
+    },
+    {
+     "p": "chão.",
+     "ini": 64.25,
+     "fim": 64.51
+    }
+   ]
+  },
+  {
+   "texto": "Quatrocentas crianças, sumindo.",
+   "ini": 65.28,
+   "fim": 66.86,
+   "palavras": [
+    {
+     "p": "Quatrocentas",
+     "ini": 65.28,
+     "fim": 65.72
+    },
+    {
+     "p": "crianças,",
+     "ini": 65.72,
+     "fim": 66.0
+    },
+    {
+     "p": "sumindo.",
+     "ini": 66.41,
+     "fim": 66.86
+    }
+   ]
+  },
+  {
+   "texto": "Tentei gritar \"Nico!",
+   "ini": 67.33,
+   "fim": 68.26,
+   "palavras": [
+    {
+     "p": "Tentei",
+     "ini": 67.33,
+     "fim": 67.54
+    },
+    {
+     "p": "gritar",
+     "ini": 67.54,
+     "fim": 67.8
+    },
+    {
+     "p": "\"Nico!",
+     "ini": 68.04,
+     "fim": 68.26
+    }
+   ]
+  },
+  {
+   "texto": "Não saiu nada.",
+   "ini": 68.57,
+   "fim": 69.19,
+   "palavras": [
+    {
+     "p": "Não",
+     "ini": 68.57,
+     "fim": 68.63
+    },
+    {
+     "p": "saiu",
+     "ini": 68.63,
+     "fim": 68.89
+    },
+    {
+     "p": "nada.",
+     "ini": 68.89,
+     "fim": 69.19
+    }
+   ]
+  },
+  {
+   "texto": "A voz some junto.",
+   "ini": 69.72,
+   "fim": 70.52,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 69.72,
+     "fim": 69.78
+    },
+    {
+     "p": "voz",
+     "ini": 69.78,
+     "fim": 69.96
+    },
+    {
+     "p": "some",
+     "ini": 69.96,
+     "fim": 70.16
+    },
+    {
+     "p": "junto.",
+     "ini": 70.16,
+     "fim": 70.52
+    }
+   ]
+  },
+  {
+   "texto": "O fantasma não assustava a gente.",
+   "ini": 71.14,
+   "fim": 72.72,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 71.14,
+     "fim": 71.21
+    },
+    {
+     "p": "fantasma",
+     "ini": 71.21,
+     "fim": 71.55
+    },
+    {
+     "p": "não",
+     "ini": 71.55,
+     "fim": 71.71
+    },
+    {
+     "p": "assustava",
+     "ini": 71.71,
+     "fim": 72.09
+    },
+    {
+     "p": "a",
+     "ini": 72.09,
+     "fim": 72.25
+    },
+    {
+     "p": "gente.",
+     "ini": 72.25,
+     "fim": 72.72
+    }
+   ]
+  },
+  {
+   "texto": "Ele fazia a chamada.",
+   "ini": 72.97,
+   "fim": 74.72,
+   "palavras": [
+    {
+     "p": "Ele",
+     "ini": 72.97,
+     "fim": 73.06
+    },
+    {
+     "p": "fazia",
+     "ini": 73.06,
+     "fim": 73.36
+    },
+    {
+     "p": "a",
+     "ini": 73.36,
+     "fim": 73.46
+    },
+    {
+     "p": "chamada.",
+     "ini": 73.46,
+     "fim": 74.72
+    }
+   ]
+  },
+  {
+   "texto": "Todo dia.",
+   "ini": 74.72,
+   "fim": 75.45,
+   "palavras": [
+    {
+     "p": "Todo",
+     "ini": 74.72,
+     "fim": 75.01
+    },
+    {
+     "p": "dia.",
+     "ini": 75.01,
+     "fim": 75.45
+    }
+   ]
+  },
+  {
+   "texto": "Um por um.",
+   "ini": 75.63,
+   "fim": 76.2,
+   "palavras": [
+    {
+     "p": "Um",
+     "ini": 75.63,
+     "fim": 75.76
+    },
+    {
+     "p": "por",
+     "ini": 75.76,
+     "fim": 76.0
+    },
+    {
+     "p": "um.",
+     "ini": 76.0,
+     "fim": 76.2
+    }
+   ]
+  },
+  {
+   "texto": "Pra ninguém sumir.",
+   "ini": 76.34,
+   "fim": 77.14,
+   "palavras": [
+    {
+     "p": "Pra",
+     "ini": 76.34,
+     "fim": 76.42
+    },
+    {
+     "p": "ninguém",
+     "ini": 76.42,
+     "fim": 76.68
+    },
+    {
+     "p": "sumir.",
+     "ini": 76.68,
+     "fim": 77.14
+    }
+   ]
+  },
+  {
+   "texto": "Corri até o portão.",
+   "ini": 77.55,
+   "fim": 78.25,
+   "palavras": [
+    {
+     "p": "Corri",
+     "ini": 77.55,
+     "fim": 77.73
+    },
+    {
+     "p": "até",
+     "ini": 77.73,
+     "fim": 77.87
+    },
+    {
+     "p": "o",
+     "ini": 77.87,
+     "fim": 77.99
+    },
+    {
+     "p": "portão.",
+     "ini": 77.99,
+     "fim": 78.25
+    }
+   ]
+  },
+  {
+   "texto": "Tinha um banquinho, uma vassoura e um molho de chaves.",
+   "ini": 78.45,
+   "fim": 80.8,
+   "palavras": [
+    {
+     "p": "Tinha",
+     "ini": 78.45,
+     "fim": 78.58
+    },
+    {
+     "p": "um",
+     "ini": 78.58,
+     "fim": 78.68
+    },
+    {
+     "p": "banquinho,",
+     "ini": 78.68,
+     "fim": 79.04
+    },
+    {
+     "p": "uma",
+     "ini": 79.3,
+     "fim": 79.38
+    },
+    {
+     "p": "vassoura",
+     "ini": 79.38,
+     "fim": 79.92
+    },
+    {
+     "p": "e",
+     "ini": 80.0,
+     "fim": 80.06
+    },
+    {
+     "p": "um",
+     "ini": 80.06,
+     "fim": 80.16
+    },
+    {
+     "p": "molho",
+     "ini": 80.16,
+     "fim": 80.38
+    },
+    {
+     "p": "de",
+     "ini": 80.38,
+     "fim": 80.48
+    },
+    {
+     "p": "chaves.",
+     "ini": 80.48,
+     "fim": 80.8
+    }
+   ]
+  },
+  {
+   "texto": "E eu lembrei.",
+   "ini": 80.8,
+   "fim": 81.63,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 80.8,
+     "fim": 81.13
+    },
+    {
+     "p": "eu",
+     "ini": 81.13,
+     "fim": 81.19
+    },
+    {
+     "p": "lembrei.",
+     "ini": 81.19,
+     "fim": 81.63
+    }
+   ]
+  },
+  {
+   "texto": "Tinha um homem ali.",
+   "ini": 81.92,
+   "fim": 82.63,
+   "palavras": [
+    {
+     "p": "Tinha",
+     "ini": 81.92,
+     "fim": 82.05
+    },
+    {
+     "p": "um",
+     "ini": 82.05,
+     "fim": 82.19
+    },
+    {
+     "p": "homem",
+     "ini": 82.19,
+     "fim": 82.39
+    },
+    {
+     "p": "ali.",
+     "ini": 82.39,
+     "fim": 82.63
+    }
+   ]
+  },
+  {
+   "texto": "O porteiro.",
+   "ini": 82.82,
+   "fim": 83.32,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 82.82,
+     "fim": 82.92
+    },
+    {
+     "p": "porteiro.",
+     "ini": 82.93,
+     "fim": 83.32
+    }
+   ]
+  },
+  {
+   "texto": "No meu primeiro dia, ele amarrou o meu tênis.",
+   "ini": 83.74,
+   "fim": 85.73,
+   "palavras": [
+    {
+     "p": "No",
+     "ini": 83.74,
+     "fim": 83.81
+    },
+    {
+     "p": "meu",
+     "ini": 83.81,
+     "fim": 83.89
+    },
+    {
+     "p": "primeiro",
+     "ini": 83.89,
+     "fim": 84.17
+    },
+    {
+     "p": "dia,",
+     "ini": 84.17,
+     "fim": 84.49
+    },
+    {
+     "p": "ele",
+     "ini": 84.69,
+     "fim": 84.81
+    },
+    {
+     "p": "amarrou",
+     "ini": 84.81,
+     "fim": 85.15
+    },
+    {
+     "p": "o",
+     "ini": 85.15,
+     "fim": 85.27
+    },
+    {
+     "p": "meu",
+     "ini": 85.27,
+     "fim": 85.31
+    },
+    {
+     "p": "tênis.",
+     "ini": 85.31,
+     "fim": 85.73
+    }
+   ]
+  },
+  {
+   "texto": "Todo mundo chamava ele de \"tio\".",
+   "ini": 86.09,
+   "fim": 87.38,
+   "palavras": [
+    {
+     "p": "Todo",
+     "ini": 86.09,
+     "fim": 86.18
+    },
+    {
+     "p": "mundo",
+     "ini": 86.18,
+     "fim": 86.46
+    },
+    {
+     "p": "chamava",
+     "ini": 86.46,
+     "fim": 86.82
+    },
+    {
+     "p": "ele",
+     "ini": 86.82,
+     "fim": 86.98
+    },
+    {
+     "p": "de",
+     "ini": 86.98,
+     "fim": 87.18
+    },
+    {
+     "p": "\"tio\".",
+     "ini": 87.2,
+     "fim": 87.38
+    }
+   ]
+  },
+  {
+   "texto": "Tio não é nome.",
+   "ini": 87.68,
+   "fim": 88.35,
+   "palavras": [
+    {
+     "p": "Tio",
+     "ini": 87.68,
+     "fim": 87.81
+    },
+    {
+     "p": "não",
+     "ini": 87.81,
+     "fim": 87.95
+    },
+    {
+     "p": "é",
+     "ini": 87.95,
+     "fim": 88.07
+    },
+    {
+     "p": "nome.",
+     "ini": 88.07,
+     "fim": 88.35
+    }
+   ]
+  },
+  {
+   "texto": "Ele foi sumindo na nossa frente.",
+   "ini": 88.85,
+   "fim": 90.08,
+   "palavras": [
+    {
+     "p": "Ele",
+     "ini": 88.85,
+     "fim": 88.94
+    },
+    {
+     "p": "foi",
+     "ini": 88.94,
+     "fim": 89.06
+    },
+    {
+     "p": "sumindo",
+     "ini": 89.06,
+     "fim": 89.44
+    },
+    {
+     "p": "na",
+     "ini": 89.44,
+     "fim": 89.6
+    },
+    {
+     "p": "nossa",
+     "ini": 89.6,
+     "fim": 89.76
+    },
+    {
+     "p": "frente.",
+     "ini": 89.76,
+     "fim": 90.08
+    }
+   ]
+  },
+  {
+   "texto": "E a gente dando bom dia.",
+   "ini": 90.08,
+   "fim": 91.25,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 90.08,
+     "fim": 90.37
+    },
+    {
+     "p": "a",
+     "ini": 90.37,
+     "fim": 90.43
+    },
+    {
+     "p": "gente",
+     "ini": 90.43,
+     "fim": 90.57
+    },
+    {
+     "p": "dando",
+     "ini": 90.57,
+     "fim": 90.77
+    },
+    {
+     "p": "bom",
+     "ini": 90.77,
+     "fim": 90.95
+    },
+    {
+     "p": "dia.",
+     "ini": 90.95,
+     "fim": 91.25
+    }
+   ]
+  },
+  {
+   "texto": "Escrevi num papel: \"Qual é o nome do porteiro?\"",
+   "ini": 91.88,
+   "fim": 93.76,
+   "palavras": [
+    {
+     "p": "Escrevi",
+     "ini": 91.88,
+     "fim": 92.07
+    },
+    {
+     "p": "num",
+     "ini": 92.07,
+     "fim": 92.33
+    },
+    {
+     "p": "papel:",
+     "ini": 92.33,
+     "fim": 92.53
+    },
+    {
+     "p": "\"Qual",
+     "ini": 92.77,
+     "fim": 92.84
+    },
+    {
+     "p": "é",
+     "ini": 92.84,
+     "fim": 92.98
+    },
+    {
+     "p": "o",
+     "ini": 92.98,
+     "fim": 93.04
+    },
+    {
+     "p": "nome",
+     "ini": 93.04,
+     "fim": 93.22
+    },
+    {
+     "p": "do",
+     "ini": 93.22,
+     "fim": 93.34
+    },
+    {
+     "p": "porteiro?\"",
+     "ini": 93.34,
+     "fim": 93.76
+    }
+   ]
+  },
+  {
+   "texto": "A professora não sabia.",
+   "ini": 93.92,
+   "fim": 94.81,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 93.92,
+     "fim": 93.97
+    },
+    {
+     "p": "professora",
+     "ini": 94.01,
+     "fim": 94.35
+    },
+    {
+     "p": "não",
+     "ini": 94.35,
+     "fim": 94.49
+    },
+    {
+     "p": "sabia.",
+     "ini": 94.49,
+     "fim": 94.81
+    }
+   ]
+  },
+  {
+   "texto": "A diretora não sabia.",
+   "ini": 95.04,
+   "fim": 95.97,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 95.04,
+     "fim": 95.09
+    },
+    {
+     "p": "diretora",
+     "ini": 95.09,
+     "fim": 95.41
+    },
+    {
+     "p": "não",
+     "ini": 95.41,
+     "fim": 95.59
+    },
+    {
+     "p": "sabia.",
+     "ini": 95.59,
+     "fim": 95.97
+    }
+   ]
+  },
+  {
+   "texto": "Eu já não tinha perna.",
+   "ini": 96.28,
+   "fim": 97.15,
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 96.28,
+     "fim": 96.35
+    },
+    {
+     "p": "já",
+     "ini": 96.35,
+     "fim": 96.43
+    },
+    {
+     "p": "não",
+     "ini": 96.43,
+     "fim": 96.53
+    },
+    {
+     "p": "tinha",
+     "ini": 96.53,
+     "fim": 96.71
+    },
+    {
+     "p": "perna.",
+     "ini": 96.71,
+     "fim": 97.15
+    }
+   ]
+  },
+  {
+   "texto": "Meio-dia.",
+   "ini": 97.53,
+   "fim": 97.99,
+   "palavras": [
+    {
+     "p": "Meio-dia.",
+     "ini": 97.53,
+     "fim": 97.99
+    }
+   ]
+  },
+  {
+   "texto": "E o telefone não tocou.",
+   "ini": 98.19,
+   "fim": 99.2,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 98.19,
+     "fim": 98.22
+    },
+    {
+     "p": "o",
+     "ini": 98.22,
+     "fim": 98.3
+    },
+    {
+     "p": "telefone",
+     "ini": 98.3,
+     "fim": 98.64
+    },
+    {
+     "p": "não",
+     "ini": 98.64,
+     "fim": 98.86
+    },
+    {
+     "p": "tocou.",
+     "ini": 98.86,
+     "fim": 99.2
+    }
+   ]
+  },
+  {
+   "texto": "Quem liga todo dia pra saber se você almoçou?",
+   "ini": 100.0,
+   "fim": 101.88,
+   "palavras": [
+    {
+     "p": "Quem",
+     "ini": 100.0,
+     "fim": 100.08
+    },
+    {
+     "p": "liga",
+     "ini": 100.08,
+     "fim": 100.3
+    },
+    {
+     "p": "todo",
+     "ini": 100.3,
+     "fim": 100.52
+    },
+    {
+     "p": "dia",
+     "ini": 100.52,
+     "fim": 100.84
+    },
+    {
+     "p": "pra",
+     "ini": 100.84,
+     "fim": 100.96
+    },
+    {
+     "p": "saber",
+     "ini": 100.96,
+     "fim": 101.2
+    },
+    {
+     "p": "se",
+     "ini": 101.2,
+     "fim": 101.3
+    },
+    {
+     "p": "você",
+     "ini": 101.3,
+     "fim": 101.52
+    },
+    {
+     "p": "almoçou?",
+     "ini": 101.52,
+     "fim": 101.88
+    }
+   ]
+  },
+  {
+   "texto": "Mãe.",
+   "ini": 102.37,
+   "fim": 102.72,
+   "palavras": [
+    {
+     "p": "Mãe.",
+     "ini": 102.37,
+     "fim": 102.72
+    }
+   ]
+  },
+  {
+   "texto": "Não era engano.",
+   "ini": 103.2,
+   "fim": 103.74,
+   "palavras": [
+    {
+     "p": "Não",
+     "ini": 103.2,
+     "fim": 103.3
+    },
+    {
+     "p": "era",
+     "ini": 103.3,
+     "fim": 103.48
+    },
+    {
+     "p": "engano.",
+     "ini": 103.48,
+     "fim": 103.74
+    }
+   ]
+  },
+  {
+   "texto": "Corri pra secretaria e desbloqueei o número.",
+   "ini": 104.1,
+   "fim": 105.94,
+   "palavras": [
+    {
+     "p": "Corri",
+     "ini": 104.1,
+     "fim": 104.28
+    },
+    {
+     "p": "pra",
+     "ini": 104.28,
+     "fim": 104.42
+    },
+    {
+     "p": "secretaria",
+     "ini": 104.42,
+     "fim": 104.9
+    },
+    {
+     "p": "e",
+     "ini": 104.9,
+     "fim": 105.14
+    },
+    {
+     "p": "desbloqueei",
+     "ini": 105.14,
+     "fim": 105.64
+    },
+    {
+     "p": "o",
+     "ini": 105.64,
+     "fim": 105.74
+    },
+    {
+     "p": "número.",
+     "ini": 105.74,
+     "fim": 105.94
+    }
+   ]
+  },
+  {
+   "texto": "Tocou na mesma hora.",
+   "ini": 106.16,
+   "fim": 107.44,
+   "palavras": [
+    {
+     "p": "Tocou",
+     "ini": 106.16,
+     "fim": 106.42
+    },
+    {
+     "p": "na",
+     "ini": 106.42,
+     "fim": 106.54
+    },
+    {
+     "p": "mesma",
+     "ini": 106.54,
+     "fim": 106.84
+    },
+    {
+     "p": "hora.",
+     "ini": 106.84,
+     "fim": 107.44
+    }
+   ]
+  },
+  {
+   "texto": "Encostei o telefone no microfone.",
+   "ini": 107.62,
+   "fim": 108.98,
+   "palavras": [
+    {
+     "p": "Encostei",
+     "ini": 107.62,
+     "fim": 107.98
+    },
+    {
+     "p": "o",
+     "ini": 107.98,
+     "fim": 108.04
+    },
+    {
+     "p": "telefone",
+     "ini": 108.06,
+     "fim": 108.4
+    },
+    {
+     "p": "no",
+     "ini": 108.4,
+     "fim": 108.5
+    },
+    {
+     "p": "microfone.",
+     "ini": 108.5,
+     "fim": 108.98
+    }
+   ]
+  },
+  {
+   "texto": "A escola inteira ouviu:",
+   "ini": 108.98,
+   "fim": 110.33,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 108.98,
+     "fim": 109.23
+    },
+    {
+     "p": "escola",
+     "ini": 109.23,
+     "fim": 109.47
+    },
+    {
+     "p": "inteira",
+     "ini": 109.47,
+     "fim": 109.95
+    },
+    {
+     "p": "ouviu:",
+     "ini": 109.95,
+     "fim": 110.33
+    }
+   ]
+  },
+  {
+   "texto": "\"O Bené já almoçou?\"",
+   "ini": 110.54,
+   "fim": 111.35,
+   "palavras": [
+    {
+     "p": "\"O",
+     "ini": 110.54,
+     "fim": 110.61
+    },
+    {
+     "p": "Bené",
+     "ini": 110.61,
+     "fim": 110.87
+    },
+    {
+     "p": "já",
+     "ini": 110.87,
+     "fim": 110.97
+    },
+    {
+     "p": "almoçou?\"",
+     "ini": 110.97,
+     "fim": 111.35
+    }
+   ]
+  },
+  {
+   "texto": "No portão, apareceu um sapato.",
+   "ini": 111.91,
+   "fim": 113.49,
+   "palavras": [
+    {
+     "p": "No",
+     "ini": 111.91,
+     "fim": 112.0
+    },
+    {
+     "p": "portão,",
+     "ini": 112.0,
+     "fim": 112.34
+    },
+    {
+     "p": "apareceu",
+     "ini": 112.34,
+     "fim": 112.96
+    },
+    {
+     "p": "um",
+     "ini": 112.96,
+     "fim": 113.06
+    },
+    {
+     "p": "sapato.",
+     "ini": 113.06,
+     "fim": 113.49
+    }
+   ]
+  },
+  {
+   "texto": "Só um.",
+   "ini": 113.57,
+   "fim": 113.94,
+   "palavras": [
+    {
+     "p": "Só",
+     "ini": 113.57,
+     "fim": 113.76
+    },
+    {
+     "p": "um.",
+     "ini": 113.76,
+     "fim": 113.94
+    }
+   ]
+  },
+  {
+   "texto": "Não bastava.",
+   "ini": 114.19,
+   "fim": 115.06,
+   "palavras": [
+    {
+     "p": "Não",
+     "ini": 114.19,
+     "fim": 114.3
+    },
+    {
+     "p": "bastava.",
+     "ini": 114.3,
+     "fim": 115.06
+    }
+   ]
+  },
+  {
+   "texto": "Ela esperou.",
+   "ini": 115.26,
+   "fim": 115.77,
+   "palavras": [
+    {
+     "p": "Ela",
+     "ini": 115.26,
+     "fim": 115.37
+    },
+    {
+     "p": "esperou.",
+     "ini": 115.37,
+     "fim": 115.77
+    }
+   ]
+  },
+  {
+   "texto": "Eu não tinha mais voz.",
+   "ini": 116.27,
+   "fim": 117.12,
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 116.27,
+     "fim": 116.34
+    },
+    {
+     "p": "não",
+     "ini": 116.34,
+     "fim": 116.42
+    },
+    {
+     "p": "tinha",
+     "ini": 116.42,
+     "fim": 116.72
+    },
+    {
+     "p": "mais",
+     "ini": 116.72,
+     "fim": 116.92
+    },
+    {
+     "p": "voz.",
+     "ini": 116.92,
+     "fim": 117.12
+    }
+   ]
+  },
+  {
+   "texto": "Aí ela ficou brava.",
+   "ini": 117.7,
+   "fim": 118.53,
+   "palavras": [
+    {
+     "p": "Aí",
+     "ini": 117.7,
+     "fim": 117.81
+    },
+    {
+     "p": "ela",
+     "ini": 117.81,
+     "fim": 117.93
+    },
+    {
+     "p": "ficou",
+     "ini": 117.93,
+     "fim": 118.09
+    },
+    {
+     "p": "brava.",
+     "ini": 118.09,
+     "fim": 118.53
+    }
+   ]
+  },
+  {
+   "texto": "\"Benedito Augusto dos Santos!",
+   "ini": 118.92,
+   "fim": 120.22,
+   "palavras": [
+    {
+     "p": "\"Benedito",
+     "ini": 118.92,
+     "fim": 119.36
+    },
+    {
+     "p": "Augusto",
+     "ini": 119.36,
+     "fim": 119.8
+    },
+    {
+     "p": "dos",
+     "ini": 119.8,
+     "fim": 119.94
+    },
+    {
+     "p": "Santos!",
+     "ini": 119.94,
+     "fim": 120.22
+    }
+   ]
+  },
+  {
+   "texto": "Responde a sua mãe!\"",
+   "ini": 120.51,
+   "fim": 121.34,
+   "palavras": [
+    {
+     "p": "Responde",
+     "ini": 120.51,
+     "fim": 120.94
+    },
+    {
+     "p": "a",
+     "ini": 120.94,
+     "fim": 121.04
+    },
+    {
+     "p": "sua",
+     "ini": 121.04,
+     "fim": 121.12
+    },
+    {
+     "p": "mãe!\"",
+     "ini": 121.12,
+     "fim": 121.34
+    }
+   ]
+  },
+  {
+   "texto": "O portão inteiro acendeu.",
+   "ini": 121.83,
+   "fim": 122.93,
+   "palavras": [
+    {
+     "p": "O",
+     "ini": 121.83,
+     "fim": 121.91
+    },
+    {
+     "p": "portão",
+     "ini": 121.94,
+     "fim": 122.19
+    },
+    {
+     "p": "inteiro",
+     "ini": 122.19,
+     "fim": 122.53
+    },
+    {
+     "p": "acendeu.",
+     "ini": 122.53,
+     "fim": 122.93
+    }
+   ]
+  },
+  {
+   "texto": "Sapato.",
+   "ini": 123.36,
+   "fim": 123.89,
+   "palavras": [
+    {
+     "p": "Sapato.",
+     "ini": 123.36,
+     "fim": 123.89
+    }
+   ]
+  },
+  {
+   "texto": "Calça.",
+   "ini": 124.06,
+   "fim": 124.4,
+   "palavras": [
+    {
+     "p": "Calça.",
+     "ini": 124.06,
+     "fim": 124.4
+    }
+   ]
+  },
+  {
+   "texto": "Bigode.",
+   "ini": 124.59,
+   "fim": 124.99,
+   "palavras": [
+    {
+     "p": "Bigode.",
+     "ini": 124.59,
+     "fim": 124.99
+    }
+   ]
+  },
+  {
+   "texto": "Brilhando mais que o sol.",
+   "ini": 125.21,
+   "fim": 126.28,
+   "palavras": [
+    {
+     "p": "Brilhando",
+     "ini": 125.21,
+     "fim": 125.48
+    },
+    {
+     "p": "mais",
+     "ini": 125.48,
+     "fim": 125.86
+    },
+    {
+     "p": "que",
+     "ini": 125.86,
+     "fim": 125.98
+    },
+    {
+     "p": "o",
+     "ini": 125.98,
+     "fim": 126.06
+    },
+    {
+     "p": "sol.",
+     "ini": 126.06,
+     "fim": 126.28
+    }
+   ]
+  },
+  {
+   "texto": "Ele olhou pro pátio vazio.",
+   "ini": 126.75,
+   "fim": 127.84,
+   "palavras": [
+    {
+     "p": "Ele",
+     "ini": 126.75,
+     "fim": 126.86
+    },
+    {
+     "p": "olhou",
+     "ini": 126.86,
+     "fim": 127.02
+    },
+    {
+     "p": "pro",
+     "ini": 127.02,
+     "fim": 127.22
+    },
+    {
+     "p": "pátio",
+     "ini": 127.26,
+     "fim": 127.42
+    },
+    {
+     "p": "vazio.",
+     "ini": 127.42,
+     "fim": 127.84
+    }
+   ]
+  },
+  {
+   "texto": "E respirou fundo.",
+   "ini": 127.84,
+   "fim": 128.76,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 127.84,
+     "fim": 128.08
+    },
+    {
+     "p": "respirou",
+     "ini": 128.08,
+     "fim": 128.44
+    },
+    {
+     "p": "fundo.",
+     "ini": 128.44,
+     "fim": 128.76
+    }
+   ]
+  },
+  {
+   "texto": "\"Caio.\"",
+   "ini": 129.41,
+   "fim": 129.77,
+   "palavras": [
+    {
+     "p": "\"Caio.\"",
+     "ini": 129.41,
+     "fim": 129.77
+    }
+   ]
+  },
+  {
+   "texto": "Eu voltei.",
+   "ini": 130.14,
+   "fim": 130.62,
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 130.14,
+     "fim": 130.2
+    },
+    {
+     "p": "voltei.",
+     "ini": 130.2,
+     "fim": 130.62
+    }
+   ]
+  },
+  {
+   "texto": "\"Nico.",
+   "ini": 131.04,
+   "fim": 131.32,
+   "palavras": [
+    {
+     "p": "\"Nico.",
+     "ini": 131.04,
+     "fim": 131.32
+    }
+   ]
+  },
+  {
+   "texto": "Júlia.",
+   "ini": 131.58,
+   "fim": 131.86,
+   "palavras": [
+    {
+     "p": "Júlia.",
+     "ini": 131.58,
+     "fim": 131.86
+    }
+   ]
+  },
+  {
+   "texto": "Pedro.",
+   "ini": 132.06,
+   "fim": 132.23,
+   "palavras": [
+    {
+     "p": "Pedro.",
+     "ini": 132.06,
+     "fim": 132.23
+    }
+   ]
+  },
+  {
+   "texto": "Paulo.\"",
+   "ini": 132.5,
+   "fim": 132.72,
+   "palavras": [
+    {
+     "p": "Paulo.\"",
+     "ini": 132.5,
+     "fim": 132.72
+    }
+   ]
+  },
+  {
+   "texto": "Quatrocentos nomes.",
+   "ini": 133.04,
+   "fim": 134.12,
+   "palavras": [
+    {
+     "p": "Quatrocentos",
+     "ini": 133.04,
+     "fim": 133.34
+    },
+    {
+     "p": "nomes.",
+     "ini": 133.34,
+     "fim": 134.12
+    }
+   ]
+  },
+  {
+   "texto": "Sem lista.",
+   "ini": 134.3,
+   "fim": 135.11,
+   "palavras": [
+    {
+     "p": "Sem",
+     "ini": 134.3,
+     "fim": 134.44
+    },
+    {
+     "p": "lista.",
+     "ini": 134.44,
+     "fim": 135.11
+    }
+   ]
+  },
+  {
+   "texto": "\"Como você sabe todos?\", eu perguntei.",
+   "ini": 135.12,
+   "fim": 136.95,
+   "palavras": [
+    {
+     "p": "\"Como",
+     "ini": 135.12,
+     "fim": 135.43
+    },
+    {
+     "p": "você",
+     "ini": 135.43,
+     "fim": 135.65
+    },
+    {
+     "p": "sabe",
+     "ini": 135.65,
+     "fim": 135.85
+    },
+    {
+     "p": "todos?\",",
+     "ini": 135.85,
+     "fim": 136.11
+    },
+    {
+     "p": "eu",
+     "ini": 136.43,
+     "fim": 136.47
+    },
+    {
+     "p": "perguntei.",
+     "ini": 136.47,
+     "fim": 136.95
+    }
+   ]
+  },
+  {
+   "texto": "\"Alguém tem que saber\", ele falou.",
+   "ini": 137.03,
+   "fim": 138.31,
+   "palavras": [
+    {
+     "p": "\"Alguém",
+     "ini": 137.03,
+     "fim": 137.32
+    },
+    {
+     "p": "tem",
+     "ini": 137.32,
+     "fim": 137.44
+    },
+    {
+     "p": "que",
+     "ini": 137.44,
+     "fim": 137.52
+    },
+    {
+     "p": "saber\",",
+     "ini": 137.52,
+     "fim": 137.74
+    },
+    {
+     "p": "ele",
+     "ini": 137.99,
+     "fim": 138.09
+    },
+    {
+     "p": "falou.",
+     "ini": 138.09,
+     "fim": 138.31
+    }
+   ]
+  },
+  {
+   "texto": "Ele pegou o telefone.",
+   "ini": 139.06,
+   "fim": 139.86,
+   "palavras": [
+    {
+     "p": "Ele",
+     "ini": 139.06,
+     "fim": 139.16
+    },
+    {
+     "p": "pegou",
+     "ini": 139.16,
+     "fim": 139.4
+    },
+    {
+     "p": "o",
+     "ini": 139.4,
+     "fim": 139.46
+    },
+    {
+     "p": "telefone.",
+     "ini": 139.46,
+     "fim": 139.86
+    }
+   ]
+  },
+  {
+   "texto": "\"Já, mãe.",
+   "ini": 140.22,
+   "fim": 140.52,
+   "palavras": [
+    {
+     "p": "\"Já,",
+     "ini": 140.22,
+     "fim": 140.4
+    },
+    {
+     "p": "mãe.",
+     "ini": 140.46,
+     "fim": 140.52
+    }
+   ]
+  },
+  {
+   "texto": "Já almocei.\"",
+   "ini": 140.8,
+   "fim": 142.2,
+   "palavras": [
+    {
+     "p": "Já",
+     "ini": 140.8,
+     "fim": 140.88
+    },
+    {
+     "p": "almocei.\"",
+     "ini": 140.88,
+     "fim": 142.2
+    }
+   ]
+  },
+  {
+   "texto": "Hoje, no portão, tinha fila.",
+   "ini": 142.41,
+   "fim": 143.92,
+   "palavras": [
+    {
+     "p": "Hoje,",
+     "ini": 142.41,
+     "fim": 142.64
+    },
+    {
+     "p": "no",
+     "ini": 142.78,
+     "fim": 142.86
+    },
+    {
+     "p": "portão,",
+     "ini": 142.86,
+     "fim": 143.2
+    },
+    {
+     "p": "tinha",
+     "ini": 143.36,
+     "fim": 143.48
+    },
+    {
+     "p": "fila.",
+     "ini": 143.58,
+     "fim": 143.92
+    }
+   ]
+  },
+  {
+   "texto": "\"Bom dia, Bené!",
+   "ini": 144.0,
+   "fim": 144.68,
+   "palavras": [
+    {
+     "p": "\"Bom",
+     "ini": 144.0,
+     "fim": 144.14
+    },
+    {
+     "p": "dia,",
+     "ini": 144.14,
+     "fim": 144.36
+    },
+    {
+     "p": "Bené!",
+     "ini": 144.42,
+     "fim": 144.68
+    }
+   ]
+  },
+  {
+   "texto": "Quatrocentas vezes.",
+   "ini": 145.17,
+   "fim": 145.83,
+   "palavras": [
+    {
+     "p": "Quatrocentas",
+     "ini": 145.17,
+     "fim": 145.61
+    },
+    {
+     "p": "vezes.",
+     "ini": 145.61,
+     "fim": 145.83
+    }
+   ]
+  },
+  {
+   "texto": "A professora aprendeu os nomes.",
+   "ini": 146.5,
+   "fim": 147.7,
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 146.5,
+     "fim": 146.54
+    },
+    {
+     "p": "professora",
+     "ini": 146.54,
+     "fim": 146.94
+    },
+    {
+     "p": "aprendeu",
+     "ini": 146.94,
+     "fim": 147.26
+    },
+    {
+     "p": "os",
+     "ini": 147.26,
+     "fim": 147.36
+    },
+    {
+     "p": "nomes.",
+     "ini": 147.36,
+     "fim": 147.7
+    }
+   ]
+  },
+  {
+   "texto": "Só troca os gêmeos.",
+   "ini": 147.86,
+   "fim": 148.66,
+   "palavras": [
+    {
+     "p": "Só",
+     "ini": 147.86,
+     "fim": 147.98
+    },
+    {
+     "p": "troca",
+     "ini": 147.98,
+     "fim": 148.22
+    },
+    {
+     "p": "os",
+     "ini": 148.22,
+     "fim": 148.32
+    },
+    {
+     "p": "gêmeos.",
+     "ini": 148.32,
+     "fim": 148.66
+    }
+   ]
+  },
+  {
+   "texto": "E o seu Valdir foi buscar o café.",
+   "ini": 149.01,
+   "fim": 150.27,
+   "palavras": [
+    {
+     "p": "E",
+     "ini": 149.01,
+     "fim": 149.07
+    },
+    {
+     "p": "o",
+     "ini": 149.07,
+     "fim": 149.13
+    },
+    {
+     "p": "seu",
+     "ini": 149.13,
+     "fim": 149.23
+    },
+    {
+     "p": "Valdir",
+     "ini": 149.23,
+     "fim": 149.55
+    },
+    {
+     "p": "foi",
+     "ini": 149.55,
+     "fim": 149.71
+    },
+    {
+     "p": "buscar",
+     "ini": 149.71,
+     "fim": 149.97
+    },
+    {
+     "p": "o",
+     "ini": 149.97,
+     "fim": 150.03
+    },
+    {
+     "p": "café.",
+     "ini": 150.03,
+     "fim": 150.27
+    }
+   ]
+  },
+  {
+   "texto": "Era moça nova.",
+   "ini": 150.47,
+   "fim": 151.07,
+   "palavras": [
+    {
+     "p": "Era",
+     "ini": 150.47,
+     "fim": 150.55
+    },
+    {
+     "p": "moça",
+     "ini": 150.55,
+     "fim": 150.85
+    },
+    {
+     "p": "nova.",
+     "ini": 150.85,
+     "fim": 151.07
+    }
+   ]
+  },
+  {
+   "texto": "Ela gritou:",
+   "ini": 151.32,
+   "fim": 151.77,
+   "palavras": [
+    {
+     "p": "Ela",
+     "ini": 151.32,
+     "fim": 151.41
+    },
+    {
+     "p": "gritou:",
+     "ini": 151.41,
+     "fim": 151.77
+    }
+   ]
+  },
+  {
+   "texto": "\"Valdirene!\"",
+   "ini": 152.22,
+   "fim": 152.66,
+   "palavras": [
+    {
+     "p": "\"Valdirene!\"",
+     "ini": 152.22,
+     "fim": 152.66
+    }
+   ]
+  }
+ ]
+}
