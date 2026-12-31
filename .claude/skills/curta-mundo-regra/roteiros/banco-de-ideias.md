@@ -8,7 +8,7 @@ Cada linha já traz regra, leitura errada e verdade. Falta plantar as pistas e e
    os potes do avô. *Verdade:* ele mesmo distribuiu, antes de esquecer.
 3. **O elevador.** Neste prédio, cada andar está num mês do ano. *Errado:* o décimo terceiro andar é
    assombrado. *Verdade:* é onde vão parar os dias que ninguém aproveitou.
-4. **A chuva.** Nesta cidade, chove o que as pessoas perderam. *Errado:* choveu o anel da vizinha, ela
+4. **A chuva.** (já usado em `05-a-chuva.md`, com outra virada) Nesta cidade, chove o que as pessoas perderam. *Errado:* choveu o anel da vizinha, ela
    perdeu o marido. *Verdade:* ele jogou fora para pedir em casamento de novo.
 5. **O peso.** Neste mundo, segredo pesa na mochila. *Errado:* a menina nova carrega um crime.
    *Verdade:* ela carrega os segredos dos outros, porque ninguém pergunta o dela.
