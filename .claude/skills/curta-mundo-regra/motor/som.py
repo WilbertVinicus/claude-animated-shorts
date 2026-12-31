@@ -40,7 +40,33 @@ def escada(notas, d, k, v):
     return y
 
 
+def rajada(n, passo, f):
+    """n toques curtos em fila; f(i) devolve o toque."""
+    y = np.zeros(int((n * passo + .3) * SR))
+    for i in range(n):
+        s = f(i); k = int(i * passo * SR); y[k:k + len(s)] += s[:len(y) - k]
+    return y
+def cacarejo():
+    f = lambda a, b, d: (np.sign(tom(a, b, d, 2)) * .1 + tom(a * 2, b * 2, d, 2) * .16) * np.sin(np.pi * np.linspace(0, 1, int(d * SR))) ** .5
+    g = np.zeros(int(.06 * SR))
+    return np.concatenate([f(520, 430, .08), g, f(540, 440, .08), g, f(560, 450, .08), g, f(600, 980, .3)])
 SONS = {
+    "corrida": lambda: rajada(8, .11, lambda i: tom(150 - 20 * (i % 2), 70, .09, 5) * .45),
+    "broca": lambda: (np.sign(tom(230, 270, .7, .5)) * .05 + tom(1450, 1700, .7, .5) * .09 + ruido(.7, 5) * .06) * np.sin(np.pi * np.linspace(0, 1, int(.7 * SR))) ** .5,
+    "coco": cacarejo,
+    "rosna": lambda: tom(92, 74, .7, .8) * (.55 + .45 * np.sin(2 * np.pi * 27 * tt(.7))) * np.sin(np.pi * np.linspace(0, 1, int(.7 * SR))) * .75 + sopro(.7, 220, 180, .3, 31) * .2,
+    "susto": lambda: escada([(622, 0), (740, .015), (932, .03)], .5, 6, .17) + np.pad(tom(130, 60, .3, 7) * .5, (0, len(escada([(622, 0), (740, .015), (932, .03)], .5, 6, .17)) - int(.3 * SR))),
+    "baratas": lambda: rajada(6, .035, lambda i: ruido(.02, 3) * np.exp(-160 * tt(.02)) * (.35 + .1 * (i % 3))),
+    "chinelada": lambda: ruido(.14, 5) * np.exp(-45 * tt(.14)) * .9 + tom(330, 160, .14, 8) * .6,
+    "gigante": lambda: tom(74, 34, 1.2, 5) * 1.0 + sopro(1.2, 260, 120, .3, 32) * .2,
+    "chuvada": lambda: ruido(2.6, 3) * .09 * np.minimum(1, np.minimum(tt(2.6) * 4, (2.6 - tt(2.6)) * 1.2)),
+    "lona": lambda: sopro(.3, 300, 900, .5, 33) * .35 + np.pad(tom(190, 90, .15, 5) * .6, (int(.3 * SR) - int(.15 * SR), 0)),
+    "corrente": lambda: rajada(9, .06, lambda i: tom(2500, 2300, .03, 5) * .13 + ruido(.03, 3) * np.exp(-130 * tt(.03)) * .22),
+    "mola": lambda: tom(1700, 420, .5, 4) * (1 + .5 * np.sin(2 * np.pi * 38 * tt(.5))) * .24 + np.pad(ruido(.04, 2) * np.exp(-90 * tt(.04)), (0, int(.5 * SR) - int(.04 * SR))),
+    "ventania": lambda: sopro(1.3, 380, 760, .5, 34) * .5,
+    "puf": lambda: tom(130, 62, .35, 5) * .55 + sopro(.35, 520, 240, .25, 35) * .5,
+    "tremor": lambda: tom(58, 54, .7, .8) * (.5 + .5 * np.sin(2 * np.pi * 13 * tt(.7))) * np.sin(np.pi * np.linspace(0, 1, int(.7 * SR))) * .5,
+    "piu": lambda: np.concatenate([tom(2500, 3500, .07, 1.5) * .2, np.zeros(int(.05 * SR)), tom(2600, 3300, .09, 2) * .2]),
     "ar1": lambda: sopro(.55, 260, 520, .45, 1) * .3,
     "ar2": lambda: sopro(.6, 480, 230, .45, 2) * .3,
     "ar3": lambda: sopro(.5, 330, 330, .6, 3) * .26,
