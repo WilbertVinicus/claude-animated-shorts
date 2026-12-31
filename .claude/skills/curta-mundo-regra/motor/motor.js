@@ -24,7 +24,7 @@ export function forma(c, fazer, preench, traco = 9, corTraco = TINTA) {
   c.beginPath(); fazer(c); if (preench) { c.fillStyle = cor(preench); c.fill(); }
   if (traco) { c.lineWidth = traco; c.lineJoin = c.lineCap = 'round'; c.strokeStyle = cor(corTraco); c.stroke(); }
 }
-export const circ = (c, x, y, r, f, tr) => forma(c, k => k.arc(x, y, r, 0, 7), f, tr);
+export const circ = (c, x, y, r, f, tr) => forma(c, k => k.arc(x, y, Math.max(0, r), 0, 7), f, tr);
 export const caixa = (c, x, y, w, h, r, f, tr) => forma(c, k => k.roundRect(x, y, w, h, r), f, tr);
 export const cresce = x => (x = lim(x)) * x * x;
 export const linha = (c, pts, l, f) => forma(c, k => pts.forEach((p, i) => i ? k.lineTo(...p) : k.moveTo(...p)), null, l, f);
