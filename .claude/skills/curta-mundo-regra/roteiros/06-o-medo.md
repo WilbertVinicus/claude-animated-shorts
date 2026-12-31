@@ -22,21 +22,20 @@ O do carteiro é um cachorrinho. Desse tamanho.
 Ele corre três quarteirões.
 O dentista tem medo de dentista. O bicho dele também usa jaleco.
 O Nico jura que não tem medo de nada. Mas a mochila dele cacareja.
-O meu é pequeno e tem duas rodas. É medo de andar de bicicleta.
+O meu tem duas rodas. É medo de andar de bicicleta.
 Pro bicho encolher, só contando o medo em voz alta.
 Mas cuidado. Medo pega.
-A professora viu uma barata. Em um minuto, a sala tinha trinta.
+A professora viu uma barata. Num minuto, a sala tinha trinta.
 Só a minha mãe não tem bicho nenhum.
-Ela mata aranha de chinelo. Ela toma injeção bocejando.
+Ela mata aranha de chinelo. Toma injeção bocejando.
 "Medo de quê?", ela fala.
 Aí, numa noite, eu olhei pela janela.
 Tinha um olho. Do tamanho da janela.
 Era um bicho maior que a minha casa. E olhava pra mim.
-De manhã, ele estava atrás da escola.
-De tarde, no mercado. Escondido atrás de um tomate.
+De manhã, estava na escola. De tarde, no mercado.
+Escondido atrás de um tomate.
 Ninguém sabia de quem era.
 "De quem eu não sei", falou o Nico. "Mas ele quer você."
-Era verdade.
 Corri atrás da bola, e uma pata me puxou pra trás. Passou um caminhão.
 Quase que ele me pega!
 Choveu, e ele abriu uma asa em cima de mim.
@@ -45,42 +44,37 @@ Contei pra minha mãe. Ela deixou cair o prato.
 "Deve ser do vizinho", ela falou.
 No sábado, tirei a rodinha da bicicleta.
 O bicho dobrou de tamanho.
-Tapou o sol. Tapou a rua. E veio.
-Eu só tinha um jeito de fugir.
+Tapou o sol. E veio.
 Subi na bicicleta. Fugi de um medo em cima do outro.
 Só que a minha rua é uma ladeira.
 E o freio não pegou.
 Passei pelo carteiro. Passei pelo cachorrinho.
 Atrás de mim, o chão tremia.
-Na minha frente, acabava a rua.
+Na minha frente, um muro.
 Ele pulou.
 Fechei os olhos.
 E bati numa coisa macia.
-Ele estava na minha frente. Entre mim e o muro.
-Eu esperei a mordida.
-Não veio.
+Era ele. Entre mim e o muro.
+Esperei a mordida. Não veio.
 Ele estava tremendo.
 Bicho que quer te comer não treme.
 Olhei de perto. No meio do pelo, tinha um curativo. Tinha uma meia de bebê.
 E uma pulseirinha de hospital. Com o meu nome.
-Aquele bicho tinha a minha idade.
-Nasceu no mesmo dia que eu.
+Aquele bicho nasceu no mesmo dia que eu.
 Lá em cima, alguém descia a ladeira correndo. Com um chinelo só.
 A minha mãe.
 Ela tinha medo, sim. Um só.
 Eu.
 "Por que você não me contou?", eu perguntei.
 "Medo pega", ela falou. "Eu não queria passar pra você."
-Sentei do lado dela. O bicho sentou também.
 "Eu tenho medo de cair", eu falei.
 "Eu tenho medo de você cair", ela falou.
 E os dois bichos encolheram.
-Aí ela levantou a bicicleta. E segurou no banco.
+Ela levantou a bicicleta. E segurou no banco.
 "Não solta!", eu pedi.
 "Não solto."
 Pedalei. Ela correu do meu lado. O vento bateu.
 "Mãe, tá segurando?"
-Ninguém respondeu.
 Olhei pra trás. Ela estava lá longe.
 Com as duas mãos no peito.
 Eu estava andando sozinho.
