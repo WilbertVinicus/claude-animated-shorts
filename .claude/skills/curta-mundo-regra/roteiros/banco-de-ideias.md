@@ -22,3 +22,5 @@ Cada linha já traz regra, leitura errada e verdade. Falta plantar as pistas e e
    fantasma na escola. *Verdade:* é o porteiro, e ninguém sabe como ele se chama.
 10. **A estátua.** Nesta praça, a estátua muda de pose toda noite. *Errado:* ela aponta para o próximo
     culpado. *Verdade:* aponta para o cano que vai estourar, e só o encanador entendeu.
+11. **O medo.** (já usado em `06-o-medo.md`) Nesta cidade, todo medo vira bicho e anda atrás do dono. *Errado:* o bicho gigante quer pegar o menino.
+   *Verdade:* é o medo da mãe, e ele estava protegendo.
