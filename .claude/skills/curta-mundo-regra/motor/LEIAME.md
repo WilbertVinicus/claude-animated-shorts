@@ -115,6 +115,16 @@ Sexto curta (2min21, 100 frases). O que ele acrescenta ao motor:
 - Surpresa protegida: a câmera fecha no Caio antes de a mãe soltar o banco; quem assiste descobre junto com ele.
 - Para trocar poucas cenas sem refazer tudo: mova `saida/q`, use `--quadros`, copie os quadros novos por cima e rode só o `ffmpeg` (o `--quadros` apaga a pasta `q`).
 
+## `o-botao/`
+
+Sétimo curta (2min25, 106 frases). O que ele acrescenta ao motor:
+
+- `com(v, on)` põe o botão no peito de qualquer personagem (1 aceso, 0 apagado); `bu()` é o busto com botão. Depois de "Apertei" o do Caio fica cinza, sem comentário: é pista para quem assiste de novo. De costas, use `CAIO_C` (sem botão).
+- `REG.cenas` + `passado(c, G)`: redesenha qualquer instante do filme. Serve para voltar a fita (frases 52 a 55 e final) com `fita()` por cima. `REG.volta = 1` cala as onomatopeias.
+- `campo` (padaria, gol, pão gigante com parafusos `n`), `esquina` / `esquina0` (com e sem a marca de pneu), `via` (rua em perspectiva), `janelaO`, `placar`, `onibus`, `punho`.
+- `pancada()`: queda sem ninguém ser atingido em cena (olhar para cima, sombra, clarão, só o objeto no chão).
+- Quem senta usa `senta()` do `ato3.js`, que põe a sombra embaixo dos pés.
+
 ## Conferência de encaixe (obrigatória antes de entregar)
 Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
 - Corda, coleira ou fio nasce num ponto do corpo, nunca em número digitado: `ancora()` no pulso (`mao`/`maoE`) ou no

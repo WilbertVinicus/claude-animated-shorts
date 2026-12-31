@@ -51,6 +51,12 @@ def cacarejo():
     g = np.zeros(int(.06 * SR))
     return np.concatenate([f(520, 430, .08), g, f(540, 440, .08), g, f(560, 450, .08), g, f(600, 980, .3)])
 SONS = {
+    "rebob": lambda: rebobina(.75, 1), "rebob2": lambda: rebobina(1.9, 2),
+    "apito": lambda: (tom(2050, 2050, .55, .6) * .5 + tom(2110, 2110, .55, .6) * .4) * (.6 + .4 * np.sin(2 * np.pi * 26 * tt(.55))) * np.minimum(1, np.linspace(1, 0, int(.55 * SR)) * 8) * .3,
+    "torcida": lambda: torcida(1.7),
+    "range": lambda: (np.sin(2 * np.pi * np.cumsum(330 + 120 * np.sin(np.linspace(0, 3.4, int(.6 * SR))) + 18 * np.sign(np.sin(2 * np.pi * 31 * tt(.6)))) / SR) * (.5 + .5 * np.sin(2 * np.pi * 31 * tt(.6)) ** 2)) * np.sin(np.pi * np.linspace(0, 1, int(.6 * SR))) * .3,
+    "freio": lambda: (tom(1350, 980, .6, .5) * .16 + tom(1420, 1010, .6, .5) * .12 + sopro(.6, 700, 420, .4, 41) * .35) * np.sin(np.pi * np.linspace(0, 1, int(.6 * SR)) ** .6),
+    "copo": lambda: escada([(2637, 0), (3136, .03), (2093, .07), (3520, .11), (2489, .16)], .5, 8, .11),
     "corrida": lambda: rajada(8, .11, lambda i: tom(150 - 20 * (i % 2), 70, .09, 5) * .45),
     "broca": lambda: (np.sign(tom(230, 270, .7, .5)) * .05 + tom(1450, 1700, .7, .5) * .09 + ruido(.7, 5) * .06) * np.sin(np.pi * np.linspace(0, 1, int(.7 * SR))) ** .5,
     "coco": cacarejo,
@@ -136,6 +142,22 @@ def trovao(d, semente):
     """Trovao grave e redondo, sem estalo."""
     n = int(d * SR); x = np.random.default_rng(semente).standard_normal(n); f = np.fft.rfftfreq(n, 1 / SR); y = np.fft.irfft(np.fft.rfft(x) / (1 + (f / 75) ** 2) * (f > 28), n)
     t = tt(d); e = np.minimum(1, t * 25) * np.exp(-1.5 * t) * (1 + .5 * np.sin(2 * np.pi * 2.7 * t + semente)); y = y * e; return y / np.abs(y).max() * 1.1
+
+
+def rebobina(d, seed):
+    """Fita voltando: chilrear macio que acelera, sem chiado."""
+    n = int(d * SR); u = np.linspace(0, 1, n); f = 260 + 420 * u + 90 * np.sin(2 * np.pi * np.cumsum(9 + 14 * u) / SR)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * .2 + sopro(d, 380, 900, .4, 50 + seed) * .4) * np.minimum(1, u * 12) * np.minimum(1, (1 - u) * 8)
+
+
+def torcida(d):
+    """Muita gente gritando longe: varias vozes em vogal aberta mais um sopro grave."""
+    n = int(d * SR); u = np.linspace(0, 1, n); y = np.zeros(n); r = np.random.default_rng(7)
+    for i in range(26):
+        f = r.uniform(170, 420) * (1 + .1 * np.sin(np.pi * u ** .6) + .012 * np.sin(2 * np.pi * r.uniform(4, 7) * u * d + i)); p = np.cumsum(f) / SR
+        y += (np.sin(2 * np.pi * p) + .6 * np.sin(4 * np.pi * p) + .35 * np.sin(6 * np.pi * p)) * r.uniform(.4, 1)
+    y = y / np.abs(y).max() * .3 + sopro(d, 620, 520, .6, 61) * .4
+    return y * np.minimum(1, u * 9) * np.minimum(1, (1 - u) * 2.2)
 
 
 def aplauso(d):
