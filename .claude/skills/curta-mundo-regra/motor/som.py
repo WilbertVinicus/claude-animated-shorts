@@ -32,6 +32,14 @@ def sopro(d, f0, f1, corpo=.35, seed=0):
     return y / (np.abs(y).max() + 1e-9)
 
 
+def escada(notas, d, k, v):
+    """Notinhas em sequencia: [(frequencia, atraso)]."""
+    y = np.zeros(int((max(a for _, a in notas) + d) * SR) + 2)
+    for f, a in notas:
+        s = tom(f, f, d, k) * v; i = int(a * SR); y[i:i + len(s)] += s
+    return y
+
+
 SONS = {
     "ar1": lambda: sopro(.55, 260, 520, .45, 1) * .3,
     "ar2": lambda: sopro(.6, 480, 230, .45, 2) * .3,
@@ -79,8 +87,8 @@ SONS = {
     "areia": lambda: sopro(.9, 2400, 700, .5, 13) * .3,
     "vapor": lambda: sopro(.8, 900, 2200, .5, 14) * .4,
     "assombra": lambda: tom(330, 330, 1.6, 1) * np.sin(np.pi * np.linspace(0, 1, int(1.6 * SR))) * .2 + np.sin(2 * np.pi * np.cumsum(494 + 14 * np.sin(2 * np.pi * 5 * tt(1.6))) / SR) * np.sin(np.pi * np.linspace(0, 1, int(1.6 * SR))) * .14,
-    "chaves": lambda: sum(np.pad(tom(f, f, .3, 9) * .16, (int(a * SR), int((.3 - a) * SR)))[:int(.6 * SR)] for f, a in ((3100, 0), (3700, .06), (2800, .13), (3400, .2), (4000, .26))),
-    "magia": lambda: sum(np.pad(tom(f, f, .8, 5) * .15, (int(i * .07 * SR), int((.5 - i * .07) * SR))) for i, f in enumerate((784, 988, 1175, 1568, 1976, 2349))),
+    "chaves": lambda: escada([(3100, 0), (3700, .06), (2800, .13), (3400, .2), (4000, .26)], .3, 9, .16),
+    "magia": lambda: escada([(f, i * .07) for i, f in enumerate((784, 988, 1175, 1568, 1976, 2349))], .8, 5, .15),
     "passo": lambda: tom(120, 70, .09, 5) * .4,
 }
 
