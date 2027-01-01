@@ -10,7 +10,7 @@ Cada linha já traz regra, leitura errada e verdade. Falta plantar as pistas e e
    assombrado. *Verdade:* é onde vão parar os dias que ninguém aproveitou.
 4. **A chuva.** (já usado em `05-a-chuva.md`, com outra virada) Nesta cidade, chove o que as pessoas perderam. *Errado:* choveu o anel da vizinha, ela
    perdeu o marido. *Verdade:* ele jogou fora para pedir em casamento de novo.
-5. **O peso.** Neste mundo, segredo pesa na mochila. *Errado:* a menina nova carrega um crime.
+5. **O peso.** (já usado em `08-o-segredo.md`) Neste mundo, segredo pesa na mochila. *Errado:* a menina nova carrega um crime.
    *Verdade:* ela carrega os segredos dos outros, porque ninguém pergunta o dela.
 6. **A plateia.** Nesta rua, toda janela aplaude quando alguém faz algo certo. *Errado:* aplaudiram o
    ladrão. *Verdade:* ele estava devolvendo.
