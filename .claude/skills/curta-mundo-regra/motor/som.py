@@ -50,7 +50,20 @@ def cacarejo():
     f = lambda a, b, d: (np.sign(tom(a, b, d, 2)) * .1 + tom(a * 2, b * 2, d, 2) * .16) * np.sin(np.pi * np.linspace(0, 1, int(d * SR))) ** .5
     g = np.zeros(int(.06 * SR))
     return np.concatenate([f(520, 430, .08), g, f(540, 440, .08), g, f(560, 450, .08), g, f(600, 980, .3)])
+def _pedra(f, d, v, s=5): return tom(f * 1.5, f, d, 9) * v + ruido(d, 5) * np.exp(-38 * tt(d)) * .5 * v + tom(f * 4.3, f * 4, d, 40) * .3 * v
+def _nhec(d=.75): f = 150 + 70 * np.sin(np.linspace(0, 2.6, int(d * SR))) + 14 * np.sign(np.sin(2 * np.pi * 23 * tt(d))); x = np.cumsum(f) / SR; return (np.sin(2 * np.pi * x) + .5 * np.sin(4 * np.pi * x)) * (.35 + .65 * np.sin(2 * np.pi * 23 * tt(d)) ** 2) * np.sin(np.pi * np.linspace(0, 1, int(d * SR))) ** .7 * .32
+def _vidro():
+    d = 1.0; t = tt(d); r = np.random.default_rng(8); y = ruido(d, 2) * np.exp(-16 * t) * .8
+    for i in range(16): a = int((.01 + i * .035 + r.random() * .03) * SR); f = 1700 + r.random() * 2600; k = tom(f, f * .98, .22, 20) * (.28 * .9 ** i); y[a:a + len(k)] += k[:len(y) - a]
+    return y
+def _corneta():
+    d = 1.1; t = tt(d); f = 440 + 30 * np.minimum(1, t * 6) + 5 * np.sin(2 * np.pi * 28 * t); x = np.cumsum(f) / SR; return sum(np.sin(2 * np.pi * x * k) / k for k in (1, 2, 3, 4, 5)) * np.clip(t * 30, 0, 1) * np.clip((d - t) * 8, 0, 1) * .13
+def _nota7(i): n = (60, 62, 64, 67, 69, 72, 76)[i]; f = 440 * 2 ** ((n + 12 - 69) / 12); return tom(f, f, .9, 5) * .34 + tom(f * 2, f * 2, .9, 10) * .14 + tom(f * 1.5, f * 1.5, .9, 7) * .1
+
+
 SONS = {
+    "pedra": lambda: _pedra(92, .5, .9), "pedrinha": lambda: _pedra(620, .18, .4), "vidro": _vidro, "nhec": _nhec, "tabua": lambda: np.concatenate([_pedra(240, .07, .7), _pedra(310, .05, .5), _pedra(170, .4, .7)]),
+    "poeira": lambda: sopro(.5, 900, 300, .35, 51) * .6 + tom(190, 80, .5, 11) * .4, "corneta": _corneta, **{f"nota{i + 1}": (lambda i=i: _nota7(i)) for i in range(7)},
     "rebob": lambda: rebobina(.75, 1), "rebob2": lambda: rebobina(1.9, 2),
     "apito": lambda: (tom(2050, 2050, .55, .6) * .5 + tom(2110, 2110, .55, .6) * .4) * (.6 + .4 * np.sin(2 * np.pi * 26 * tt(.55))) * np.minimum(1, np.linspace(1, 0, int(.55 * SR)) * 8) * .3,
     "torcida": lambda: torcida(1.7),

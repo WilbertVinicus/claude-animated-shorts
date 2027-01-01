@@ -125,6 +125,19 @@ Sétimo curta (2min25, 106 frases). O que ele acrescenta ao motor:
 - `pancada()`: queda sem ninguém ser atingido em cena (olhar para cima, sombra, clarão, só o objeto no chão).
 - Quem senta usa `senta()` do `ato3.js`, que põe a sombra embaixo dos pés.
 
+## `o-segredo/`
+
+Curta avulso "O segredo" (segredo vira pedra na mochila). Peças que dá para reaproveitar:
+
+- `leva(c, v, pose, m, cor)` / `bm(...)`: boneco ou busto com mochila de tamanho `m`; `torto(lado, força)` é a pose de quem carrega peso (0 = em pé).
+- `pedra(c, x, y, r, cor, nome, giro)` e `virapo(...)` (pedra virando pó, `u` de 0 a 1).
+- `ponte(c, g, { a, xb, falta, meio, cai })`: ponte de corda. `a` é quanto afundou, `falta` são as tábuas caídas, `meio(c, Y)` desenha quem está em cima usando `Y(x)` como chão, então ninguém flutua.
+- `passarela`, `borda`, `vale`, `dentro` (mochila por dentro), `binoc`, `bancoP`, `muro` + `festa` (a festa fica à direita do muro, na mesma rua).
+- A altura da ponte é o placar da história: desce nas tábuas, sobe a cada confissão (`nota1` a `nota7` sobem junto).
+- "Tá pesado?" aparece três vezes com o mesmo enquadramento (`taPesado`, `tp`, `tp2`); na última, quem pergunta é o Caio.
+- Laço: a câmera anda até a festa e volta; `cidade(c, tt)` com `tt = 0` é igual no primeiro e no último quadro.
+- Cuidado com abreviação de dia da semana na tela: escreva "SEXTA" por inteiro.
+
 ## Conferência de encaixe (obrigatória antes de entregar)
 Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
 - Corda, coleira ou fio nasce num ponto do corpo, nunca em número digitado: `ancora()` no pulso (`mao`/`maoE`) ou no
