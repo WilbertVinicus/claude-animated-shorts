@@ -26,3 +26,5 @@ Cada linha já traz regra, leitura errada e verdade. Falta plantar as pistas e e
    *Verdade:* é o medo da mãe, e ele estava protegendo.
 12. **O botão.** (já usado em `07-o-botao.md`) Nesta cidade, cada um pode voltar dez segundos, uma vez na vida, e só quem aperta lembra. *Errado:* a vizinha odeia o menino.
    *Verdade:* ela gastou o botão dela nele.
+13. **O prêmio.** (usado em `09-a-mega-da-virada.md`) Nesta cidade, quem joga na Mega da Virada ganha o sonho antes, e perde à meia-noite se não acertar. *Errado:* o avô sonhou pequeno, só cadeiras.
+    *Verdade:* sonhou com a rua inteira na mesa, e ganhou.
