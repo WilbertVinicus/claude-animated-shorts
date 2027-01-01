@@ -62,6 +62,14 @@ def _nota7(i): n = (60, 62, 64, 67, 69, 72, 76)[i]; f = 440 * 2 ** ((n + 12 - 69
 
 
 SONS = {
+    "bamba": lambda: tom(260, 190, .16, 9) * .8 + ruido(.16, 10) * np.exp(-50 * tt(.16)) * .35,
+    "ding": lambda: tom(1320, 1320, .8, 5) * .4 + tom(1980, 1980, .8, 8) * .15,
+    "tlim": lambda: tom(2500, 2450, .5, 8) * .35 + tom(3900, 3880, .5, 12) * .2,
+    "mosca": lambda: tom(210, 250, 1.3, 0) * .12 * (.6 + .4 * np.sin(2 * np.pi * 5 * tt(1.3))) * np.sin(np.pi * tt(1.3) / 1.3),
+    "pedregulho": lambda: np.concatenate([(tom(120 + 14 * i, 80, .11, 12) * .7 + ruido(.11, 8) * np.exp(-35 * tt(.11)) * .5) for i in range(6)]),
+    "bolinhas": lambda: np.concatenate([tom(900 + (i * 377) % 500, 800, .07, 30) * .5 for i in range(14)]),
+    "risada": lambda: np.concatenate([tom(520 - 30 * i, 400 - 24 * i, .15, 9) * .5 for i in range(6)]),
+    "fogo": lambda: tom(500, 1500, .5, 0) * .2 * np.sin(np.pi * tt(.5) / .5),
     "pedra": lambda: _pedra(92, .5, .9), "pedrinha": lambda: _pedra(620, .18, .4), "vidro": _vidro, "nhec": _nhec, "tabua": lambda: np.concatenate([_pedra(240, .07, .7), _pedra(310, .05, .5), _pedra(170, .4, .7)]),
     "poeira": lambda: sopro(.5, 900, 300, .35, 51) * .6 + tom(190, 80, .5, 11) * .4, "corneta": _corneta, **{f"nota{i + 1}": (lambda i=i: _nota7(i)) for i in range(7)},
     "rebob": lambda: rebobina(.75, 1), "rebob2": lambda: rebobina(1.9, 2),

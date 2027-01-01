@@ -138,6 +138,18 @@ Curta avulso "O segredo" (segredo vira pedra na mochila). Peças que dá para re
 - Laço: a câmera anda até a festa e volta; `cidade(c, tt)` com `tt = 0` é igual no primeiro e no último quadro.
 - Cuidado com abreviação de dia da semana na tela: escreva "SEXTA" por inteiro.
 
+## `a-mega/`
+
+"A Mega da Virada". Curta avulso. O que há de novo e dá para reaproveitar:
+
+- `vila`, `casa`, `CASAS`: rua com portas numeradas (dia, tarde, noite, luz acesa por casa, porta aberta). Os números são pista: aparecem desde o primeiro quadro.
+- `mansao`, `castelo`, `iate`, `jacare`, `conta`, `escovaO`, `aviao`, `muroA`: os sonhos. `magica` faz aparecer e sumir.
+- `ceia(c, g, quem)`: três mesas compridas com exatamente 32 cadeiras; `quem(fila, lugar)` devolve quem senta. `cad` tem um símbolo por dono.
+- `bil`, `dobrado`, `bolaN`, `placarS`, `globo`: sorteio genérico, sem marca oficial. O placar fica fora da câmera para não sair da tela no zoom.
+- `mesa(c, x, y, z, rot, calco)`: mesa bamba com o papelzinho no pé. `rb(v, cor)` põe roupão em qualquer personagem. `fogos` no céu.
+- Sons novos: bamba, ding, tlim, mosca, pedregulho, bolinhas, risada, fogo.
+- Cuidado: não use `borrao` em cima de um `treme` (vira imagem dupla).
+
 ## Conferência de encaixe (obrigatória antes de entregar)
 Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
 - Corda, coleira ou fio nasce num ponto do corpo, nunca em número digitado: `ancora()` no pulso (`mao`/`maoE`) ou no
