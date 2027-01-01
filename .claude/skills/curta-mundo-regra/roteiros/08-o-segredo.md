@@ -43,38 +43,33 @@ Ela só fazia uma pergunta pra todo mundo.
 "Tá pesado?"
 Pra mim, ela perguntou na terça.
 Nem lembro o que eu respondi.
-Sexta foi o passeio da escola.
+Sexta foi o passeio da cidade.
 Tinha uma ponte. E uma placa.
 "Um segredo por pessoa."
-Passou o Nico. Passou a professora.
 Passou a cidade inteira, levinha, levinha.
 Aí foi a vez da Bia.
 A ponte fez um barulho.
-Uma tábua caiu. Lá embaixo, o rio nem fez ploft. Era longe.
+Uma tábua caiu. Demorou pra chegar no rio.
 "Larga a mochila!", eu gritei.
 "Não posso", ela falou. "Não é minha."
 Caiu outra tábua.
 Eu corri. Abri a mochila.
 Peguei a primeira pedra. Tinha um nome.
 Padeiro.
-Peguei outra. Professora.
-Carteiro. Dentista. Nico.
+Professora. Carteiro. Nico.
 Nico?
-Não tinha crime nenhum.
-Eram os segredos de todo mundo.
+Não era crime. Eram os segredos de todo mundo.
 Ela carregava pra gente andar leve.
 A ponte desceu mais um pouco.
 E pedra dos outros, ninguém consegue jogar fora.
 Só o dono.
 Se ele contar. Bem alto. Pra todo mundo.
 Olhei pra cidade. A cidade olhou pro chão.
-Silêncio.
-Aí eu peguei a pedra do fundo.
+Peguei a pedra do fundo.
 Era pesada. Tinha um nome.
 Caio.
 Terça-feira. "Tá pesado?"
-Eu lembrei o que eu respondi.
-Respirei fundo.
+Aí eu lembrei o que eu respondi.
 "Fui eu que quebrei o vidro da escola!"
 A pedra virou pó.
 A ponte subiu um dedo.
@@ -91,13 +86,10 @@ A mochila murchou. A ponte subiu.
 E a Bia ficou em pé. Eu nunca tinha visto.
 Ela era mais alta que eu.
 Atravessamos correndo. A ponte caiu atrás.
-Todo mundo riu. Todo mundo se abraçou.
 Só a Bia continuava torta. Um pouquinho.
 Olhei dentro da mochila.
 Tinha sobrado uma. Pequena, do tamanho de um botão.
 Tentei levantar. Não consegui.
-Era a mais pesada de todas.
-Não tinha nome de ninguém da cidade.
 Era a dela.
 Ela perguntava pra todo mundo.
 Ninguém nunca perguntou pra ela.
@@ -109,7 +101,8 @@ Ela demorou.
 A pedrinha mudou de mochila.
 Agora estava na minha.
 E eu não aguentei carregar sozinho.
-Contei pro Nico. O Nico contou pra rua.
+Contei pro Nico. O Nico contou pra cidade inteira.
+Menos pra Bia.
 No dia seguinte, a cidade inteira andava torta.
 Até o cachorro.
 "O que aconteceu?", perguntou a Bia.
