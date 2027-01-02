@@ -27,7 +27,7 @@ function spot(cor, i, pos, alvo, ang = 0.6, sombra = true) {
   return [l, l.target];
 }
 const camera = (fov, p, a) => { const c = new THREE.PerspectiveCamera(fov, 1, 0.1, 50); c.position.set(...p); c.lookAt(...a); return c; };
-const RELAX = { ombroD: [0, 0, -0.05], ombroE: [0, 0, 0.05], cotoveloD: [-0.08, 0, 0], cotoveloE: [-0.08, 0, 0] };
+const RELAX = { ombroD: [0, 0, -0.08], ombroE: [0, 0, 0.08], cotoveloD: [-0.08, 0, 0], cotoveloE: [-0.08, 0, 0] };
 
 function estudio(cor) {
   const s = new THREE.Scene(); s.background = new THREE.Color(cor); s.environment = env; s.environmentIntensity = 0.45;

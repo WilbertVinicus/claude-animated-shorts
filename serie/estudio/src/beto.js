@@ -4,7 +4,7 @@ import { soft, ribbed, tuft, plastic, cloth, mesh, rng } from './kit.js';
 const C = { pele: '#b9713f', cabelo: '#2a1710', moletom: '#f2a200', barra: '#cf7400', short: '#27406b', tenis: '#d8352a', sola: '#f4efe4', meia: '#f4efe4' };
 // Proporções medidas na referência (fração da altura total 3.4): cabeça 27% larg., tronco 34% larg. x 36% alt.,
 // braço 16% larg. x 37% compr., pernas 26% alt., largura total 70%.
-const H = { a: 0.45, b: 0.46, c: 0.41, n: 5.5 }; // meia cabeça
+const H = { a: 0.462, b: 0.455, c: 0.42, n: 5.5 }; // meia cabeça
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---------- rosto ----------
@@ -31,7 +31,7 @@ function desenhaRosto(g, W, e) {
     for (const [dx, dy] of [[-34, -8], [0, 14], [32, -10]]) { g.beginPath(); g.arc(x + dx, y + dy, 7, 0, 7); g.fill(); }
   }
   for (const s of [-1, 1]) {
-    const x = 512 + s * 178, y = 446, rx = 152, ry = 168;
+    const x = 512 + s * 178, y = 414, rx = 152, ry = 168;
     if (typeof e.ab === 'string') {
       g.strokeStyle = ink; g.lineWidth = 22; g.beginPath();
       if (e.ab === 'feliz') g.arc(x, y + 62, 104, Math.PI * 1.13, Math.PI * 1.87); else g.arc(x, y - 30, 104, Math.PI * 0.16, Math.PI * 0.84);
@@ -58,11 +58,11 @@ function desenhaRosto(g, W, e) {
       g.lineWidth = 20; g.beginPath(); g.ellipse(x, y, rx * (k > 1 ? 1.05 : 1), ry * k, 0, Math.PI * 1.12, Math.PI * 1.88); if (e.ab >= 0.8) g.stroke();
     }
     // sobrancelha grossa
-    g.save(); g.translate(x + s * 6, 228 + e.sob[1]); g.rotate(-s * e.sob[0]); g.fillStyle = C.cabelo;
+    g.save(); g.translate(x + s * 6, 204 + e.sob[1]); g.rotate(-s * e.sob[0]); g.fillStyle = C.cabelo;
     g.beginPath(); g.moveTo(-s * 96, 6); g.quadraticCurveTo(-s * 20, -52, s * 104, 16); g.quadraticCurveTo(0, 0, -s * 88, 44); g.closePath(); g.fill(); g.restore();
   }
   // curativo no nariz
-  g.save(); g.translate(512, 598); g.rotate(-0.1);
+  g.save(); g.translate(512, 572); g.rotate(-0.1);
   g.fillStyle = '#f2cfa2'; g.strokeStyle = '#a9743f'; g.lineWidth = 5; g.beginPath(); g.roundRect(-76, -24, 152, 48, 22); g.fill(); g.stroke();
   g.fillStyle = '#dca971'; g.fillRect(-28, -22, 56, 44);
   g.fillStyle = '#a9743f'; for (const dx of [-10, 10]) for (const dy of [-8, 8]) { g.beginPath(); g.arc(dx, dy, 3.5, 0, 7); g.fill(); }
@@ -103,7 +103,7 @@ function cabeca() {
   face.castShadow = false;
   const setRosto = e => { desenhaRosto(cv.getContext('2d'), 1024, typeof e === 'string' ? ROSTOS[e] : e); tex.needsUpdate = true; };
 
-  const cabelo = new THREE.Group(); cabelo.scale.set(0.735, 0.82, 0.82); G.add(cabelo); // desenhado na escala antiga da cabeça
+  const cabelo = new THREE.Group(); cabelo.scale.set(0.775, 0.76, 0.84); cabelo.position.y = 0.015; G.add(cabelo); // desenhado na escala antiga da cabeça
   // cabelo: capacete + mechas grossas jogadas para o lado
   const mats = ['#2a1710', '#38200f', '#221009'].map(c => plastic(c, { roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.22, side: THREE.DoubleSide }));
   const r = rng(11), add = (a, b, c, w, o) => mesh(tuft(a, b, c, w, o), mats[Math.floor(r() * 3)], 0, 0, 0, cabelo);
@@ -126,10 +126,10 @@ function cabeca() {
   // topo: mechas saindo do redemoinho para todos os lados
   for (let i = 0; i < 15; i++) {
     const a = i / 15 * Math.PI * 2 + r() * 0.25, cx = Math.cos(a), cz = Math.sin(a), q = 0.42 + r() * 0.12;
-    add(V(cx * 0.05, 0.66, -0.12 + cz * 0.05), V(cx * 0.42, 0.98 + r() * 0.06, -0.06 + cz * 0.4), V(cx * (q + 0.2), 0.52 + r() * 0.1, 0.02 + cz * (q + 0.16)), 0.19, { up: V(0, 1, 0), flat: 0.5 });
+    add(V(cx * 0.05, 0.66, -0.12 + cz * 0.05), V(cx * 0.42, 0.86 + r() * 0.06, -0.06 + cz * 0.4), V(cx * (q + 0.2), 0.52 + r() * 0.1, 0.02 + cz * (q + 0.16)), 0.19, { up: V(0, 1, 0), flat: 0.5 });
   }
   // redemoinho: três pontas em pé
-  add(V(-0.02, 0.62, -0.15), V(-0.06, 0.95, -0.2), V(0.16, 1.06, -0.12), 0.1, { up: V(0, 0, 1) });
+  add(V(-0.02, 0.62, -0.15), V(-0.06, 0.9, -0.2), V(0.16, 0.95, -0.12), 0.1, { up: V(0, 0, 1) });
   add(V(0.08, 0.62, -0.18), V(0.13, 0.86, -0.2), V(0.33, 0.9, -0.14), 0.09, { up: V(0, 0, 1) });
   add(V(-0.12, 0.62, -0.18), V(-0.2, 0.84, -0.22), V(-0.13, 0.96, -0.16), 0.08, { up: V(0, 0, 1) });
   return { G, setRosto };
@@ -165,43 +165,43 @@ export function criarBeto() {
   const am = cloth(C.moletom), ba = cloth(C.barra), az = cloth(C.short), pele = plastic(C.pele, { roughness: 0.5, clearcoat: 0.2 });
   const couro = plastic(C.tenis, { roughness: 0.35 }), sola = plastic(C.sola, { roughness: 0.6 });
   const quadril = j.quadril = new THREE.Group(); quadril.position.y = 0.84; root.add(quadril);
-  mesh(soft(0.555, 0.17, 0.315, { n: 5 }), az, 0, 0.02, 0, quadril);
+  mesh(soft(0.555, 0.1, 0.315, { n: 5 }), az, 0, 0.07, 0, quadril);
   const tronco = j.tronco = new THREE.Group(); quadril.add(tronco);
-  mesh(soft(0.585, 0.565, 0.335, { n: 6, seg: 34, deform: v => { v.x *= 1 - 0.05 * (v.y / 0.565); } }), am, 0, 0.635, 0, tronco);
-  mesh(ribbed(0.6, 0.085, 0.35, 56, 0.025), ba, 0, 0.13, 0, tronco);
+  mesh(soft(0.585, 0.605, 0.335, { n: 6, seg: 34, deform: v => { v.x *= 1 + 0.008 * (v.y / 0.605); } }), am, 0, 0.67, 0, tronco);
+  mesh(ribbed(0.612, 0.095, 0.365, 56, 0.022), ba, 0, 0.13, 0, tronco);
   // bolso canguru
   mesh(soft(0.34, 0.165, 0.05, { n: 5, deform: v => { if (v.y > 0) v.x *= 1 - v.y * 1.9; } }), am, 0, 0.41, 0.33, tronco);
   // capuz: gola grossa + bolsa nas costas
-  const gola = mesh(new THREE.TorusGeometry(0.31, 0.09, 20, 48), am, 0, 1.2, -0.01, tronco); gola.rotation.x = Math.PI / 2 + 0.06; gola.scale.set(1.12, 0.84, 0.95);
-  mesh(soft(0.37, 0.27, 0.15, { n: 2.8 }), am, 0, 0.99, -0.35, tronco).rotation.x = 0.18;
+  const gola = mesh(new THREE.TorusGeometry(0.315, 0.075, 20, 48), am, 0, 1.25, -0.01, tronco); gola.rotation.x = Math.PI / 2 + 0.06; gola.scale.set(1.12, 0.84, 0.95);
+  mesh(soft(0.37, 0.27, 0.15, { n: 2.8 }), am, 0, 1.06, -0.35, tronco).rotation.x = 0.18;
   // cordões
   for (const s of [-1, 1]) {
-    const c = new THREE.CatmullRomCurve3([V(s * 0.15, 1.19, 0.3), V(s * 0.165, 1.08, 0.375), V(s * 0.155, 0.91, 0.36), V(s * 0.165, 0.77, 0.36)]);
+    const c = new THREE.CatmullRomCurve3([V(s * 0.15, 1.24, 0.31), V(s * 0.165, 1.15, 0.375), V(s * 0.155, 0.98, 0.36), V(s * 0.165, 0.84, 0.36)]);
     mesh(new THREE.TubeGeometry(c, 20, 0.021, 10), sola, 0, 0, 0, tronco);
-    mesh(soft(0.032, 0.05, 0.032, { n: 3, seg: 8 }), couro, s * 0.165, 0.74, 0.36, tronco);
+    mesh(soft(0.032, 0.05, 0.032, { n: 3, seg: 8 }), couro, s * 0.165, 0.81, 0.36, tronco);
   }
-  mesh(soft(0.27, 0.12, 0.22, { n: 3 }), pele, 0, 1.23, 0, tronco);
-  const cab = cabeca(); j.cabeca = new THREE.Group(); j.cabeca.position.y = 1.24; cab.G.position.y = 0.49; j.cabeca.add(cab.G); tronco.add(j.cabeca);
+  mesh(soft(0.292, 0.16, 0.25, { n: 4.5 }), pele, 0, 1.3, 0, tronco);
+  const cab = cabeca(); j.cabeca = new THREE.Group(); j.cabeca.position.y = 1.285; cab.G.position.y = 0.49; j.cabeca.add(cab.G); tronco.add(j.cabeca);
 
   for (const [L, s] of [['D', -1], ['E', 1]]) {
-    const o = j['ombro' + L] = new THREE.Group(); o.position.set(s * 0.865, 0.97, 0); tronco.add(o);
-    const manga = (b, k) => soft(0.265, b, 0.265, { n: 4.5, seg: 30, deform: v => { const f = k * (1 + 0.018 * Math.sin(v.y * 30)); v.x *= f; v.z *= f; } });
+    const o = j['ombro' + L] = new THREE.Group(); o.position.set(s * 0.862, 1.03, 0); tronco.add(o);
+    const manga = (b, k) => soft(0.252, b, 0.258, { n: 4.2, seg: 30, deform: v => { const f = k * (1 + 0.018 * Math.sin(v.y * 30)); v.x *= f; v.z *= f; } });
     mesh(manga(0.33, 1), am, 0, -0.1, 0, o);
-    for (const y of [-0.08, -0.19]) mesh(soft(0.275, 0.028, 0.275, { n: 4.5 }), sola, 0, y, 0, o);
+    for (const y of [-0.08, -0.19]) mesh(soft(0.261, 0.028, 0.267, { n: 4.2 }), sola, 0, y, 0, o);
     const c = j['cotovelo' + L] = new THREE.Group(); c.position.y = -0.3; o.add(c);
-    mesh(manga(0.3, 0.98), am, 0, -0.17, 0, c);
-    mesh(ribbed(0.265, 0.07, 0.265, 30, 0.035), ba, 0, -0.44, 0, c);
-    const m = j['mao' + L] = new THREE.Group(); m.position.y = -0.52; c.add(m);
-    const ab = mao(false), fe = mao(true); ab.scale.set(s * 1.45, 1.05, 1.5); fe.scale.set(-s * 1.55, 1.25, 1.5); fe.visible = false; m.add(ab, fe); m.userData = { ab, fe };
+    mesh(manga(0.3, 1.04), am, 0, -0.17, 0, c);
+    mesh(ribbed(0.278, 0.075, 0.28, 32, 0.03), ba, 0, -0.44, 0, c);
+    const m = j['mao' + L] = new THREE.Group(); m.position.y = -0.455; c.add(m);
+    const ab = mao(false), fe = mao(true); ab.scale.set(s * 1.7, 1.05, 1.6); fe.scale.set(-s * 1.55, 1.25, 1.5); fe.visible = false; m.add(ab, fe); m.userData = { ab, fe };
 
     const q = j['coxa' + L] = new THREE.Group(); q.position.set(s * 0.29, 0, 0); quadril.add(q);
     mesh(soft(0.275, 0.26, 0.3, { n: 5 }), az, 0, -0.14, 0, q);
     const jo = j['joelho' + L] = new THREE.Group(); jo.position.y = -0.38; q.add(jo);
     mesh(soft(0.285, 0.055, 0.31, { n: 4.5 }), cloth('#3d5c92'), 0, -0.01, 0, jo);
-    mesh(soft(0.2, 0.18, 0.21, { n: 4 }), pele, 0, -0.1, 0, jo);
-    mesh(ribbed(0.215, 0.06, 0.225, 18, 0.015), sola, 0, -0.18, 0, jo);
+    mesh(soft(0.25, 0.18, 0.268, { n: 4 }), pele, 0, -0.1, 0, jo);
+    mesh(ribbed(0.272, 0.065, 0.29, 34, 0.014), sola, 0, -0.13, 0, jo);
     // tênis
-    const t = new THREE.Group(); t.position.set(0, -0.46, 0.05); t.scale.set(1.4, 1.02, 1.25); jo.add(t);
+    const t = new THREE.Group(); t.position.set(0, -0.46, 0.05); t.scale.set(1.46, 1.16, 1.22); jo.add(t);
     mesh(soft(0.2, 0.045, 0.31, { n: 4 }), sola, 0, 0.045, 0.02, t);
     mesh(soft(0.185, 0.15, 0.285, { n: 3.2, deform: v => { if (v.z > 0 && v.y > 0) v.y *= 1 - 1.5 * v.z; } }), couro, 0, 0.14, 0.01, t);
     mesh(soft(0.155, 0.075, 0.1, { n: 2.8 }), sola, 0, 0.115, 0.235, t);
