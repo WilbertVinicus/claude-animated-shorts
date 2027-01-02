@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { soft, ribbed, tuft, plastic, cloth, mesh, rng } from './kit.js';
 
-const C = { pele: '#b9713f', cabelo: '#2a1710', moletom: '#f2a200', barra: '#cf7400', short: '#27406b', tenis: '#d8352a', sola: '#f4efe4', meia: '#f4efe4' };
+const BASE = { iris: ['#d1703a', '#7d3719', '#3a170b'], palpebra: '#9a5a30', pele: '#b9713f', cabelo: '#2a1710', cabelo2: '#38200f', cabelo3: '#221009', moletom: '#f2a200', barra: '#cf7400', short: '#27406b', tenis: '#d8352a', sola: '#f4efe4', meia: '#f4efe4' };
+let C = BASE;
 // Proporções medidas na referência (fração da altura total 3.4): cabeça 27% larg., tronco 34% larg. x 36% alt.,
 // braço 16% larg. x 37% compr., pernas 26% alt., largura total 70%.
 const H = { a: 0.462, b: 0.455, c: 0.42, n: 5.5 }; // meia cabeça
@@ -43,14 +44,14 @@ function desenhaRosto(g, W, e) {
       g.fillStyle = wg; g.fillRect(x - 200, y - 220, 400, 440);
       const ix = x - s * 16 + e.olhar[0] * 78, iy = y + 8 + e.olhar[1] * 70, r = 84 * e.pup;
       const ig = g.createRadialGradient(ix, iy + r * 0.45, r * 0.1, ix, iy, r);
-      ig.addColorStop(0, '#d1703a'); ig.addColorStop(0.6, '#7d3719'); ig.addColorStop(1, '#3a170b');
+      ig.addColorStop(0, C.iris[0]); ig.addColorStop(0.6, C.iris[1]); ig.addColorStop(1, C.iris[2]);
       g.fillStyle = ig; g.beginPath(); g.arc(ix, iy, r, 0, 7); g.fill();
       g.fillStyle = '#120806'; g.beginPath(); g.arc(ix, iy, r * 0.52, 0, 7); g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(ix - r * 0.34, iy - r * 0.4, r * 0.27, 0, 7); g.fill();
       g.beginPath(); g.arc(ix + r * 0.36, iy + r * 0.38, r * 0.12, 0, 7); g.fill();
       if (e.ab < 1) { // pálpebra
         const ly = y - ry + (1 - e.ab) * 2 * ry;
-        g.fillStyle = '#9a5a30'; g.fillRect(x - 200, y - 260, 400, ly - y + 260);
+        g.fillStyle = C.palpebra; g.fillRect(x - 200, y - 260, 400, ly - y + 260);
         g.strokeStyle = ink; g.lineWidth = 18; g.beginPath(); g.moveTo(x - 160, ly); g.lineTo(x + 160, ly); g.stroke();
       }
       g.restore();
@@ -62,11 +63,12 @@ function desenhaRosto(g, W, e) {
     g.beginPath(); g.moveTo(-s * 96, 6); g.quadraticCurveTo(-s * 20, -52, s * 104, 16); g.quadraticCurveTo(0, 0, -s * 88, 44); g.closePath(); g.fill(); g.restore();
   }
   // curativo no nariz
+  if (!C.semCurativo) {
   g.save(); g.translate(512, 572); g.rotate(-0.1);
   g.fillStyle = '#f2cfa2'; g.strokeStyle = '#a9743f'; g.lineWidth = 5; g.beginPath(); g.roundRect(-76, -24, 152, 48, 22); g.fill(); g.stroke();
   g.fillStyle = '#dca971'; g.fillRect(-28, -22, 56, 44);
   g.fillStyle = '#a9743f'; for (const dx of [-10, 10]) for (const dy of [-8, 8]) { g.beginPath(); g.arc(dx, dy, 3.5, 0, 7); g.fill(); }
-  g.restore();
+  g.restore(); }
   // boca
   const by = 748; g.strokeStyle = ink; g.lineWidth = 15;
   const dente = (x, y, w, h, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = '#fffdf4'; g.beginPath(); g.roundRect(-w / 2, -6, w, h, 9); g.fill(); g.strokeStyle = 'rgba(42,19,13,.35)'; g.lineWidth = 4; g.stroke(); g.restore(); };
@@ -101,11 +103,11 @@ function cabeca() {
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const face = mesh(g, plastic('#fff', { map: tex, transparent: true, roughness: 0.65, clearcoat: 0.08, polygonOffset: true, polygonOffsetFactor: -2 }), 0, 0, 0, G);
   face.castShadow = false;
-  const setRosto = e => { desenhaRosto(cv.getContext('2d'), 1024, typeof e === 'string' ? ROSTOS[e] : e); tex.needsUpdate = true; };
+  const cor = C, setRosto = e => { C = cor; desenhaRosto(cv.getContext('2d'), 1024, typeof e === 'string' ? ROSTOS[e] : e); tex.needsUpdate = true; };
 
   const cabelo = new THREE.Group(); cabelo.scale.set(0.775, 0.76, 0.84); cabelo.position.y = 0.015; G.add(cabelo); // desenhado na escala antiga da cabeça
   // cabelo: capacete + mechas grossas jogadas para o lado
-  const mats = ['#2a1710', '#38200f', '#221009'].map(c => plastic(c, { roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.22, side: THREE.DoubleSide }));
+  const mats = [C.cabelo, C.cabelo2, C.cabelo3].map(c => plastic(c, { roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.22, side: THREE.DoubleSide }));
   const r = rng(11), add = (a, b, c, w, o) => mesh(tuft(a, b, c, w, o), mats[Math.floor(r() * 3)], 0, 0, 0, cabelo);
   mesh(soft(0.655, 0.3, 0.54, { n: 4.5, seg: 30 }), mats[0], 0, 0.36, -0.045, cabelo);
   mesh(soft(0.645, 0.45, 0.2, { n: 4.5, seg: 24 }), mats[0], 0, 0.06, -0.36, cabelo);
@@ -132,6 +134,10 @@ function cabeca() {
   add(V(-0.02, 0.62, -0.15), V(-0.06, 0.9, -0.2), V(0.16, 0.95, -0.12), 0.1, { up: V(0, 0, 1) });
   add(V(0.08, 0.62, -0.18), V(0.13, 0.86, -0.2), V(0.33, 0.9, -0.14), 0.09, { up: V(0, 0, 1) });
   add(V(-0.12, 0.62, -0.18), V(-0.2, 0.84, -0.22), V(-0.13, 0.96, -0.16), 0.08, { up: V(0, 0, 1) });
+  if (C.chuquinhas) for (const s of [-1, 1]) { // duas marias-chiquinhas
+    mesh(new THREE.TorusGeometry(0.1, 0.045, 10, 20), plastic(C.tenis), s * 0.72, 0.3, -0.12, cabelo).rotation.y = Math.PI / 2;
+    for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28; add(V(s * 0.66, 0.3, -0.12), V(s * 1.12, 0.5 + 0.12 * Math.sin(a), -0.12 + 0.16 * Math.cos(a)), V(s * (1.1 + r() * 0.08), -0.3 - r() * 0.15, -0.12 + 0.16 * Math.cos(a)), 0.15); }
+  }
   return { G, setRosto };
 }
 
@@ -160,7 +166,8 @@ export function chave() { // argola em forma de casinha: é chave de porta
   return G;
 }
 
-export function criarBeto() {
+export function criarBeto(cores = {}) {
+  C = { ...BASE, ...cores };
   const root = new THREE.Group(), j = {};
   const am = cloth(C.moletom), ba = cloth(C.barra), az = cloth(C.short), pele = plastic(C.pele, { roughness: 0.5, clearcoat: 0.2 });
   const couro = plastic(C.tenis, { roughness: 0.35 }), sola = plastic(C.sola, { roughness: 0.6 });

@@ -3,8 +3,11 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const sgnpow = (v, p) => Math.sign(v) * Math.abs(v) ** p;
 
+export const QUAL = { q: 1 }; // menos que 1 = malhas mais leves para vídeo
+
 // Bloco macio (superelipsoide). n alto = mais quadrado. deform(v) ajusta cada vértice.
 export function soft(a, b, c, { n = 5, seg = 24, deform } = {}) {
+  seg = Math.max(6, Math.round(seg * QUAL.q));
   let g = new THREE.BoxGeometry(2, 2, 2, seg, seg, seg);
   g.deleteAttribute('uv'); g.deleteAttribute('normal');
   g = mergeVertices(g, 1e-4);
@@ -35,9 +38,12 @@ export const ribbed = (a, b, c, k = 26, d = 0.035) => soft(a, b, c, {
 export function tuft(p0, p1, p2, w, { flat = 0.55, ridges = 7, up = new THREE.Vector3(0, 0, 1) } = {}) {
   const curve = new THREE.QuadraticBezierCurve3(p0, p1, p2), L = 26, R = 42;
   const pos = [], idx = [];
+  // largura da mecha = perpendicular ao plano da curva (constante, sem torção)
+  const B = new THREE.Vector3().crossVectors(p1.clone().sub(p0), p2.clone().sub(p1));
+  if (B.length() < 1e-4) B.crossVectors(curve.getTangent(0.5), up); B.normalize();
   for (let i = 0; i <= L; i++) {
     const t = i / L, c = curve.getPoint(t), T = curve.getTangent(t);
-    const S = new THREE.Vector3().crossVectors(T, up).normalize(), N = new THREE.Vector3().crossVectors(S, T).normalize();
+    const S = B, N = new THREE.Vector3().crossVectors(S, T).normalize();
     const r = w * (t < 0.3 ? Math.sin((0.02 + t / 0.3 * 0.98) * Math.PI / 2) ** 0.6 : Math.cos((t - 0.3) / 0.7 * Math.PI / 2) ** 0.8) + 0.001;
     for (let j = 0; j < R; j++) {
       const a = j / R * Math.PI * 2, m = 1 - 0.1 * Math.abs(Math.sin(a * ridges / 2)) ** 0.6;

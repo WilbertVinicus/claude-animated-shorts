@@ -26,6 +26,14 @@ export function criarCozinha() {
   };
   parede(-5, 0.55, 0, 1.9, tile); parede(-5, 0.55, 1.9, 2.75, pared); parede(2, 5, 0, 1.9, tile); parede(2, 5, 1.9, 2.75, pared); parede(-5, 5, 2.75, 6, pared);
   box(4.55, 0.1, 0.1, mad, -1.75, 1.93, Z + 0.03, G); box(3, 0.1, 0.1, mad, 3.55, 1.93, Z + 0.03, G);
+  // pedaço de parede falso que esconde a passagem; desce no chão quando a chave encosta
+  const porta = new THREE.Group(); G.add(porta); porta.visible = false; G.userData.porta = porta;
+  for (const [y0, y1, m] of [[0, 1.9, tile], [1.9, 3.12, pared]]) {
+    const g = new THREE.BoxGeometry(2.3, y1 - y0, 0.1), p = g.attributes.position, u = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) u.setXY(i, (p.getX(i) + 1.28) / 2.4, (p.getY(i) + (y0 + y1) / 2) / 2.4);
+    mesh(g, m, 1.28, (y0 + y1) / 2, Z + 0.2, porta);
+  }
+  box(2.3, 0.1, 0.1, mad, 1.28, 1.93, Z + 0.27, porta);
   // tijolos irregulares em volta da passagem
   const tij = ['#b5533a', '#a2452f', '#c4684a'].map(c => plastic(c, { roughness: 0.8, clearcoat: 0 }));
   for (let y = 0.11; y < 2.9; y += 0.215) for (const s of [0, 1]) { const w = 0.24 + r() * 0.16; box(w, 0.19, 0.4, tij[Math.floor(r() * 3)], s ? 2 - 0.05 + w / 2 : 0.55 + 0.05 - w / 2, y, Z - 0.08, G, 7); }
