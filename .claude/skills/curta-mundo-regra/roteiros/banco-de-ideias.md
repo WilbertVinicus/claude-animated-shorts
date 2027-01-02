@@ -16,7 +16,7 @@ Cada linha já traz regra, leitura errada e verdade. Falta plantar as pistas e e
    ladrão. *Verdade:* ele estava devolvendo.
 7. **O sono.** Nesta família, um dorme e o outro sonha. *Errado:* meu irmão só tem pesadelo.
    *Verdade:* ele fica com os meus.
-8. **A placa.** Nesta estrada, as placas dizem o que você precisa, não onde vai. *Errado:* "volte" é
+8. **A placa.** (usado em `10-a-placa.md`) Nesta estrada, as placas dizem o que você precisa, não onde vai. *Errado:* "volte" é
    aviso de perigo. *Verdade:* alguém esqueceu o filho no posto.
 9. **O nome.** (já usado em `04-o-nome.md`) Nesta cidade, quem não é chamado pelo nome vai ficando transparente. *Errado:* há um
    fantasma na escola. *Verdade:* é o porteiro, e ninguém sabe como ele se chama.
