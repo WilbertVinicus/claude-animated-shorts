@@ -1,0 +1,9 @@
+node_modules/
+voice/
+fr/
+st/
+*.wav
+*.mp4
+r?.log
+b.js
+f.woff2
