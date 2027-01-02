@@ -62,6 +62,10 @@ def _nota7(i): n = (60, 62, 64, 67, 69, 72, 76)[i]; f = 440 * 2 ** ((n + 12 - 69
 
 
 SONS = {
+    "muu": lambda: (tom(150, 118, .9, 1.2) * .5 + tom(302, 236, .9, 1.6) * .25 + tom(455, 352, .9, 2) * .12) * np.minimum(1, tt(.9) * 9),
+    "vira": lambda: np.concatenate([ruido(.2, 6) * np.sin(np.pi * tt(.2) / .2) * .3, tom(330, 210, .14, 16) * .8]),
+    "desafina": lambda: np.concatenate([tom(a, b, .3, 1.5) * .35 * (1 + .3 * np.sin(2 * np.pi * 7 * tt(.3))) for a, b in [(330, 350), (415, 392), (370, 340), (466, 520)]]),
+    "pingo": lambda: tom(700, 1500, .09, 12) * .6,
     "bamba": lambda: tom(260, 190, .16, 9) * .8 + ruido(.16, 10) * np.exp(-50 * tt(.16)) * .35,
     "ding": lambda: tom(1320, 1320, .8, 5) * .4 + tom(1980, 1980, .8, 8) * .15,
     "tlim": lambda: tom(2500, 2450, .5, 8) * .35 + tom(3900, 3880, .5, 12) * .2,

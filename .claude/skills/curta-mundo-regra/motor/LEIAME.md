@@ -150,6 +150,18 @@ Curta avulso "O segredo" (segredo vira pedra na mochila). Peças que dá para re
 - Sons novos: bamba, ding, tlim, mosca, pedregulho, bolinhas, risada, fogo.
 - Cuidado: não use `borrao` em cima de um `treme` (vira imagem dupla).
 
+## `a-placa/`
+
+"A placa". Curta avulso. O que há de novo e dá para reaproveitar:
+
+- `estrada(c, g, d, tom)` (de frente, andando) e `lado(c, g, d, tom)` (de lado). `tom`: 0 dia, 1 tarde dourada, 2 imaginação roxa.
+- `placa`, `portico`, `chega`, `vira`: placa de estrada com texto que cabe sozinho, chega de longe e gira para trocar a frase. Em pista, use `portico` (poste no asfalto fica errado).
+- `carro` (de lado), `frente` (bancos da frente), `tras` (banco de trás), `vista` e `painel` (pelo para-brisa). Todo mundo com `cinto`. `tras` aceita `fora` (o que passa na janela) e `maos`.
+- `cobertor(c, x, y, k)`: k vai de 1 a 0 e mostra o travesseiro de boné. `picole(c, x, y, z, k, r)`: k é o quanto derreteu.
+- `vaca` (quatro patas) e `vacaP` (em pé, batendo palma), `monstro`, `formiga`, `posto` (placa do banheiro trocável), `bomba`, `senta` no meio-fio.
+- Sons novos: muu, vira, desafina, pingo.
+- Cuidado: objeto na mão de um braço levantado precisa de giro `Math.PI`, senão fica de cabeça para baixo.
+
 ## Conferência de encaixe (obrigatória antes de entregar)
 Olhe um quadro grande de **cada** cena (480 px ou mais), não só a folha de miniaturas.
 - Corda, coleira ou fio nasce num ponto do corpo, nunca em número digitado: `ancora()` no pulso (`mao`/`maoE`) ou no
