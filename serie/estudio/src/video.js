@@ -98,7 +98,7 @@ const PL = [
   } },
   { a: T.falas[1].ini - 0.05, f(t, u) { // gira a chave e a luz estoura
     const { s, b, o, g } = turma(), k = ease(t, fala(1, 'ABRE') - 0.05, 0.35), e = salto(t, fala(1, 'PODER') - 0.05, 0.3); b.vive(t, misturaPose(PEITO, ALTO, e), e > 0.1 ? 'riso' : { ab: 1, pup: 1, olhar: [-0.4, 0.3], sob: [-0.1, -12], boca: 'sorrisinho' }); o.forEach(x => x.vive(t, REL, 'susto'));
-    b.chave.rotation.y = 0.2 + k * Math.PI * 2; s.updateMatrixWorld(); const p = b.chave.getWorldPosition(new THREE.Vector3()); s.add(g); g.position.set(p.x, p.y + 0.3, p.z - 0.2); g.material.rotation = t * 2; g.material.opacity = 0.9 * cl(e * 1.2); g.scale.setScalar(1.6 + 3.4 * e);
+    b.chave.rotation.y = 0.2 + k * Math.PI * 2; s.updateMatrixWorld(); const p = b.chave.getWorldPosition(new THREE.Vector3()); s.add(g); g.position.set(p.x, p.y + 0.3, p.z - 1.4); g.material.rotation = t * 2; g.material.opacity = 0.9 * cl(e * 1.2); g.scale.setScalar(1.6 + 3.4 * e);
     mira(v3([-0.2, 2.3, 6.6], [0, 2.0, 8.6], e), v3([-0.3, 2.3, 0.6], [-0.1, 2.5, 0.6], e), 34); return { s, bloom: 0.25, exp: 0.95, fim() { b.chave.rotation.y = 0.2; g.scale.setScalar(1.6); s.remove(g); } };
   } },
   { a: T.falas[2].ini - 0.05, f(t, u) { // vizinho: fogo
@@ -119,12 +119,12 @@ const PL = [
   } },
   { a: tDet - 0.12, f(t, u) { // "Detalhe": olha para a câmera
     const { s, b, porta, q, lp, p } = cozinha(); porta.position.y = -3.3; q.intensity = 75; lp.intensity = 6; p.userData.anima(-1); b.root.position.set(-0.5, 0, 0); b.root.rotation.y = 0.05;
-    const fala = T.env[Math.round(t * 30)] ?? 0; b.vive(t, { ...REL, ombroD: [-0.35, 0, -0.22], cotoveloD: [-1.2, 0, 0.1], cabeca: [0.02, -0.02, 0.09 * ease(u, 0, 0.3)] }, { ab: 0.5, pup: 1, olhar: [0, 0], sob: [0, 14], boca: fala > 0.4 && t < T.falas[5].fim ? 'o' : 'reta' });
+    const fala = T.env[Math.round(t * 30)] ?? 0; b.vive(t + 0.25, { ...REL, ombroD: [-0.35, 0, -0.22], cotoveloD: [-1.2, 0, 0.1], cabeca: [0.02, -0.02, 0.09 * ease(u, 0, 0.3)] }, { ab: 0.5, pup: 1, olhar: [0, 0], sob: [0, 14], boca: fala > 0.4 && t < T.falas[5].fim ? 'o' : 'reta' });
     mira([-0.42, 2.65, mix(5.3, 4.5, ease(u, 0, 1.3))], [-0.42, 2.5, 0], 34, 0); return { s, bloom: 0.22, exp: 1.25 };
   } },
   { a: tNao - 0.05, f(t, u) { // cai a ficha: zoom nos olhos; a luz pisca e apaga
     const { s, b, porta, q, lp, p, L } = cozinha(), z = t - tFim, pisca = z < 0.15 ? 1 : z < 0.24 ? 0.1 : z < 0.42 ? 0.9 : z < 0.5 ? 0.08 : z < 0.66 ? 0.7 : 0; porta.position.y = -3.3; q.intensity = 75 * pisca; lp.intensity = 6 * pisca; p.userData.anima(-1); b.root.position.set(-0.5, 0, 0); b.root.rotation.y = 0.05;
-    const d = salto(u, 0.02, 0.3), i0 = L.map((l, i) => l.userData.i ??= l.intensity); L.forEach((l, i) => l.intensity = i0[i] * (z > 0.66 ? 0.16 : 1));
+    const d = salto(u, 0.02, 0.3), i0 = L.map((l, i) => l.userData.i ??= l.intensity); L.forEach((l, i) => l.intensity = i0[i] * (z > 0.66 ? (i ? 0.03 : 0.14) : 1)); const esc = z > 0.66 ? 0.2 : 1, he = s.children.find(o => o.isHemisphereLight); s.environmentIntensity = 0.16 * esc; he.intensity = 0.75 * esc;
     b.vive(0.5, { ...REL, cabeca: [0.03, 0, -0.03] }, { ab: 1.1, pup: mix(0.95, 0.56, d), olhar: [z > 0.3 ? 0.55 : 0, 0], sob: [-0.18, -34], boca: 'o' });
     mira(v3([-0.42, 2.72, 4.3], [-0.42, 2.72, 3.25], ease(u, 0, 0.35) * 0.75 + ease(u, 0.35, 1.8) * 0.25), [-0.46, 2.62, 0], 34, 0.07 * d); return { s, bloom: 0.22, exp: 1.25, fim() { L.forEach((l, i) => l.intensity = i0[i]); } };
   } },
